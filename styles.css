@@ -1,0 +1,559 @@
+/* ==========================================================================
+   沪教版（五四学制）初中数学 · 几何互动精讲实验室 — Vanilla CSS Design System
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --background: hsl(210, 28%, 97%);
+  --card: hsl(0, 0%, 100%);
+  --content: hsl(210, 25%, 95%);
+  --foreground: hsl(222, 38%, 13%);
+  --muted-foreground: hsl(215, 16%, 42%);
+  --border: hsl(214, 24%, 86%);
+  --card-border: hsl(214, 24%, 89%);
+  --primary: hsl(217, 82%, 51%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(212, 32%, 93%);
+  --secondary-foreground: hsl(222, 38%, 16%);
+  --success: hsl(152, 68%, 34%);
+  --warning: hsl(34, 88%, 44%);
+  --error: hsl(354, 74%, 48%);
+  --chart-1: hsl(217, 82%, 51%);
+  --chart-2: hsl(173, 74%, 34%);
+  --chart-3: hsl(34, 88%, 44%);
+  --chart-4: hsl(346, 78%, 52%);
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: hsl(220, 26%, 10%);
+    --card: hsl(220, 23%, 14%);
+    --content: hsl(220, 22%, 17%);
+    --foreground: hsl(210, 28%, 94%);
+    --muted-foreground: hsl(215, 16%, 68%);
+    --border: hsl(218, 20%, 24%);
+    --card-border: hsl(218, 20%, 22%);
+    --primary: hsl(213, 88%, 60%);
+    --primary-foreground: hsl(222, 40%, 10%);
+    --secondary: hsl(219, 21%, 20%);
+    --secondary-foreground: hsl(210, 28%, 93%);
+    --success: hsl(150, 62%, 52%);
+    --warning: hsl(38, 92%, 58%);
+    --error: hsl(354, 82%, 64%);
+    --chart-1: hsl(213, 88%, 62%);
+    --chart-2: hsl(172, 66%, 50%);
+    --chart-3: hsl(38, 92%, 58%);
+    --chart-4: hsl(348, 84%, 66%);
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.25), 0 10px 26px rgba(0, 0, 0, 0.2);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.app-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+/* Header & Progress */
+.page-header {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  margin-bottom: 6px;
+}
+
+.page-title {
+  font-size: clamp(1.38rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  margin: 0 0 8px;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted-foreground);
+  max-width: 760px;
+}
+
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.progress-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 12px;
+}
+
+.progress-track {
+  width: 96px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--secondary);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 11%;
+  background: var(--primary);
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+/* Cards & Panels */
+.surface-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.roadmap-col {
+  background: var(--content);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.roadmap-col.is-current {
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+}
+
+/* Stage Tabs */
+.topic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.topic-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--content);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.topic-pill-btn:hover {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.topic-pill-btn.is-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.stage-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+  scrollbar-width: thin;
+}
+
+.stage-tab,
+.sim-stage-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.stage-tab:hover,
+.sim-stage-tab:hover {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.stage-tab.is-active,
+.sim-stage-tab.is-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+/* Interactive Lab Two-Column / Responsive Grid */
+.lab-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .lab-layout {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+.canvas-frame {
+  background: var(--content);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px;
+  position: relative;
+  min-width: 0;
+}
+
+.canvas-frame canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+
+/* Buttons, Chips & Sliders */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.action-chip,
+.s1-mode-btn,
+.s1-ssa-view,
+.s1-sss-sub,
+.s2-model-btn,
+.s2-bis-method,
+.s2-step-btn,
+.s2-hand-shape,
+.s3-angle-btn,
+.sim1-mode-btn,
+.sim1-tile-btn,
+.sim2-model-btn,
+.sim2-mother-sub,
+.sim2-proj-pair,
+.sim2-aux-way,
+.sim2-aux-mn,
+.sim2-aux-pq,
+.sim3-mode-btn,
+.sim3-rot-type,
+.clinic-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.action-chip:hover:not(:disabled),
+.s1-mode-btn:hover,
+.s1-ssa-view:hover,
+.s1-sss-sub:hover,
+.s2-model-btn:hover,
+.s2-bis-method:hover,
+.s2-step-btn:hover,
+.s2-hand-shape:hover,
+.s3-angle-btn:hover,
+.sim1-mode-btn:hover,
+.sim1-tile-btn:hover,
+.sim2-model-btn:hover,
+.sim2-mother-sub:hover,
+.sim2-proj-pair:hover,
+.sim2-aux-way:hover,
+.sim2-aux-mn:hover,
+.sim2-aux-pq:hover,
+.sim3-mode-btn:hover,
+.sim3-rot-type:hover,
+.clinic-pill-btn:hover {
+  filter: brightness(0.96);
+}
+
+.action-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.action-chip.is-active,
+.s1-mode-btn.is-active,
+.s1-ssa-view.is-active,
+.s1-sss-sub.is-active,
+.s2-model-btn.is-active,
+.s2-bis-method.is-active,
+.s2-step-btn.is-active,
+.s2-hand-shape.is-active,
+.s3-angle-btn.is-active,
+.sim1-mode-btn.is-active,
+.sim1-tile-btn.is-active,
+.sim2-model-btn.is-active,
+.sim2-mother-sub.is-active,
+.sim2-proj-pair.is-active,
+.sim2-aux-way.is-active,
+.sim2-aux-mn.is-active,
+.sim2-aux-pq.is-active,
+.sim3-mode-btn.is-active,
+.sim3-rot-type.is-active,
+.clinic-pill-btn.is-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.primary-next-btn {
+  appearance: none;
+  border: none;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.primary-next-btn:hover {
+  opacity: 0.92;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.slider-val {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.callout-box {
+  background: var(--content);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.telemetry-bar {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  font-size: 12px;
+}
+
+/* Clinic Styles */
+.clinic-diagram-box {
+  background: var(--content);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.clinic-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.clinic-option-btn:hover {
+  background: var(--secondary);
+}
+
+.clinic-option-btn[data-ans-state="correct"] {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, var(--card));
+}
+
+.clinic-option-btn[data-ans-state="wrong"] {
+  border-color: var(--error);
+  background: color-mix(in srgb, var(--error) 12%, var(--card));
+}
+
+.clinic-opt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--secondary);
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.clinic-feedback-box {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--content);
+}
+
+.clinic-feedback-box[data-ok="true"] {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+  background: color-mix(in srgb, var(--success) 10%, var(--card));
+}
+
+.clinic-feedback-box[data-ok="false"] {
+  border-color: color-mix(in srgb, var(--warning) 45%, var(--border));
+  background: color-mix(in srgb, var(--warning) 10%, var(--card));
+}
+
+/* Minimal table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.compare-table th,
+.compare-table td {
+  border-bottom: 1px solid var(--card-border);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.compare-table th {
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+/* Utility Helpers used by JS templates */
+.hidden { display: none !important; }
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: 1fr; }
+.space-y-4 > * + * { margin-top: 14px; }
+.space-y-2 > * + * { margin-top: 8px; }
+.space-y-0\.5 > * + * { margin-top: 3px; }
+.w-full { width: 100%; }
+.max-w-\[360px\] { max-width: 360px; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.select-none { user-select: none; }
+.text-xs { font-size: 12px; }
+.text-sm { font-size: 13.5px; }
+.text-base { font-size: 15.5px; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.leading-snug { line-height: 1.38; }
+.leading-relaxed { line-height: 1.65; }
+.opacity-75 { opacity: 0.75; }
+.opacity-80 { opacity: 0.8; }
+.opacity-85 { opacity: 0.85; }
+.opacity-90 { opacity: 0.9; }
+.opacity-95 { opacity: 0.95; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.pt-2 { padding-top: 8px; }
+.pl-3 { padding-left: 12px; }
+.border-t { border-top: 1px solid var(--card-border); }
+.border-l-2 { border-left: 2px solid currentColor; }

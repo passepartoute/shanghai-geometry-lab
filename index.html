@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-active-topic="similarity">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沪教版初中几何互动精讲平台 · 相似三角形 &amp; 全等三角形双专题</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖九上《相似三角形》（A/8字变形、面积比k²铺砖、黄金分割、正反A字翻转、母子乘积式、过分点作平行、一线三等角动点二次函数极值）与七下《全等三角形》深度互动精讲。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Multi-Topic Switcher Bar -->
+    <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
+      <span class="text-xs font-bold opacity-75">📚 已解锁互动专题：</span>
+      <button type="button" class="topic-pill-btn is-active" data-topic-switch="similarity">
+        ★ 专题 02 · 九上第28章《相似三角形》（中考核心）
+      </button>
+      <button type="button" class="topic-pill-btn" data-topic-switch="congruence">
+        专题 01 · 七下第17章《全等三角形》（推理分水岭）
+      </button>
+    </div>
+
+    <!-- Dynamic Editorial Header -->
+    <header class="page-header">
+      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上中考核心专题 02</div>
+      <h1 id="page-main-title" class="page-title">相似三角形：从“比例直觉”到“中考四大相似破题模型”</h1>
+      <p id="page-main-subtitle" class="page-subtitle">
+        相似三角形是<strong>上海中考几何与二次函数压轴题（23/24/25题）的绝对核心</strong>。本实验室把易错的“上比全 vs 上比下”、面积比 <code>k²</code> 铺砖、正反 A 字翻转、母子乘积式、无平行作平行与一线三等角动点极值全部拆成可拖拽实验。
+      </p>
+
+      <div class="header-bar">
+        <button type="button" id="btn-toggle-roadmap" class="action-chip">
+          🗺️ <span id="roadmap-btn-label">展开沪教版四年几何全景地图</span>
+        </button>
+
+        <div class="progress-pill" aria-label="当前专题探索进度">
+          <span>当前专题探索进度</span>
+          <div class="progress-track">
+            <div id="learning-progress-bar" class="progress-fill"></div>
+          </div>
+          <strong id="learning-progress-text">1 / 9 已探索</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Collapsible Curriculum Roadmap -->
+    <section id="roadmap-panel" class="surface-card hidden mb-3" aria-label="沪教版初中几何四年知识地图">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2" style="border-bottom:1px solid var(--card-border);">
+        <div class="chip-row">
+          <button type="button" class="action-chip is-active" data-roadmap-tab="chapters">📚 六至九年级 13 章几何全景路线</button>
+          <button type="button" class="action-chip" data-roadmap-tab="changes">⚡ 新旧沪教版变动避坑 &amp; 全等/相似对比表</button>
+        </div>
+        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：九上第 28 章《相似三角形》（中考核心板块）</span>
+      </div>
+
+      <div data-roadmap-pane="chapters">
+        <div class="roadmap-grid">
+          <div class="roadmap-col" data-roadmap-grade="6">
+            <div class="text-xs font-bold mb-1">第一阶 · 六年级（空间直观）</div>
+            <div class="text-xs leading-relaxed opacity-90">
+              • <strong>六上 第4章《线段与角》</strong>：中点、角平分线、<strong>同角的余角相等</strong>（一线三等角倒角地基）<br>
+              • <strong>六下 第6章《圆与扇形》</strong>：弧长与扇形割补<br>
+              • <strong>六下 第8章《圆柱与圆锥》</strong>：侧面扇形弧长 = 底面圆周长
+            </div>
+          </div>
+
+          <div class="roadmap-col" data-roadmap-grade="7">
+            <div class="text-xs font-bold mb-1">第二阶 · 七年级（推理分水岭）</div>
+            <div class="text-xs leading-relaxed">
+              • <strong>七上 第14章《图形的运动》</strong>：旋转、翻折、中心对称<br>
+              • <strong>七下 第16章《相交线与平行线》</strong>：命题与证明前置<br>
+              • <strong>✅ 七下 第17章《三角形》</strong>：全等判定与辅助线<br>
+              <button type="button" class="action-chip mt-2" data-topic-switch="congruence">点击进入【专题01：全等三角形】→</button>
+            </div>
+          </div>
+
+          <div class="roadmap-col" data-roadmap-grade="8">
+            <div class="text-xs font-bold mb-1">第三阶 · 八年级（直角与四边形）</div>
+            <div class="text-xs leading-relaxed opacity-90">
+              • <strong>八上 第22章《直角三角形》</strong>：斜边中线、HL、勾股定理（射影定理基础）<br>
+              • <strong>八下 第23章《四边形》</strong>：平行四边形、<strong>三角形中位线（k=1/2 特例）</strong>、矩菱正<br>
+              • <strong>八下 第24章《平面直角坐标系》</strong>：距离与中点公式
+            </div>
+          </div>
+
+          <div class="roadmap-col is-current" data-roadmap-grade="9">
+            <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（中考压轴核心）</div>
+            <div class="text-xs leading-relaxed">
+              • <strong>🔥 九上 第28章《相似三角形》</strong>：比例线段、黄金分割、A/8/母子/一线三等角相似<br>
+              • <strong>九上 第29章《三角初步》</strong>：锐角三角比（本质即相似直角三角形边之比！）<br>
+              • <strong>九上 第30章《投影与视图》</strong> &amp; <strong>九下 第31章《圆》</strong><br>
+              <button type="button" class="action-chip mt-2" data-topic-switch="similarity">点击进入【专题02：相似三角形】→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-roadmap-pane="changes" class="hidden mt-3 space-y-2">
+        <div class="callout-box">
+          <strong>📌 2024—2026 新版沪教版（33章）vs 旧版（28章）刷题避坑提示：</strong><br>
+          1. <strong>几何推理大幅前置</strong>：新版在<strong>七下第16章</strong>即单设《命题与证明》，等腰三角形与中垂线同步前置至七下第18章。<br>
+          2. <strong>九上核心脉络</strong>：旧版《相似三角形》中的平面向量线性运算模块在新课标体系下有所弱化调整，复习重心更聚焦于<strong>平行线分线段成比例、相似基本模型识别与二次函数动点综合</strong>。
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比较维度</th>
+                <th>全等三角形（七下 17章 · △ABC ≌ △DEF）</th>
+                <th>相似三角形（九上 28章 · △ABC ∽ △DEF）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>本质区别</strong></td>
+                <td>形状相同且大小相等（相似比 k = 1）</td>
+                <td>形状相同，大小按比例缩放（相似比 k）</td>
+              </tr>
+              <tr>
+                <td><strong>一般判定</strong></td>
+                <td>SAS、ASA、AAS、SSS</td>
+                <td><strong>AA（最常用！）</strong>、SAS（两边成比例且夹角等）、SSS</td>
+              </tr>
+              <tr>
+                <td><strong>直角特有</strong></td>
+                <td>HL（斜边 + 一条直角边相等）</td>
+                <td>HL 相似（斜边与一条直角边对应成比例）</td>
+              </tr>
+              <tr>
+                <td><strong>核心性质</strong></td>
+                <td>对应线段、周长、面积全部相等</td>
+                <td>对应高/中线/角平分线/周长比为 k；<strong>面积比为 k²</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TOPIC 02 PANE: 九上第 28 章《相似三角形》（默认激活）
+         ===================================================================== -->
+    <div id="topic-pane-similarity">
+      <nav id="sim-stage-nav" class="stage-tabs" aria-label="相似三角形四关导航">
+        <button type="button" class="sim-stage-tab is-active" data-sim-stage="sim-stage-1">① 比例直觉：A/8字变形 · 面积 k² 铺砖 · 黄金分割</button>
+        <button type="button" class="sim-stage-tab" data-sim-stage="sim-stage-2">② 破题三剑客：正反A翻转 · 母子乘积式 · 作平行线</button>
+        <button type="button" class="sim-stage-tab" data-sim-stage="sim-stage-3">③ 中考压轴联动：K字动点极值 &amp; 手拉手旋转相似</button>
+        <button type="button" class="sim-stage-tab" data-sim-stage="sim-stage-4">④ 相似破题诊所（5道中考母题）</button>
+      </nav>
+
+      <!-- SIM STAGE 1 -->
+      <section id="sim-stage-1" class="sim-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 攻克九上 28.1 比例线段与相似性质三大高频失分点</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">比例与面积直觉实验室：把抽象的分数比变成看得见的几何缩放！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="sim1-mode-btn is-active" data-sim1mode="a8">📐 A 字 ↔ 8 字平行变形</button>
+            <button type="button" class="sim1-mode-btn" data-sim1mode="area">🧩 面积比 k² 铺砖揭秘</button>
+            <button type="button" class="sim1-mode-btn" data-sim1mode="golden">🌟 0.618 黄金分割探秘</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-sim1" aria-label="相似三角形比例线段与面积比互动实验画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Pane: A/8 -->
+            <div id="sim1-pane-a8" class="sim1-pane">
+              <div class="text-xs font-semibold mb-2">👆 直接在画布上按住点 E 上下拖动平行线（越过顶点 A 试试！）：</div>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-sim1-a" class="action-chip">🎯 标准正 A 字（看“上比全”陷阱）</button>
+                <button type="button" id="btn-sim1-8" class="action-chip">⏳ 越过顶点 A 变身 8 字沙漏型</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>平行线 DE 位置（正值为正A字，负值为8字型）</span>
+                  <span id="sim1-t-val" class="slider-val">正A (k=0.42)</span>
+                </div>
+                <input id="sim1-t" type="range" min="-0.72" max="0.88" step="0.02" value="0.42" />
+              </div>
+            </div>
+
+            <!-- Pane: Area k² -->
+            <div id="sim1-pane-area" class="sim1-pane hidden">
+              <div class="text-xs font-semibold mb-2">选择相似比 <code>k = AD : AB</code>，数一数里面能铺多少块全等小瓷砖：</div>
+              <div class="chip-row mb-3">
+                <button type="button" class="sim1-tile-btn" data-n="2">k = 1 : 2（中位线 · 4块砖）</button>
+                <button type="button" class="sim1-tile-btn is-active" data-n="3">k = 1 : 3（必考 · 9块砖）</button>
+                <button type="button" class="sim1-tile-btn" data-n="4">k = 1 : 4（16块砖）</button>
+              </div>
+              <div class="chip-row">
+                <button type="button" id="btn-sim1-tiles" class="action-chip is-active">🧩 显示内部小三角形瓷砖编号</button>
+                <button type="button" id="btn-sim1-lines" class="action-chip">📏 显示对应高之比（一维长度比 = k）</button>
+              </div>
+            </div>
+
+            <!-- Pane: Golden Ratio -->
+            <div id="sim1-pane-golden" class="sim1-pane hidden">
+              <div class="text-xs font-semibold mb-2">👆 拖动线段上的点 P，让“较长段²”恰好等于“全长 × 较短段”：</div>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-sim1-snap-golden" class="action-chip">✨ 一键吸附右黄金点 (AP ≈ 6.18)</button>
+                <button type="button" id="btn-sim1-snap-left" class="action-chip">🔄 一键吸附左对称黄金点 (AP ≈ 3.82)</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>分点位置 AP（总长 AB = 10）</span>
+                  <span id="sim1-golden-val" class="slider-val">AP = 6.18</span>
+                </div>
+                <input id="sim1-golden-x" type="range" min="1.5" max="8.5" step="0.01" value="6.18" />
+              </div>
+            </div>
+
+            <div id="sim1-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs opacity-75">已掌握上比全与面积比 k²？</span>
+              <button type="button" class="primary-next-btn" data-goto-sim-stage="sim-stage-2">下一关：正反A、母子型与平行辅助线 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIM STAGE 2 -->
+      <section id="sim-stage-2" class="sim-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 上海中考 23 题几何证明核心模型拆解</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">不平行怎么证相似？遇到乘积式怎么拆？没平行线怎么添辅助线？</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="sim2-model-btn is-active" data-sim2="antipara">① 正 A vs 反 A 翻转镜</button>
+            <button type="button" class="sim2-model-btn" data-sim2="mother">② 母子型 (AB²=BD·BC) &amp; 射影</button>
+            <button type="button" class="sim2-model-btn" data-sim2="auxpara">③ 过分点作平行线搭桥</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-sim2" aria-label="正反A字型、母子相似与平行辅助线互动演示画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Anti-parallel -->
+            <div id="sim2-pane-antipara" class="sim2-pane">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold">观察蓝点 D 翻折到右腰 AC 后，比例对应关系如何交叉互换：</span>
+                <button type="button" id="btn-sim2-flip" class="action-chip is-active">🔄 播放正 A ↔ 反 A 翻转动画</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>沿 ∠A 平分线翻转进度（0% 正A平行 → 100% 反A斜交）</span>
+                  <span id="sim2-flip-val" class="slider-val">反A字 (100%)</span>
+                </div>
+                <input id="sim2-flip" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+            </div>
+
+            <!-- Mother-Child -->
+            <div id="sim2-pane-mother" class="sim2-pane hidden">
+              <div class="chip-row mb-2">
+                <button type="button" class="sim2-mother-sub is-active" data-msub="general">一般共角共边母子型</button>
+                <button type="button" class="sim2-mother-sub" data-msub="right">📐 直角斜边高（射影定理三合一）</button>
+              </div>
+
+              <div id="sim2-mother-gen-box">
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>调节公共边 AB 长度（固定底边 BC = 9，实时验证 BD = AB²/9）</span>
+                    <span id="sim2-mother-ab-val" class="slider-val">6.0</span>
+                  </div>
+                  <input id="sim2-mother-ab" type="range" min="4.2" max="7.8" step="0.1" value="6.0" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>🔍 向下剥离小 △DBA（看清 AB 为什么在比例式里出现两次！）</span>
+                    <span id="sim2-mother-explode-val" class="slider-val">0%</span>
+                  </div>
+                  <input id="sim2-mother-explode" type="range" min="0" max="100" step="1" value="0" />
+                </div>
+              </div>
+
+              <div id="sim2-mother-rt-box" class="hidden">
+                <div class="text-xs opacity-85 mb-1">点击高亮三对相似直角三角形：</div>
+                <div class="chip-row mb-2">
+                  <button type="button" class="sim2-proj-pair is-active" data-pair="left">① 左母子 AB²=BD·BC</button>
+                  <button type="button" class="sim2-proj-pair" data-pair="right">② 右母子 AC²=CD·CB</button>
+                  <button type="button" class="sim2-proj-pair" data-pair="altitude">③ 左右双子 AD²=BD·CD</button>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>移动垂足 D 位置 BD（斜边 BC = 10）</span>
+                    <span id="sim2-proj-bd-val" class="slider-val">3.6</span>
+                  </div>
+                  <input id="sim2-proj-bd" type="range" min="2.0" max="8.0" step="0.2" value="3.6" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Aux Parallel -->
+            <div id="sim2-pane-auxpara" class="sim2-pane hidden">
+              <div class="text-xs font-semibold mb-1.5">第 1 步：选择过哪个分点添平行辅助线：</div>
+              <div class="chip-row mb-3">
+                <button type="button" class="sim2-aux-way" data-way="none">原图（无平行线卡壳）</button>
+                <button type="button" class="sim2-aux-way is-active" data-way="fromD">✨ 作法一：过 D 作 DG∥BE（双A字）</button>
+                <button type="button" class="sim2-aux-way" data-way="fromE">✨ 作法二：过 E 作 EK∥BC（A+8字）</button>
+              </div>
+
+              <div class="text-xs opacity-85 mb-1">第 2 步：自由改题目条件比值，验证辅助线通杀一切分比：</div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="text-xs opacity-75">底边 BD:DC =</span>
+                <button type="button" class="sim2-aux-mn is-active" data-mn="1:1">1 : 1 (中点)</button>
+                <button type="button" class="sim2-aux-mn" data-mn="1:2">1 : 2</button>
+                <button type="button" class="sim2-aux-mn" data-mn="2:1">2 : 1</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs opacity-75">侧腰 AE:EC =</span>
+                <button type="button" class="sim2-aux-pq" data-pq="1:1">1 : 1</button>
+                <button type="button" class="sim2-aux-pq is-active" data-pq="1:2">1 : 2</button>
+                <button type="button" class="sim2-aux-pq" data-pq="2:3">2 : 3</button>
+              </div>
+            </div>
+
+            <div id="sim2-note-box" class="callout-box"></div>
+          </div>
+        </div>
+
+        <div id="sim2-proof-box" class="callout-box mt-4"></div>
+
+        <div class="flex justify-between items-center mt-4">
+          <button type="button" class="action-chip" data-goto-sim-stage="sim-stage-1">← 返回第一关</button>
+          <button type="button" class="primary-next-btn" data-goto-sim-stage="sim-stage-3">下一关：K字动点二次函数 &amp; 旋转相似 →</button>
+        </div>
+      </section>
+
+      <!-- SIM STAGE 3 -->
+      <section id="sim-stage-3" class="sim-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 直击上海中考 24 / 25 题综合压轴</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">从七下全等升级九上压轴：一线三等角×二次函数极值 &amp; 手拉手旋转相似！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="sim3-mode-btn is-active" data-sim3="kfunc">📈 K 字相似 × 二次函数极值</button>
+            <button type="button" class="sim3-mode-btn" data-sim3="rotsim">🔄 手拉手“旋转相似”（可拖拽！）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-sim3" aria-label="中考压轴一线三等角动点函数与手拉手旋转相似画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <div id="sim3-pane-kfunc">
+              <div class="text-xs font-semibold mb-2">👆 直接拖动底边 MN 上的动点 P，同时观察右侧实时生成的抛物线轨迹！</div>
+              <div class="mb-2">
+                <button type="button" id="btn-sim3-max" class="action-chip is-active">🏆 一键移至中点 x = 5（看 BN 最大极值 6.25）</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>动点距离 MP = x（总底边 MN = 10，左高 AM = 4）</span>
+                  <span id="sim3-px-val" class="slider-val">x = 3.2</span>
+                </div>
+                <input id="sim3-px" type="range" min="1.2" max="8.8" step="0.1" value="3.2" />
+              </div>
+            </div>
+
+            <div id="sim3-pane-rotsim" class="hidden">
+              <div class="text-xs font-semibold mb-2">👆 直接在画布上按住黄点 C 随意拖动旋转缩放！</div>
+              <div class="chip-row mb-2">
+                <button type="button" class="sim3-rot-type is-active" data-rtype="60">含 60° 双直角△（BD = 2·AC）</button>
+                <button type="button" class="sim3-rot-type" data-rtype="45">含 45° 等腰直角△（BD = √2·AC）</button>
+                <button type="button" id="btn-sim3-spin" class="action-chip">🔄 自动旋转</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>🔍 剥离重叠相似三角形 △OAC ∽ △OBD（SAS 相似透视）</span>
+                  <span id="sim3-explode-val" class="slider-val">0%</span>
+                </div>
+                <input id="sim3-explode" type="range" min="0" max="100" step="1" value="0" />
+              </div>
+            </div>
+
+            <div id="sim3-insight-box" class="callout-box"></div>
+
+            <div class="callout-box">
+              <div class="text-xs leading-relaxed">
+                🔗 <strong>前后贯通提示</strong>：想对比 <code>k = 1</code> 时的一线三垂直全等和双等腰手拉手全等？随时可点顶部切换回
+                <button type="button" class="action-chip" data-topic-switch="congruence">专题 01 · 全等三角形</button> 对照印证！
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-sim-stage="sim-stage-2">← 返回第二关</button>
+              <button type="button" class="primary-next-btn" data-goto-sim-stage="sim-stage-4">进入第四关：5 道相似母题诊所 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIM STAGE 4 -->
+      <section id="sim-stage-4" class="sim-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 上海一模/中考高频失分题实战检验</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">相似三角形互动破题诊所：卡壳时先点“点亮破题辅助线”！</h2>
+          </div>
+          <span id="sim-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+
+        <div id="sim-clinic-pills" class="chip-row mb-3"></div>
+        <div id="sim-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 01 PANE: 七下第 17 章《全等三角形》（一键随时切换）
+         ===================================================================== -->
+    <div id="topic-pane-congruence" class="hidden">
+      <nav id="stage-nav-bar" class="stage-tabs" aria-label="全等三角形互动关卡导航">
+        <button type="button" class="stage-tab is-active" data-stage="stage-1">① 判定真相：为什么 SSA 会翻车？</button>
+        <button type="button" class="stage-tab" data-stage="stage-2">② 辅助线心法：三大变换破局</button>
+        <button type="button" class="stage-tab" data-stage="stage-3">③ 压轴变形记：一线三等角（K字型）</button>
+        <button type="button" class="stage-tab" data-stage="stage-4">④ 互动破题诊所（5关实战）</button>
+      </nav>
+
+      <!-- STAGE 1 -->
+      <section id="stage-1" class="stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 把死记硬背变成“眼见为实”</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">动手造三角形：为什么 3 个条件有时能锁死全等，有时却会翻车？</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="s1-mode-btn is-active" data-s1mode="ssa">⚠️ SSA 陷阱 → HL 奇迹</button>
+            <button type="button" class="s1-mode-btn" data-s1mode="sas">✅ SAS 铰链锁定</button>
+            <button type="button" class="s1-mode-btn" data-s1mode="asa">✅ ASA / AAS 激光交会</button>
+            <button type="button" class="s1-mode-btn" data-s1mode="sss">✅ SSS 刚性 vs AAA 缩放</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-s1" aria-label="全等三角形判定圆规摆动互动实验画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <div id="s1-controls-ssa" class="s1-control-pane">
+              <div class="text-xs font-semibold mb-2">🎯 快捷实验（点一下看神奇变化）：</div>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-s1-preset-trap" class="action-chip">🎯 一键复现 SSA 双解陷阱</button>
+                <button type="button" id="btn-s1-swing" class="action-chip">🧭 摆动圆规看双交点</button>
+                <button type="button" id="btn-s1-preset-hl" class="action-chip">⚡ 推到 ∠A=90°（变身八上 HL！）</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>已知角 ∠A（固定邻边 AB = 10）</span>
+                  <span id="s1-angle-a-val" class="slider-val">38°</span>
+                </div>
+                <input id="s1-angle-a" type="range" min="25" max="90" step="1" value="38" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>已知对边 BC = a（圆规半径）</span>
+                  <span id="s1-side-a-val" class="slider-val">7.5</span>
+                </div>
+                <input id="s1-side-a" type="range" min="4.0" max="12.5" step="0.1" value="7.5" />
+              </div>
+              <div class="mt-3">
+                <div class="text-xs opacity-75 mb-1">透视筛选：</div>
+                <div class="chip-row">
+                  <button type="button" class="s1-ssa-view is-active" data-view="both">叠放 △ABC₁ 与 △ABC₂</button>
+                  <button type="button" class="s1-ssa-view" data-view="obtuse">只看钝角 △ABC₁</button>
+                  <button type="button" class="s1-ssa-view" data-view="acute">只看锐角 △ABC₂</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="s1-controls-sas" class="s1-control-pane hidden">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>两边正中间的夹角 ∠A</span>
+                  <span id="s1-sas-angle-val" class="slider-val">58°</span>
+                </div>
+                <input id="s1-sas-angle" type="range" min="22" max="145" step="1" value="58" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>另一条已知边 AC = b</span>
+                  <span id="s1-sas-b-val" class="slider-val">8.0</span>
+                </div>
+                <input id="s1-sas-b" type="range" min="4.5" max="11.5" step="0.1" value="8.0" />
+              </div>
+            </div>
+
+            <div id="s1-controls-asa" class="s1-control-pane hidden">
+              <div class="mb-2">
+                <button type="button" id="btn-s1-aas-toggle" class="action-chip">切换看 AAS 视角（内角和转化）</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>左端点发射角 ∠A</span>
+                  <span id="s1-asa-angle1-val" class="slider-val">50°</span>
+                </div>
+                <input id="s1-asa-angle1" type="range" min="20" max="115" step="1" value="50" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>右端点发射角 ∠B</span>
+                  <span id="s1-asa-angle2-val" class="slider-val">60°</span>
+                </div>
+                <input id="s1-asa-angle2" type="range" min="20" max="115" step="1" value="60" />
+              </div>
+            </div>
+
+            <div id="s1-controls-sss" class="s1-control-pane hidden">
+              <div class="chip-row mb-2">
+                <button type="button" class="s1-sss-sub is-active" data-sub="sss">✅ SSS 三边唯一交点</button>
+                <button type="button" class="s1-sss-sub" data-sub="aaa">⚠️ AAA 无限缩放</button>
+              </div>
+              <div id="s1-sss-sliders">
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>左圆规半径 AC = b（底边 AB = 10）</span>
+                    <span id="s1-sss-b-val" class="slider-val">7.5</span>
+                  </div>
+                  <input id="s1-sss-b" type="range" min="3.5" max="11.0" step="0.1" value="7.5" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>右圆规半径 BC = a</span>
+                    <span id="s1-sss-a-val" class="slider-val">6.5</span>
+                  </div>
+                  <input id="s1-sss-a" type="range" min="3.5" max="11.0" step="0.1" value="6.5" />
+                </div>
+              </div>
+              <div id="s1-aaa-sliders" class="hidden">
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>保持三个角不变 · 缩放倍数 k</span>
+                    <span id="s1-aaa-scale-val" class="slider-val">1.30x</span>
+                  </div>
+                  <input id="s1-aaa-scale" type="range" min="0.55" max="1.50" step="0.05" value="1.30" />
+                </div>
+              </div>
+            </div>
+
+            <div id="s1-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs opacity-75">已搞懂判定真相？</span>
+              <button type="button" class="primary-next-btn" data-goto-stage="stage-2">下一关：三大辅助线 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2 -->
+      <section id="stage-2" class="stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 用七上《图形的运动》破解辅助线</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">旋转 180°、翻折、共顶点旋转，亲手把条件搬到一起！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="s2-model-btn is-active" data-model="median">① 遇中点：倍长中线</button>
+            <button type="button" class="s2-model-btn" data-model="bisector">② 证和差：截长补短</button>
+            <button type="button" class="s2-model-btn" data-model="hand">③ 共顶点：手拉手（可拖拽！）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-s2" aria-label="全等三角形三大辅助线动态演示画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <div id="s2-controls-median" class="s2-control-pane">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold">例题：AB=5，AC=9，D是中点，求中线 AD 范围</span>
+                <button type="button" id="btn-s2-med-play" class="action-chip is-active">▶ 一键演示倍长旋转 180°</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>绕中点 D 旋转 △ABD</span>
+                  <span id="s2-med-rot-val" class="slider-val">0°</span>
+                </div>
+                <input id="s2-med-rot" type="range" min="0" max="180" step="1" value="0" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>张合顶角 ∠BAC</span>
+                  <span id="s2-med-open-val" class="slider-val">82°</span>
+                </div>
+                <input id="s2-med-open" type="range" min="18" max="162" step="1" value="82" />
+              </div>
+              <div id="s2-med-telemetry" class="telemetry-bar"></div>
+            </div>
+
+            <div id="s2-controls-bisector" class="s2-control-pane hidden">
+              <div class="chip-row mb-2">
+                <button type="button" class="s2-bis-method is-active" data-method="cut">✂️ 截长法（截 AE=AB）</button>
+                <button type="button" class="s2-bis-method" data-method="extend">➕ 补短法（延 BF=BD）</button>
+                <button type="button" id="btn-s2-bis-play" class="action-chip">▶ 播放动画</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>辅助线翻折 / 延长进度</span>
+                  <span id="s2-bis-fold-val" class="slider-val">100%</span>
+                </div>
+                <input id="s2-bis-fold" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节 ∠C 大小（保持 ∠B = 2∠C）</span>
+                  <span id="s2-bis-anglec-val" class="slider-val">32°</span>
+                </div>
+                <input id="s2-bis-anglec" type="range" min="24" max="44" step="1" value="32" />
+              </div>
+              <div class="chip-row mt-2">
+                <button type="button" class="s2-step-btn is-active" data-step="0">全景高亮</button>
+                <button type="button" class="s2-step-btn" data-step="1">第1步：对称全等</button>
+                <button type="button" class="s2-step-btn" data-step="2">第2步：外角出等腰</button>
+              </div>
+            </div>
+
+            <div id="s2-controls-hand" class="s2-control-pane hidden">
+              <div class="chip-row mb-2">
+                <button type="button" class="s2-hand-shape is-active" data-shape="60">双等边三角形（60°）</button>
+                <button type="button" class="s2-hand-shape" data-shape="90">双等腰直角（90°）</button>
+                <button type="button" id="btn-s2-hand-spin" class="action-chip">🔄 自动旋转</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>🔍 剥离重叠三角形透视</span>
+                  <span id="s2-hand-explode-val" class="slider-val">0%</span>
+                </div>
+                <input id="s2-hand-explode" type="range" min="0" max="100" step="1" value="0" />
+              </div>
+              <div id="s2-hand-telemetry" class="telemetry-bar"></div>
+            </div>
+
+            <div id="s2-intuition-box" class="callout-box"></div>
+          </div>
+        </div>
+
+        <div id="s2-proof-box" class="callout-box mt-4"></div>
+
+        <div class="flex justify-between items-center mt-4">
+          <button type="button" class="action-chip" data-goto-stage="stage-1">← 返回第一关</button>
+          <button type="button" class="primary-next-btn" data-goto-stage="stage-3">下一关：K 字型变形记 →</button>
+        </div>
+      </section>
+
+      <!-- STAGE 3 -->
+      <section id="stage-3" class="stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 一线三等角（K 字型）动态变形器</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动点 A，亲眼看“同侧相加”如何变成“异侧相减”！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="s3-angle-btn is-active" data-kangle="90">📐 90° 一线三垂直</button>
+            <button type="button" class="s3-angle-btn" data-kangle="60">🔺 60° 一般一线三等角</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-s3" aria-label="一线三等角K字型动态拖拽画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" id="btn-s3-same" class="action-chip">同侧标准 K 字</button>
+              <button type="button" id="btn-s3-opp" class="action-chip">异侧变形 K 字</button>
+              <button type="button" id="btn-s3-coord" class="action-chip">开启坐标系秒杀模式</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>缩放比 k = PB / PA</span>
+                <span id="s3-scale-k-val" class="slider-val">1.00 (全等)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="s3-scale-k" type="range" min="0.6" max="1.5" step="0.05" value="1.0" />
+                <button type="button" id="btn-s3-reset-k" class="action-chip" style="white-space:nowrap;">重置 k=1</button>
+              </div>
+            </div>
+            <div id="s3-angle-strip" class="callout-box"></div>
+            <div id="s3-relation-card" class="callout-box"></div>
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-stage="stage-2">← 返回第二关</button>
+              <button type="button" class="primary-next-btn" data-goto-stage="stage-4">进入全等诊所 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4 -->
+      <section id="stage-4" class="stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 全等模型实战诊所</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">互动破题诊所：卡壳先点“点亮破题辅助线”！</h2>
+          </div>
+          <span id="clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="clinic-pills" class="chip-row mb-3"></div>
+        <div id="clinic-card-mount"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+  <script src="./similarity.js"></script>
+</body>
+</html>
