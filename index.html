@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-active-topic="similarity">
+<html lang="zh-CN" data-active-topic="circle">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 相似三角形 &amp; 全等三角形双专题</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖九上《相似三角形》（A/8字变形、面积比k²铺砖、黄金分割、正反A字翻转、母子乘积式、过分点作平行、一线三等角动点二次函数极值）与七下《全等三角形》深度互动精讲。" />
+  <title>沪教版初中几何互动精讲平台 · 圆 · 相似三角形 · 全等三角形三大核心专题</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖九下《圆》（垂径定理、双平行弦分类、圆周角360°拖动、切线长与内外心）、九上《相似三角形》与七下《全等三角形》深度互动精讲。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="app-shell">
     <!-- Top Multi-Topic Switcher Bar -->
     <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
-      <span class="text-xs font-bold opacity-75">📚 已解锁互动专题：</span>
-      <button type="button" class="topic-pill-btn is-active" data-topic-switch="similarity">
-        ★ 专题 02 · 九上第28章《相似三角形》（中考核心）
+      <span class="text-xs font-bold opacity-75">📚 已解锁三大几何支柱专题：</span>
+      <button type="button" class="topic-pill-btn is-active" data-topic-switch="circle">
+        ★ 专题 03 · 九下第31章《圆》（综合压轴 · 新）
+      </button>
+      <button type="button" class="topic-pill-btn" data-topic-switch="similarity">
+        专题 02 · 九上第28章《相似三角形》（比例核心）
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="congruence">
         专题 01 · 七下第17章《全等三角形》（推理分水岭）
@@ -22,10 +25,10 @@
 
     <!-- Dynamic Editorial Header -->
     <header class="page-header">
-      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上中考核心专题 02</div>
-      <h1 id="page-main-title" class="page-title">相似三角形：从“比例直觉”到“中考四大相似破题模型”</h1>
+      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 九下中考综合压轴专题 03</div>
+      <h1 id="page-main-title" class="page-title">圆：从“垂径·圆周角动态直觉”到“切线破题与多解避坑”</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        相似三角形是<strong>上海中考几何与二次函数压轴题（23/24/25题）的绝对核心</strong>。本实验室把易错的“上比全 vs 上比下”、面积比 <code>k²</code> 铺砖、正反 A 字翻转、母子乘积式、无平行作平行与一线三等角动点极值全部拆成可拖拽实验。
+        圆是初中平面几何<strong>集大成的终极板块</strong>（串联全等 <code>HL</code>、勾股方程与相似射影）。本实验室支持 360° 拖动圆周点看优劣弧互补切换、上下移动弦演示双平行弦同侧/异侧双解、自由拖动圆外点看切线长激光钳与内外心对比。
       </p>
 
       <div class="header-bar">
@@ -50,7 +53,7 @@
           <button type="button" class="action-chip is-active" data-roadmap-tab="chapters">📚 六至九年级 13 章几何全景路线</button>
           <button type="button" class="action-chip" data-roadmap-tab="changes">⚡ 新旧沪教版变动避坑 &amp; 全等/相似对比表</button>
         </div>
-        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：九上第 28 章《相似三角形》（中考核心板块）</span>
+        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：九下第 31 章《圆》（中考几何综合压轴）</span>
       </div>
 
       <div data-roadmap-pane="chapters">
@@ -58,8 +61,8 @@
           <div class="roadmap-col" data-roadmap-grade="6">
             <div class="text-xs font-bold mb-1">第一阶 · 六年级（空间直观）</div>
             <div class="text-xs leading-relaxed opacity-90">
-              • <strong>六上 第4章《线段与角》</strong>：中点、角平分线、<strong>同角的余角相等</strong>（一线三等角倒角地基）<br>
-              • <strong>六下 第6章《圆与扇形》</strong>：弧长与扇形割补<br>
+              • <strong>六上 第4章《线段与角》</strong>：中点、角平分线、<strong>同角的余角相等</strong><br>
+              • <strong>六下 第6章《圆与扇形》</strong>：弧长与扇形面积初步<br>
               • <strong>六下 第8章《圆柱与圆锥》</strong>：侧面扇形弧长 = 底面圆周长
             </div>
           </div>
@@ -68,17 +71,17 @@
             <div class="text-xs font-bold mb-1">第二阶 · 七年级（推理分水岭）</div>
             <div class="text-xs leading-relaxed">
               • <strong>七上 第14章《图形的运动》</strong>：旋转、翻折、中心对称<br>
-              • <strong>七下 第16章《相交线与平行线》</strong>：命题与证明前置<br>
+              • <strong>七下 第16章《相交线与平行线》</strong> &amp; <strong>第18章《等腰/中垂线》</strong>（外心基础！）<br>
               • <strong>✅ 七下 第17章《三角形》</strong>：全等判定与辅助线<br>
-              <button type="button" class="action-chip mt-2" data-topic-switch="congruence">点击进入【专题01：全等三角形】→</button>
+              <button type="button" class="action-chip mt-2" data-topic-switch="congruence">进入【专题01：全等三角形】→</button>
             </div>
           </div>
 
           <div class="roadmap-col" data-roadmap-grade="8">
             <div class="text-xs font-bold mb-1">第三阶 · 八年级（直角与四边形）</div>
             <div class="text-xs leading-relaxed opacity-90">
-              • <strong>八上 第22章《直角三角形》</strong>：斜边中线、HL、勾股定理（射影定理基础）<br>
-              • <strong>八下 第23章《四边形》</strong>：平行四边形、<strong>三角形中位线（k=1/2 特例）</strong>、矩菱正<br>
+              • <strong>八上 第22章《直角三角形》</strong>：斜边中线、HL、角平分线（内心基础！）、勾股定理<br>
+              • <strong>八下 第23章《四边形》</strong>：平行四边形、中位线、矩菱正<br>
               • <strong>八下 第24章《平面直角坐标系》</strong>：距离与中点公式
             </div>
           </div>
@@ -86,10 +89,13 @@
           <div class="roadmap-col is-current" data-roadmap-grade="9">
             <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（中考压轴核心）</div>
             <div class="text-xs leading-relaxed">
-              • <strong>🔥 九上 第28章《相似三角形》</strong>：比例线段、黄金分割、A/8/母子/一线三等角相似<br>
-              • <strong>九上 第29章《三角初步》</strong>：锐角三角比（本质即相似直角三角形边之比！）<br>
-              • <strong>九上 第30章《投影与视图》</strong> &amp; <strong>九下 第31章《圆》</strong><br>
-              <button type="button" class="action-chip mt-2" data-topic-switch="similarity">点击进入【专题02：相似三角形】→</button>
+              • <strong>✅ 九上 第28章《相似三角形》</strong>：A/8/母子/一线三等角相似<br>
+              • <strong>九上 第29章《三角初步》</strong> &amp; <strong>第30章《投影与视图》</strong><br>
+              • <strong>🔥 九下 第31章《圆》</strong>：垂径定理、圆周角、切线与正多边形<br>
+              <div class="chip-row mt-2">
+                <button type="button" class="action-chip" data-topic-switch="similarity">专题02：相似 →</button>
+                <button type="button" class="action-chip" data-topic-switch="circle">专题03：圆 →</button>
+              </div>
             </div>
           </div>
         </div>
@@ -99,7 +105,7 @@
         <div class="callout-box">
           <strong>📌 2024—2026 新版沪教版（33章）vs 旧版（28章）刷题避坑提示：</strong><br>
           1. <strong>几何推理大幅前置</strong>：新版在<strong>七下第16章</strong>即单设《命题与证明》，等腰三角形与中垂线同步前置至七下第18章。<br>
-          2. <strong>九上核心脉络</strong>：旧版《相似三角形》中的平面向量线性运算模块在新课标体系下有所弱化调整，复习重心更聚焦于<strong>平行线分线段成比例、相似基本模型识别与二次函数动点综合</strong>。
+          2. <strong>圆与三大支柱贯通</strong>：九下第31章《圆》高度依赖八上勾股定理（垂径弦心距）、HL全等（切线长）与九上相似三角形（圆周角导角造母子/反A相似）。
         </div>
         <div style="overflow-x:auto;">
           <table class="compare-table">
@@ -138,9 +144,219 @@
     </section>
 
     <!-- =====================================================================
-         TOPIC 02 PANE: 九上第 28 章《相似三角形》（默认激活）
+         TOPIC 03 PANE: 九下第 31 章《圆》（默认激活）
          ===================================================================== -->
-    <div id="topic-pane-similarity">
+    <div id="topic-pane-circle">
+      <nav id="cir-stage-nav" class="stage-tabs" aria-label="圆章节四关导航">
+        <button type="button" class="cir-stage-tab is-active" data-cir-stage="cir-stage-1">① 垂径与弦心距：拱桥方程 &amp; 双平行弦双解</button>
+        <button type="button" class="cir-stage-tab" data-cir-stage="cir-stage-2">② 圆周角 360° 拖拽：优劣弧突变 · 直径直角 · 内接四边形</button>
+        <button type="button" class="cir-stage-tab" data-cir-stage="cir-stage-3">③ 切线长激光钳 · 外心 vs 内心 · 正多边形与圆</button>
+        <button type="button" class="cir-stage-tab" data-cir-stage="cir-stage-4">④ 圆的破题诊所（5道中考高频母题）</button>
+      </nav>
+
+      <!-- CIRCLE STAGE 1 -->
+      <section id="cir-stage-1" class="cir-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 遇弦必作弦心距（垂径定理 + 勾股定理黄金组合）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">垂径定理实验室：上下拖动弦看勾股恒等式，一键破除双平行弦漏解魔咒！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="cir1-mode-btn is-active" data-cir1="chord">📐 垂径黄金直角△ &amp; 拱桥方程</button>
+            <button type="button" class="cir1-mode-btn" data-cir1="parallel">⚠️ 双平行弦同侧/异侧双解</button>
+            <button type="button" class="cir1-mode-btn" data-cir1="equiv">🔄 四量等价 &amp; 倍角弦打假</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-cir1" aria-label="圆的垂径定理与双平行弦互动实验画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <div id="cir1-pane-chord" class="cir1-pane">
+              <div class="text-xs font-semibold mb-2">👆 直接在圆内上下拖动蓝弦 AB，或点开拱桥设 R 方程模式：</div>
+              <div class="mb-2">
+                <button type="button" id="btn-cir1-bridge" class="action-chip">🌉 切换“赵州桥/隧道水位”设 R 列方程视角</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>移动弦 AB 的位置（半径固定 R = 5.0）</span>
+                  <span id="cir1-d-val" class="slider-val">d = 3.0</span>
+                </div>
+                <input id="cir1-d" type="range" min="-4.5" max="4.5" step="0.1" value="-3.0" />
+              </div>
+            </div>
+
+            <div id="cir1-pane-parallel" class="cir1-pane hidden">
+              <div class="text-xs font-semibold mb-2">已知 R = 5，平行弦 AB = 8、CD = 6，点击切换两弦相对圆心的位置：</div>
+              <div class="chip-row">
+                <button type="button" id="btn-cir1-same" class="action-chip">① 圆心同侧（间距 = 4 - 3 = 1）</button>
+                <button type="button" id="btn-cir1-opp" class="action-chip">② 滑过圆心到异侧（间距 = 4 + 3 = 7）</button>
+              </div>
+            </div>
+
+            <div id="cir1-pane-equiv" class="cir1-pane hidden">
+              <div class="text-xs opacity-85 mb-1">拖动单倍圆心角 α，对比两段相等小弦之和 <code>2AE</code> 与翻倍大角所对弦 <code>AC</code>：</div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>单倍圆心角 α vs 双倍圆心角 2α</span>
+                  <span id="cir1-equiv-val" class="slider-val">52° vs 104°</span>
+                </div>
+                <input id="cir1-equiv-ang" type="range" min="25" max="82" step="1" value="52" />
+              </div>
+            </div>
+
+            <div id="cir1-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs opacity-75">已掌握弦心距与双平行弦？</span>
+              <button type="button" class="primary-next-btn" data-goto-cir-stage="cir-stage-2">下一关：360° 拖动圆周角看突变 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CIRCLE STAGE 2 -->
+      <section id="cir-stage-2" class="cir-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 圆周角定理、直径直角与圆内接四边形导角</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">绕圆 360° 拖动点 P：亲眼看优弧“定角不变”如何在跨过弦端点瞬间突变为“互补角”！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="cir2-mode-btn is-active" data-cir2="inscribed">🎯 圆周角 360° 优劣弧漫游</button>
+            <button type="button" class="cir2-mode-btn" data-cir2="diameter">📐 直径所对 90° 直角轨迹</button>
+            <button type="button" class="cir2-mode-btn" data-cir2="cyclic">🔄 圆内接四边形对角互补</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-cir2" aria-label="圆周角定理360度拖拽互动实验画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <div id="cir2-pane-inscribed">
+              <div class="text-xs font-semibold mb-2">👆 直接按住圆周上的点 P 绕整圆拖动（注意滑进底部红弧时的突变！）：</div>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-cir2-major" class="action-chip">移至上方优弧（等于 ½∠AOB）</button>
+                <button type="button" id="btn-cir2-minor" class="action-chip">⚡ 移至底部劣弧（变互补角 180°-θ！）</button>
+                <button type="button" id="btn-cir2-aux" class="action-chip is-active">💡 显示辅助直径拆解 3 种证明位置</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节圆心角 ∠AOB 大小</span>
+                  <span id="cir2-central-val" class="slider-val">110° (圆周角 55°)</span>
+                </div>
+                <input id="cir2-central" type="range" min="60" max="164" step="2" value="110" />
+              </div>
+            </div>
+
+            <div id="cir2-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-cir-stage="cir-stage-1">← 返回第一关</button>
+              <button type="button" class="primary-next-btn" data-goto-cir-stage="cir-stage-3">下一关：切线长激光钳 &amp; 外心/内心 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CIRCLE STAGE 3 -->
+      <section id="cir-stage-3" class="cir-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 切线性质判定、切线长母图、双心对比与正多边形</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动圆外点 P 操控双切线激光钳，一张图打通全等 HL、垂径与相似射影！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="cir3-mode-btn is-active" data-cir3="tangent">✂️ 切线长激光钳（可拖进圆内！）</button>
+            <button type="button" class="cir3-mode-btn" data-cir3="centers">⚖️ 外接圆(外心) vs 内切圆(内心)</button>
+            <button type="button" class="cir3-mode-btn" data-cir3="polygon">⬡ 正多边形与圆求解器</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div class="canvas-frame">
+            <canvas id="canvas-cir3" aria-label="圆的切线长定理、内外心与正多边形互动画布"></canvas>
+          </div>
+
+          <div class="space-y-4">
+            <div id="cir3-pane-tangent" class="cir3-pane">
+              <div class="text-xs font-semibold mb-2">👆 直接在画布上随意拖动黄点 P（试试把它拖进圆内部，再拉远到圆外！）：</div>
+              <div class="chip-row">
+                <button type="button" id="btn-cir3-tan-aux" class="action-chip is-active">💡 点亮切点半径与射影直角网 (OA²=OH·OP)</button>
+                <button type="button" id="btn-cir3-tan-reset" class="action-chip">重置标准位置</button>
+              </div>
+            </div>
+
+            <div id="cir3-pane-centers" class="cir3-pane hidden">
+              <div class="chip-row mb-2">
+                <button type="button" class="cir3-center-sub is-active" data-csub="circum">🔵 外接圆与外心（中垂线交点）</button>
+                <button type="button" class="cir3-center-sub" data-csub="inscribed">🟠 直角△内切圆与内心 r=(a+b-c)/2</button>
+              </div>
+
+              <div id="cir3-circum-box">
+                <div class="mb-1.5">
+                  <button type="button" id="btn-cir3-rt90" class="action-chip">📐 一键锁定 ∠A = 90°（看外心精准落到斜边中点！）</button>
+                </div>
+                <div class="slider-group">
+                  <div class="slider-label">
+                    <span>调节顶角 ∠BAC（锐角在内部 → 直角在斜边中点 → 钝角跑到外部！）</span>
+                    <span id="cir3-apex-val" class="slider-val">90°</span>
+                  </div>
+                  <input id="cir3-apex" type="range" min="52" max="124" step="1" value="90" />
+                </div>
+              </div>
+
+              <div id="cir3-inscribed-box" class="hidden">
+                <div class="text-xs opacity-85 mb-1.5">切换经典勾股直角三角形，看颜色切线段如何拼出斜边：</div>
+                <div class="chip-row">
+                  <button type="button" class="cir3-ins-preset" data-tri="3-4-5">3 - 4 - 5 (r = 1)</button>
+                  <button type="button" class="cir3-ins-preset is-active" data-tri="6-8-10">6 - 8 - 10 (r = 2)</button>
+                  <button type="button" class="cir3-ins-preset" data-tri="5-12-13">5 - 12 - 13 (r = 2)</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="cir3-pane-polygon" class="cir3-pane hidden">
+              <div class="text-xs font-semibold mb-2">切换圆内接正多边形边数 n（外接圆半径固定 R = 6）：</div>
+              <div class="chip-row">
+                <button type="button" class="cir3-poly-btn" data-n="3">正三角形 (n=3 · 半角60°)</button>
+                <button type="button" class="cir3-poly-btn" data-n="4">正方形 (n=4 · 半角45°)</button>
+                <button type="button" class="cir3-poly-btn is-active" data-n="6">正六边形 (n=6 · 边长=R)</button>
+              </div>
+            </div>
+
+            <div id="cir3-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-cir-stage="cir-stage-2">← 返回第二关</button>
+              <button type="button" class="primary-next-btn" data-goto-cir-stage="cir-stage-4">进入第四关：5 道圆高频母题诊所 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CIRCLE STAGE 4 -->
+      <section id="cir-stage-4" class="cir-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 垂径·直径圆周角·切线·内外心实战检验</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">圆的互动破题诊所：卡壳时先点“点亮破题辅助线”！</h2>
+          </div>
+          <span id="cir-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="cir-clinic-pills" class="chip-row mb-3"></div>
+        <div id="cir-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 02 PANE: 九上第 28 章《相似三角形》（一键随时切换）
+         ===================================================================== -->
+    <div id="topic-pane-similarity" class="hidden">
       <nav id="sim-stage-nav" class="stage-tabs" aria-label="相似三角形四关导航">
         <button type="button" class="sim-stage-tab is-active" data-sim-stage="sim-stage-1">① 比例直觉：A/8字变形 · 面积 k² 铺砖 · 黄金分割</button>
         <button type="button" class="sim-stage-tab" data-sim-stage="sim-stage-2">② 破题三剑客：正反A翻转 · 母子乘积式 · 作平行线</button>
@@ -717,5 +933,6 @@
 
   <script src="./app.js"></script>
   <script src="./similarity.js"></script>
+  <script src="./circle.js"></script>
 </body>
 </html>

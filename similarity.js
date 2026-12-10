@@ -219,6 +219,10 @@
   // Global Topic Switcher (Topic 01 全等 <-> Topic 02 相似)
   // =========================================================================
   function switchTopic(topic) {
+    if (window.switchGeometryTopic) {
+      window.switchGeometryTopic(topic);
+      return;
+    }
     document.documentElement.setAttribute('data-active-topic', topic);
     document.querySelectorAll('[data-topic-switch]').forEach((btn) => {
       const isMatch = btn.getAttribute('data-topic-switch') === topic;
@@ -229,6 +233,8 @@
 
     const paneCong = document.getElementById('topic-pane-congruence');
     const paneSim = document.getElementById('topic-pane-similarity');
+    const paneCir = document.getElementById('topic-pane-circle');
+    paneCir?.classList.add('hidden');
     const eyebrowEl = document.getElementById('page-eyebrow');
     const titleEl = document.getElementById('page-main-title');
     const subEl = document.getElementById('page-main-subtitle');
@@ -251,7 +257,7 @@
       if (locEl) locEl.textContent = '当前坐标：九上第 28 章《相似三角形》（中考核心板块）';
       updateSimProgress();
       requestAnimationFrame(redrawSimilarityAll);
-    } else {
+    } else if (topic === 'congruence') {
       paneSim?.classList.add('hidden');
       paneCong?.classList.remove('hidden');
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 七下分水岭核心专题 01';
@@ -1847,6 +1853,7 @@
   }
 
   function redrawSimilarityAll() {
+    updateSimProgress();
     drawSimStage1();
     drawSimStage2();
     drawSimStage3();
@@ -1859,7 +1866,10 @@
     initSimStage2();
     initSimStage3();
     renderSimClinic();
-    switchTopic('similarity');
+    const initialTopic = document.documentElement.getAttribute('data-active-topic') || 'similarity';
+    if (!window.switchGeometryTopic) {
+      switchTopic(initialTopic);
+    }
 
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => requestAnimationFrame(redrawSimilarityAll));
