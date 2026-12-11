@@ -202,6 +202,118 @@
     return x;
   }
 
+  // Outward normal offset so vertex labels never collide with chords or radii
+  function outwardOffset(pt, center, dist = 18) {
+    const dx = pt.x - center.x;
+    const dy = pt.y - center.y;
+    const len = Math.hypot(dx, dy) || 1;
+    return { ox: (dx / len) * dist, oy: (dy / len) * dist };
+  }
+
+  function setInvariants(elId, items) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = items
+      .map(
+        (it) =>
+          `<div class="inv-chip ${it.highlight ? 'is-highlight' : ''}"><span class="inv-chip-label">${it.label}</span><span class="inv-chip-val">${it.val}</span></div>`
+      )
+      .join('');
+  }
+
+  function setSnapBadge(elId, snapped, text) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.classList.toggle('is-idle', !snapped);
+    el.textContent = text;
+  }
+
+  // Reusable 3-Level Auxiliary Line Scaffolding + Interactive ∵/∴ Fill-in-the-Blank Proof
+  function mountProofScaffold(mountId, cfg) {
+    const mount = document.getElementById(mountId);
+    if (!mount) return;
+    const state = { level: 0, solved: {}, wrong: {} };
+
+    function render() {
+      const l = state.level;
+      const allSolved = cfg.steps.every((_, i) => state.solved[i]);
+      mount.innerHTML = `
+        <div class="scaffold-bar">
+          <button type="button" class="scaffold-lvl-btn ${l >= 1 ? 'is-active' : ''}" data-slvl="1">① 第 1 级：高亮关键条件</button>
+          <button type="button" class="scaffold-lvl-btn ${l >= 2 ? 'is-active' : ''}" data-slvl="2">② 第 2 级：联想模型口诀</button>
+          <button type="button" class="scaffold-lvl-btn ${l >= 3 ? 'is-active' : ''}" data-slvl="3">③ 第 3 级：辅助线 + ∵/∴ 填空</button>
+        </div>
+        ${
+          l === 0
+            ? `<div class="text-xs opacity-80">按范希尔思维顺序：先在上方画布亲手拖拽观察规律，再依次点开 1→2→3 级脚手架完成严谨推导！</div>`
+            : ''
+        }
+        ${
+          l >= 1
+            ? `<div class="proof-line"><strong>【第 1 级 · 关键条件】</strong>${cfg.level1}</div>`
+            : ''
+        }
+        ${
+          l >= 2
+            ? `<div class="proof-line"><strong>【第 2 级 · 联想模型】</strong>${cfg.level2}</div>`
+            : ''
+        }
+        ${
+          l >= 3
+            ? `<div class="proof-line"><strong>【第 3 级 · 辅助线构造】</strong>${cfg.level3}</div>
+               <div class="space-y-2 mt-2">
+                 ${cfg.steps
+                   .map((st, si) => {
+                     const ok = !!state.solved[si];
+                     const badIdx = state.wrong[si];
+                     const choicesHtml = st.choices
+                       .map((ch, ci) => {
+                         const cls = ok && ci === st.correct ? 'is-correct' : !ok && badIdx === ci ? 'is-wrong' : '';
+                         return `<button type="button" class="proof-blank-btn ${cls}" data-step="${si}" data-choice="${ci}">${ch}</button>`;
+                       })
+                       .join('');
+                     return `<div class="proof-line ${ok ? 'is-solved' : ''}">
+                       <span>${st.prefix}</span>
+                       <span class="proof-blank-choices">${choicesHtml}</span>
+                       <span>${st.suffix}</span>
+                       ${ok ? `<span class="text-xs font-bold" style="color:var(--success);margin-left:6px;">✓ ${st.feedback}</span>` : ''}
+                     </div>`;
+                   })
+                   .join('')}
+               </div>
+               ${allSolved ? `<div class="snap-badge mt-2">🎉 全部推理空已填对！严谨的 ∵ / ∴ 几何证明已打通！</div>` : ''}`
+            : ''
+        }
+      `;
+
+      mount.querySelectorAll('[data-slvl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = parseInt(btn.getAttribute('data-slvl'), 10);
+          state.level = target;
+          if (cfg.onLevelChange) cfg.onLevelChange(target);
+          render();
+        });
+      });
+
+      mount.querySelectorAll('[data-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const si = parseInt(btn.getAttribute('data-step'), 10);
+          const ci = parseInt(btn.getAttribute('data-choice'), 10);
+          if (ci === cfg.steps[si].correct) {
+            state.solved[si] = true;
+            delete state.wrong[si];
+            if (cfg.onStepSolve) cfg.onStepSolve(si);
+          } else {
+            state.wrong[si] = ci;
+          }
+          render();
+        });
+      });
+    }
+
+    render();
+  }
+
   // =========================================================================
   // Progress Tracking for Topic 03 Circle (9 milestones)
   // =========================================================================
@@ -292,14 +404,13 @@
   // CIRCLE STAGE 1: 垂径定理（知二推三 & 拱桥方程）· 双平行弦双解 · 四量等价
   // =========================================================================
   const cir1State = {
-    mode: 'chord', // 'chord' | 'parallel' | 'equiv'
-    chordY: -3.0, // signed y in [-4.5, 4.5], R = 5.0 (negative = above center O, positive = below)
+    mode: 'chord', // 'chord' | 'parallel' | 'counter' | 'equiv'
+    chordY: -3.0,
     bridgeMode: false,
     draggingChord: false,
     lastCenter: { x: 200, y: 165, unit: 24 },
-    // Parallel chords: R=5, AB=8 (y = -3), CD=6 (y = -4 same side OR +4 opposite side)
     paraY2: -4.0,
-    // Equiv: central angle alpha (30..85) comparing alpha vs 2*alpha
+    counterAng: 52,
     equivAlpha: 52
   };
 
@@ -311,7 +422,7 @@
     ctx.clearRect(0, 0, width, height);
 
     const Rpx = Math.min(width, height) * 0.37;
-    const unit = Rpx / 5; // R = 5.0 units
+    const unit = Rpx / 5;
     const O = { x: width * 0.5, y: height * 0.51 };
     cir1State.lastCenter = { x: O.x, y: O.y, unit };
 
@@ -321,18 +432,19 @@
       drawCir1Chord(ctx, O, Rpx, unit, colors);
     } else if (cir1State.mode === 'parallel') {
       drawCir1Parallel(ctx, O, Rpx, unit, colors);
+    } else if (cir1State.mode === 'counter') {
+      drawCir1Counter(ctx, O, Rpx, colors);
     } else {
       drawCir1Equiv(ctx, O, Rpx, unit, colors);
     }
   }
 
   function drawCir1Chord(ctx, O, Rpx, unit, colors) {
-    const yU = cir1State.chordY; // in [-4.5, 4.5]
+    const yU = cir1State.chordY;
     const d = Math.abs(yU);
     const halfL = Math.sqrt(Math.max(0, 25 - d * d));
-    const hSag = 5 - d; // 拱高
+    const hSag = 5 - d;
 
-    // Vertical diameter CD
     const Ctop = { x: O.x, y: O.y - Rpx };
     const Dbot = { x: O.x, y: O.y + Rpx };
     drawSegment(ctx, Ctop, Dbot, colors.border, 1.6, [5, 4]);
@@ -341,23 +453,23 @@
     const A = { x: O.x - halfL * unit, y: M.y };
     const B = { x: O.x + halfL * unit, y: M.y };
 
-    // Highlight Golden Rt△OAM
     drawPolygonFill(ctx, [O, A, M], colors.emerald, 0.2);
     drawSegment(ctx, O, A, colors.emerald, 2.8);
     drawSegment(ctx, O, M, colors.amber, 2.8);
     drawSegment(ctx, A, B, colors.blue, 3.2);
 
-    // Sagitta (拱高) highlight from M to nearer pole
     const pole = yU <= 0 ? Ctop : Dbot;
     drawSegment(ctx, M, pole, colors.coral, 3);
 
-    if (d > 0.35) {
+    if (d > 0.25) {
       drawRightAngleMark(ctx, M, O, B, 9, colors.amber);
     }
 
+    const offA = outwardOffset(A, O, 18);
+    const offB = outwardOffset(B, O, 20);
     drawPoint(ctx, O.x, O.y, 'O', colors.fg, { ox: 14, oy: 4 });
-    drawPoint(ctx, A.x, A.y, 'A', colors.blue, { ox: -15, oy: 0 });
-    drawPoint(ctx, B.x, B.y, 'B (👆上下拖弦)', colors.blue, { draggable: true, ox: 46, oy: 0 });
+    drawPoint(ctx, A.x, A.y, 'A', colors.blue, { ox: offA.ox, oy: offA.oy });
+    drawPoint(ctx, B.x, B.y, 'B(👆拖)', colors.blue, { draggable: true, ox: offB.ox + 16, oy: offB.oy });
     drawPoint(ctx, M.x, M.y, 'M', colors.amber, { ox: 13, oy: yU <= 0 ? 14 : -13, radius: 4 });
     drawPoint(ctx, pole.x, pole.y, yU <= 0 ? 'C(拱顶)' : 'D(弧顶)', colors.coral, {
       oy: yU <= 0 ? -14 : 16,
@@ -380,6 +492,21 @@
     ctx.fillText(`拱高 h=${hSag.toFixed(2)}`, O.x + 8, (M.y + pole.y) / 2);
     ctx.restore();
 
+    setInvariants('cir1-invariants', [
+      { label: '半径 R', val: '5.00' },
+      { label: '弦心距 d', val: d.toFixed(2) },
+      { label: '半弦 AM', val: halfL.toFixed(2) },
+      { label: '勾股不变量 d²+AM²', val: `${(d * d + halfL * halfL).toFixed(2)} = R²`, highlight: true }
+    ]);
+
+    if (Math.abs(d - 3.0) < 0.01) {
+      setSnapBadge('cir1-snap-badge', true, '🧲 已磁吸经典 3-4-5 勾股态：d = 3.0，半弦 AM = 4.0，拱高 h = 2.0！');
+    } else if (d < 0.05) {
+      setSnapBadge('cir1-snap-badge', true, '🧲 已磁吸极限态（直径）：d = 0，弦长 AB = 2R = 10.0 达到最大值！');
+    } else {
+      setSnapBadge('cir1-snap-badge', false, '🧲 拖近 d = 3.0（3-4-5 勾股态）或 d = 0（直径极限态）将自动磁吸');
+    }
+
     const box = document.getElementById('cir1-insight-box');
     if (box) {
       if (cir1State.bridgeMode) {
@@ -388,14 +515,13 @@
         <strong>破题铁律</strong>：设半径 <code>OA = OC = R</code>，则弦心距 <strong><code>OM = R - ${hSag.toFixed(2)}</code></strong>，钻进黄金直角△列勾股方程：
         <code>(R - ${hSag.toFixed(2)})² + ${halfL.toFixed(2)}² = R²</code>，展开后 <code>R²</code> 直接消掉，秒解一次方程得 <code>R = 5</code>！`;
       } else {
-        box.innerHTML = `<strong style="color:${colors.emerald}">📐 垂径定理“黄金直角三角形”</strong>：遇弦必作弦心距 <code>OM ⊥ AB</code>！半弦 <code>AM = ${halfL.toFixed(2)}</code>、弦心距 <code>d = ${d.toFixed(2)}</code>、半径 <code>R = 5</code> 永远满足 <strong><code>d² + (AB/2)² = R²</code></strong>（${(d * d).toFixed(2)} + ${(halfL * halfL).toFixed(2)} = 25）！<br>
-        ⚠️ <strong>“知二推三”大坑</strong>：推论“平分弦（<strong>不是直径</strong>）的直径垂直于弦”——被平分的弦绝不能是直径，因为任意两条直径都互相平分，但它们不一定垂直！`;
+        box.innerHTML = `<strong style="color:${colors.emerald}">📐 垂径定理“黄金直角三角形”</strong>：遇弦必作弦心距 <code>OM ⊥ AB</code>！半弦 <code>AM = ${halfL.toFixed(2)}</code>、弦心距 <code>d = ${d.toFixed(2)}</code>、半径 <code>R = 5</code> 永远满足 <strong><code>d² + (AB/2)² = R²</code></strong>！<br>
+        👉 想看“平分弦的直径不一定垂直”的<strong>反例推翻演示</strong>？点上方「🚫 反例」标签亲手旋转两条直径！`;
       }
     }
   }
 
   function drawCir1Parallel(ctx, O, Rpx, unit, colors) {
-    // R = 5, AB = 8 at y1 = -3 (d1 = 3), CD = 6 at y2 = paraY2 (-4 same side -> +4 opp side)
     const y1 = -3.0;
     const half1 = 4.0;
     const y2 = cir1State.paraY2;
@@ -410,26 +536,19 @@
     const C = { x: O.x - half2 * unit, y: N.y };
     const D = { x: O.x + half2 * unit, y: N.y };
 
-    // Shaded band between parallel chords AB and CD
     drawPolygonFill(ctx, [A, B, D, C], y2 < 0 ? colors.amber : colors.coral, 0.16);
-
-    // Center perpendicular line MN
     drawSegment(ctx, { x: O.x, y: O.y - Rpx }, { x: O.x, y: O.y + Rpx }, colors.border, 1.5, [4, 4]);
     drawSegment(ctx, M, N, colors.emerald, 3.4);
-
-    // Radii OA and OC
     drawSegment(ctx, O, A, colors.blue, 2, [4, 3]);
     drawSegment(ctx, O, C, colors.coral, 2, [4, 3]);
-
-    // Chords AB and CD
     drawSegment(ctx, A, B, colors.blue, 3);
     drawSegment(ctx, C, D, colors.coral, 3);
 
     drawPoint(ctx, O.x, O.y, 'O(R=5)', colors.fg, { ox: 26, oy: 4 });
-    drawPoint(ctx, A.x, A.y, 'A', colors.blue, { ox: -14, oy: 0 });
-    drawPoint(ctx, B.x, B.y, 'B (弦AB=8, 距圆心3)', colors.blue, { ox: 60, oy: 4 });
-    drawPoint(ctx, C.x, C.y, 'C', colors.coral, { ox: -14, oy: 0 });
-    drawPoint(ctx, D.x, D.y, 'D (弦CD=6, 距圆心4)', colors.coral, { ox: 60, oy: y2 < 0 ? -6 : 6 });
+    drawPoint(ctx, A.x, A.y, 'A', colors.blue, { ox: -15, oy: 0 });
+    drawPoint(ctx, B.x, B.y, 'B(AB=8)', colors.blue, { ox: 34, oy: 4 });
+    drawPoint(ctx, C.x, C.y, 'C', colors.coral, { ox: -15, oy: 0 });
+    drawPoint(ctx, D.x, D.y, 'D(CD=6)', colors.coral, { ox: 34, oy: y2 < 0 ? -6 : 6 });
 
     const dist = Math.abs(y2 - y1);
     ctx.save();
@@ -438,16 +557,71 @@
     ctx.fillText(`两弦距离 MN = ${dist.toFixed(1)}`, O.x - 115, (M.y + N.y) / 2);
     ctx.restore();
 
+    const isSame = y2 < 0;
+    setInvariants('cir1-invariants', [
+      { label: '弦心距 d₁ (AB=8)', val: '3.0' },
+      { label: '弦心距 d₂ (CD=6)', val: '4.0' },
+      { label: '位置关系', val: isSame ? '圆心同侧' : '圆心异侧' },
+      { label: '两弦间距 MN', val: `${dist.toFixed(1)} (${isSame ? 'd₂-d₁' : 'd₂+d₁'})`, highlight: true }
+    ]);
+    setSnapBadge('cir1-snap-badge', true, isSame ? '⚠️ 同侧解：MN = 4 - 3 = 1.0' : '⚠️ 异侧解：MN = 4 + 3 = 7.0（无图必写双解！）');
+
     const box = document.getElementById('cir1-insight-box');
     if (box) {
-      const isSame = y2 < 0;
       box.innerHTML = isSame
         ? `<strong style="color:${colors.amber}">⚠️ 情况①：双平行弦在圆心【同侧】⇒ 距离相减！</strong><br>
-           半径 <code>R = 5</code>，弦 <code>AB = 8 ⇒ d₁ = √(5²-4²) = 3</code>；弦 <code>CD = 6 ⇒ d₂ = √(5²-3²) = 4</code>。<br>
-           当两弦都在圆心上方时，间距 <strong><code>MN = d₂ - d₁ = 4 - 3 = 1</code></strong>！点上方按钮把红弦滑到圆心下方看第二种答案！`
+           半径 <code>R = 5</code>，弦 <code>AB = 8 ⇒ d₁ = 3</code>；弦 <code>CD = 6 ⇒ d₂ = 4</code>。同侧间距 <strong><code>MN = d₂ - d₁ = 1</code></strong>！`
         : `<strong style="color:${colors.coral}">⚠️ 情况②：双平行弦在圆心【异侧】⇒ 距离相加！</strong><br>
-           当两弦分别在圆心 O 上下两侧时，间距瞬间变成 <strong><code>MN = d₂ + d₁ = 4 + 3 = 7</code></strong>！<br>
-           📌 <strong>中考铁律</strong>：无图圆题只要出现“两条平行弦求距离 / 求圆内接梯形高”，<strong>100% 要分圆心同侧（d₂-d₁）与异侧（d₂+d₁）写双解</strong>！`;
+           异侧间距瞬间变成 <strong><code>MN = d₂ + d₁ = 7</code></strong>！无图圆题出现两条平行弦求距离，<strong>100% 写同侧/异侧双解</strong>！`;
+    }
+  }
+
+  function drawCir1Counter(ctx, O, Rpx, colors) {
+    const ang = cir1State.counterAng;
+    const rad = ang * DEG;
+    const A = { x: O.x - Rpx, y: O.y };
+    const B = { x: O.x + Rpx, y: O.y };
+    const C = { x: O.x + Rpx * Math.cos(-rad), y: O.y + Rpx * Math.sin(-rad) };
+    const D = { x: O.x - Rpx * Math.cos(-rad), y: O.y - Rpx * Math.sin(-rad) };
+
+    const isPerp = Math.abs(ang - 90) <= 0.5;
+    drawSegment(ctx, A, B, colors.blue, 3.2);
+    drawSegment(ctx, C, D, isPerp ? colors.emerald : colors.coral, 3.2);
+
+    if (isPerp) {
+      drawRightAngleMark(ctx, O, B, C, 12, colors.emerald);
+    } else {
+      drawAngleArc(ctx, O, B, C, 28, colors.coral, `${Math.round(ang)}° ≠ 90°`);
+    }
+
+    const offA = outwardOffset(A, O, 18);
+    const offB = outwardOffset(B, O, 18);
+    const offC = outwardOffset(C, O, 18);
+    const offD = outwardOffset(D, O, 18);
+    drawPoint(ctx, A.x, A.y, 'A', colors.blue, offA);
+    drawPoint(ctx, B.x, B.y, 'B(直径)', colors.blue, { ox: offB.ox + 14, oy: offB.oy });
+    drawPoint(ctx, C.x, C.y, 'C(直径)', isPerp ? colors.emerald : colors.coral, { ox: offC.ox + 10, oy: offC.oy });
+    drawPoint(ctx, D.x, D.y, 'D', isPerp ? colors.emerald : colors.coral, offD);
+    drawPoint(ctx, O.x, O.y, 'O(中点)', colors.amber, { ox: 0, oy: 18, radius: 5.5 });
+
+    setInvariants('cir1-invariants', [
+      { label: 'OA 与 OB', val: 'OA = OB = R（已平分！）' },
+      { label: 'OC 与 OD', val: 'OC = OD = R（过圆心！）' },
+      { label: '两直径夹角', val: `${Math.round(ang)}°`, highlight: isPerp },
+      { label: '是否垂直？', val: isPerp ? '✅ 恰好 90° 垂直' : '🚫 否！反例成立' }
+    ]);
+    setSnapBadge(
+      'cir1-snap-badge',
+      isPerp,
+      isPerp ? '🧲 已磁吸 90° 临界态：仅在此角度下两直径才垂直！' : `🚫 反例成立：直径 CD 平分直径 AB，但夹角 ${Math.round(ang)}° ≠ 90°！`
+    );
+
+    const box = document.getElementById('cir1-insight-box');
+    if (box) {
+      box.innerHTML = isPerp
+        ? `<strong style="color:${colors.emerald}">📐 临界特例（90°）</strong>：只有当两直径夹角恰好为 90° 时才垂直；把滑块向左或向右移开，反例立刻现形！`
+        : `<strong style="color:${colors.coral}">🚫 一眼推翻错误命题“平分弦的直径一定垂直于弦”！</strong><br>
+           看图：蓝色 AB 本身也是一条<strong>弦（直径是最长的弦）</strong>，红色直径 CD 经过圆心 O 且把 AB 完美平分（<code>OA = OB = R</code>），但两直径夹角是 <strong><code>${Math.round(ang)}° ≠ 90°</code></strong>！所以课本推论绝不能漏掉括号里的四个字——<strong>“（不是直径）”</strong>！`;
     }
   }
 
@@ -465,8 +639,6 @@
     drawSegment(ctx, O, A, colors.fg, 2);
     drawSegment(ctx, O, E, colors.fg, 2, [4, 3]);
     drawSegment(ctx, O, C, colors.fg, 2);
-
-    // Two equal sub-chords AE and EC vs doubled-angle chord AC
     drawSegment(ctx, A, E, colors.blue, 3);
     drawSegment(ctx, E, C, colors.blue, 3);
     drawSegment(ctx, A, C, colors.coral, 3.2);
@@ -475,17 +647,24 @@
     drawAngleArc(ctx, O, E, C, 30, colors.blue, `${cir1State.equivAlpha}°`);
 
     drawPoint(ctx, O.x, O.y, 'O', colors.fg, { oy: 18 });
-    drawPoint(ctx, A.x, A.y, 'A', colors.blue, { ox: -14, oy: -6 });
-    drawPoint(ctx, E.x, E.y, 'E (弧中点)', colors.amber, { oy: -15 });
-    drawPoint(ctx, C.x, C.y, 'C', colors.blue, { ox: 14, oy: -6 });
+    drawPoint(ctx, A.x, A.y, 'A', colors.blue, outwardOffset(A, O, 18));
+    drawPoint(ctx, E.x, E.y, 'E(弧中点)', colors.amber, { oy: -16 });
+    drawPoint(ctx, C.x, C.y, 'C', colors.blue, outwardOffset(C, O, 18));
 
     const singleChord = 2 * 5 * Math.sin(alpha / 2);
     const doubleChord = 2 * 5 * Math.sin(alpha);
+    setInvariants('cir1-invariants', [
+      { label: '两段小弦之和 2AE', val: (2 * singleChord).toFixed(2) },
+      { label: '倍角大弦 AC', val: doubleChord.toFixed(2) },
+      { label: '差值 2AE - AC', val: `${(2 * singleChord - doubleChord).toFixed(2)} > 0`, highlight: true }
+    ]);
+    setSnapBadge('cir1-snap-badge', false, '🚫 三角形两边之和大于第三边：弧长翻倍，弦长永远小于 2 倍！');
+
     const box = document.getElementById('cir1-insight-box');
     if (box) {
       box.innerHTML = `<strong style="color:${colors.primary}">🔄 圆心角·弧·弦·弦心距“四量等价” &amp; 倍角假命题打假！</strong><br>
-      同圆或等圆中：相等的圆心角（两个 <code>${cir1State.equivAlpha}°</code>）必对相等的弧（<code>弧AE = 弧EC</code>）和相等的弦（<code>AE = EC = ${singleChord.toFixed(2)}</code>）。<br>
-      ⚠️ <strong>经典是非题陷阱</strong>：“圆心角翻倍（<code>${2 * cir1State.equivAlpha}°</code>），所对弦长也翻倍吗？”看画布里的 <code>△AEC</code>：两边之和大于第三边 <strong><code>AC(${doubleChord.toFixed(2)}) &lt; AE + EC(${(2 * singleChord).toFixed(2)}) = 2AE</code></strong>！<strong>弧长会翻倍，但弦长永远小于 2 倍！</strong>`;
+      同圆中相等圆心角（两个 <code>${cir1State.equivAlpha}°</code>）对相等的弧和相等的弦（<code>AE = EC = ${singleChord.toFixed(2)}</code>）。<br>
+      ⚠️ 但圆心角翻倍（<code>${2 * cir1State.equivAlpha}°</code>）时，在 <code>△AEC</code> 中 <strong><code>AC(${doubleChord.toFixed(2)}) &lt; 2AE(${(2 * singleChord).toFixed(2)})</code></strong>！`;
     }
   }
 
@@ -507,8 +686,14 @@
       if (dVal) dVal.textContent = `d = ${Math.abs(cir1State.chordY).toFixed(1)}`;
     };
 
+    const applyChordSnap = (rawY) => {
+      if (Math.abs(rawY) <= 0.14) return 0;
+      if (Math.abs(Math.abs(rawY) - 3.0) <= 0.14) return Math.sign(rawY) * 3.0;
+      return rawY;
+    };
+
     dSlider?.addEventListener('input', () => {
-      cir1State.chordY = parseFloat(dSlider.value);
+      cir1State.chordY = applyChordSnap(parseFloat(dSlider.value));
       syncD();
       markCirMilestone('cir1_exp');
       drawCirStage1();
@@ -524,12 +709,50 @@
       drawCirStage1();
     });
 
+    document.getElementById('btn-cir1-reset')?.addEventListener('click', () => {
+      cir1State.chordY = -3.0;
+      cir1State.bridgeMode = false;
+      btnBridge?.classList.remove('is-active');
+      syncD();
+      drawCirStage1();
+    });
+
     document.getElementById('btn-cir1-same')?.addEventListener('click', () => {
       animateVal(() => cir1State.paraY2, (v) => (cir1State.paraY2 = v), -4.0, 480, drawCirStage1);
     });
     document.getElementById('btn-cir1-opp')?.addEventListener('click', () => {
       animateVal(() => cir1State.paraY2, (v) => (cir1State.paraY2 = v), 4.0, 560, drawCirStage1);
       markCirMilestone('cir1_exp');
+    });
+
+    const cAngEl = document.getElementById('cir1-counter-ang');
+    const cAngVal = document.getElementById('cir1-counter-val');
+    const syncCounter = () => {
+      if (cAngEl) cAngEl.value = cir1State.counterAng;
+      if (cAngVal) {
+        cAngVal.textContent =
+          Math.abs(cir1State.counterAng - 90) <= 0.5 ? '夹角 90°（磁吸垂直）' : `夹角 ${Math.round(cir1State.counterAng)}°（不垂直！）`;
+      }
+    };
+    cAngEl?.addEventListener('input', () => {
+      let v = parseFloat(cAngEl.value);
+      if (Math.abs(v - 90) <= 2.5) v = 90;
+      cir1State.counterAng = v;
+      syncCounter();
+      markCirMilestone('cir1_exp');
+      drawCirStage1();
+    });
+    document.getElementById('btn-cir1-counter-skew')?.addEventListener('click', () => {
+      animateVal(() => cir1State.counterAng, (v) => (cir1State.counterAng = v), 52, 420, () => {
+        syncCounter();
+        drawCirStage1();
+      });
+    });
+    document.getElementById('btn-cir1-counter-90')?.addEventListener('click', () => {
+      animateVal(() => cir1State.counterAng, (v) => (cir1State.counterAng = v), 90, 420, () => {
+        syncCounter();
+        drawCirStage1();
+      });
     });
 
     const eqEl = document.getElementById('cir1-equiv-ang');
@@ -547,7 +770,7 @@
         const r = canvas.getBoundingClientRect();
         const y = e.clientY - r.top;
         const chordScreenY = cir1State.lastCenter.y + cir1State.chordY * cir1State.lastCenter.unit;
-        if (Math.abs(y - chordScreenY) <= 28) {
+        if (Math.abs(y - chordScreenY) <= 30) {
           cir1State.draggingChord = true;
           canvas.setPointerCapture(e.pointerId);
           e.preventDefault();
@@ -560,7 +783,7 @@
         const y = e.clientY - r.top;
         let yU = (y - cir1State.lastCenter.y) / (cir1State.lastCenter.unit || 1);
         yU = Math.max(-4.5, Math.min(4.5, yU));
-        cir1State.chordY = yU;
+        cir1State.chordY = applyChordSnap(yU);
         syncD();
         markCirMilestone('cir1_exp');
         drawCirStage1();
@@ -577,13 +800,31 @@
   // =========================================================================
   const cir2State = {
     mode: 'inscribed', // 'inscribed' | 'diameter' | 'cyclic'
-    centralDeg: 110, // 2*theta -> theta = 55°
-    pDeg: -62, // screen angle in deg (-90 is top, +90 is bottom)
+    aDeg: 145, // draggable vertex A on circle
+    bDeg: 35,  // draggable vertex B on circle (145 - 35 = 110°)
+    pDeg: -62, // draggable vertex P on circle
     showProofAux: true,
-    cyclicADeg: -118, // draggable vertex A of cyclic quad
-    draggingP: false,
+    proofHighlight: -1,
+    cyclicADeg: -118,
+    draggingTarget: null, // 'A' | 'B' | 'P' | null
     lastCircle: { x: 200, y: 165, r: 115 }
   };
+
+  function getCir2CentralInfo() {
+    let diff = wrapDeg(cir2State.bDeg - cir2State.aDeg); // (-180, 180]
+    let central = Math.abs(diff);
+    const isDiameter = central >= 177.5;
+    if (isDiameter) central = 180;
+    return { diff, central, isDiameter };
+  }
+
+  function isPOnMinorArc(aDeg, bDeg, pDeg) {
+    const diff = wrapDeg(bDeg - aDeg);
+    if (Math.abs(diff) >= 177.5) return false; // semicircle: both halves are 90°
+    const relP = wrapDeg(pDeg - aDeg);
+    if (diff > 0) return relP > 0 && relP < diff;
+    return relP < 0 && relP > diff;
+  }
 
   function drawCirStage2() {
     const canvas = document.getElementById('canvas-cir2');
@@ -606,91 +847,127 @@
   }
 
   function drawCir2Inscribed(ctx, O, Rpx, colors) {
-    const theta = cir2State.centralDeg / 2;
-    const angB = 90 - theta;
-    const angA = 90 + theta;
+    const { diff, central, isDiameter } = getCir2CentralInfo();
+    const theta = central / 2;
+    const angA = cir2State.aDeg;
+    const angB = isDiameter ? wrapDeg(angA + 180) : cir2State.bDeg;
 
-    // Highlight minor arc AB (bottom) in coral and major arc (upper) in blue
+    // Draw minor arc AB (coral) and major arc AB (blue)
     ctx.save();
     ctx.lineWidth = 3.2;
-    ctx.strokeStyle = colors.blue;
-    ctx.beginPath();
-    ctx.arc(O.x, O.y, Rpx, angA * DEG, angB * DEG, false);
-    ctx.stroke();
+    if (isDiameter) {
+      ctx.strokeStyle = colors.emerald;
+      ctx.beginPath();
+      ctx.arc(O.x, O.y, Rpx, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      const ccwMinor = diff < 0;
+      ctx.strokeStyle = colors.coral;
+      ctx.beginPath();
+      ctx.arc(O.x, O.y, Rpx, angA * DEG, angB * DEG, ccwMinor);
+      ctx.stroke();
 
-    ctx.strokeStyle = colors.coral;
-    ctx.beginPath();
-    ctx.arc(O.x, O.y, Rpx, angB * DEG, angA * DEG, false);
-    ctx.stroke();
+      ctx.strokeStyle = colors.blue;
+      ctx.beginPath();
+      ctx.arc(O.x, O.y, Rpx, angA * DEG, angB * DEG, !ccwMinor);
+      ctx.stroke();
+    }
     ctx.restore();
 
     const ptAt = (deg) => ({ x: O.x + Rpx * Math.cos(deg * DEG), y: O.y + Rpx * Math.sin(deg * DEG) });
     const A = ptAt(angA);
     const B = ptAt(angB);
 
-    // Avoid P sitting right on top of A or B
     let pDeg = wrapDeg(cir2State.pDeg);
-    const distFromBot = Math.abs(wrapDeg(pDeg - 90));
-    if (Math.abs(distFromBot - theta) < 5) {
-      pDeg = distFromBot < theta ? 90 + Math.sign(wrapDeg(pDeg - 90) || 1) * Math.max(0, theta - 6) : pDeg - 6;
-    }
+    if (Math.abs(wrapDeg(pDeg - angA)) < 6) pDeg = wrapDeg(angA + 7);
+    if (Math.abs(wrapDeg(pDeg - angB)) < 6) pDeg = wrapDeg(angB - 7);
     const P = ptAt(pDeg);
-    const isMinor = Math.abs(wrapDeg(pDeg - 90)) < theta;
+
+    const isMinor = isPOnMinorArc(angA, angB, pDeg);
 
     // Central angle ∠AOB and chord AB
-    drawPolygonFill(ctx, [O, A, B], colors.amber, 0.12);
-    drawSegment(ctx, O, A, colors.amber, 2.2);
-    drawSegment(ctx, O, B, colors.amber, 2.2);
-    drawSegment(ctx, A, B, colors.muted, 1.8, [4, 4]);
-    drawAngleArc(ctx, O, B, A, 22, colors.amber, `${Math.round(cir2State.centralDeg)}°`);
+    if (isDiameter) {
+      drawSegment(ctx, A, B, colors.amber, 3.2);
+    } else {
+      drawPolygonFill(ctx, [O, A, B], colors.amber, 0.12);
+      drawSegment(ctx, O, A, colors.amber, 2.2);
+      drawSegment(ctx, O, B, colors.amber, 2.2);
+      drawSegment(ctx, A, B, colors.muted, 1.8, [4, 4]);
+      drawAngleArc(ctx, O, A, B, 22, colors.amber, `${Math.round(central)}°`);
+    }
 
-    // Inscribed angle ∠APB
-    const pCol = isMinor ? colors.coral : colors.emerald;
+    const pCol = isDiameter ? colors.emerald : isMinor ? colors.coral : colors.emerald;
     drawPolygonFill(ctx, [P, A, B], pCol, 0.16);
     drawSegment(ctx, P, A, pCol, 2.8);
     drawSegment(ctx, P, B, pCol, 2.8);
 
-    const pAngleVal = isMinor ? 180 - theta : theta;
-    drawAngleArc(ctx, P, A, B, 26, pCol, `${pAngleVal.toFixed(1).replace(/\.0$/, '')}°`);
+    const pAngleVal = isDiameter ? 90 : isMinor ? 180 - theta : theta;
+    if (isDiameter) {
+      drawRightAngleMark(ctx, P, A, B, 12, colors.emerald);
+    } else {
+      drawAngleArc(ctx, P, A, B, 26, pCol, `${pAngleVal.toFixed(1).replace(/\.0$/, '')}°`);
+    }
 
-    // Proof case auxiliary diameter PQ when P is on major arc
+    // Proof case auxiliary diameter PQ
     let proofCaseText = '';
-    if (!isMinor && cir2State.showProofAux) {
+    if (!isMinor && !isDiameter && cir2State.showProofAux) {
       const qDeg = wrapDeg(pDeg + 180);
       const Q = ptAt(qDeg);
-      drawSegment(ctx, P, Q, colors.primary, 1.8, [5, 4]);
-      drawPoint(ctx, Q.x, Q.y, 'Q(辅助直径)', colors.primary, { radius: 3.5, oy: 16 });
+      drawSegment(ctx, P, Q, colors.primary, 2.0, [5, 4]);
+      drawPoint(ctx, Q.x, Q.y, 'Q', colors.primary, { radius: 3.8, ...outwardOffset(Q, O, 16) });
 
-      const qDistBot = Math.abs(wrapDeg(qDeg - 90));
-      if (Math.abs(qDistBot - theta) < 4.5) {
+      if (Math.abs(wrapDeg(qDeg - angA)) < 4.5 || Math.abs(wrapDeg(qDeg - angB)) < 4.5) {
         proofCaseText = '当前触发【课本证明情况①：圆心恰好在圆周角一边上】⇒ 等腰△外角等于两底角之和，一步证毕！';
-      } else if (qDistBot < theta) {
+      } else if (isPOnMinorArc(angA, angB, qDeg)) {
         proofCaseText = '当前触发【课本证明情况②：圆心在圆周角内部】⇒ 作直径 PQ 把角劈成两半，转化为两个情况①相加！';
       } else {
         proofCaseText = '当前触发【课本证明情况③：圆心在圆周角外部】⇒ 作直径 PQ 构造大角减小角，转化为两个情况①相减！';
       }
     }
 
-    drawPoint(ctx, O.x, O.y, 'O', colors.fg, { oy: -14 });
-    drawPoint(ctx, A.x, A.y, 'A', colors.fg, { ox: -16, oy: 12 });
-    drawPoint(ctx, B.x, B.y, 'B', colors.fg, { ox: 16, oy: 12 });
-    drawPoint(ctx, P.x, P.y, 'P (👆绕圆拖我360°)', pCol, {
+    // Highlight radii OA=OP=OB when user solves proof step 0
+    if (cir2State.proofHighlight >= 0) {
+      drawSegment(ctx, O, P, colors.primary, 2.4, [4, 3]);
+    }
+
+    drawPoint(ctx, O.x, O.y, 'O', colors.fg, { ox: 0, oy: -14 });
+    drawPoint(ctx, A.x, A.y, 'A', colors.blue, { draggable: true, radius: 6, ...outwardOffset(A, O, 18) });
+    drawPoint(ctx, B.x, B.y, 'B', colors.blue, { draggable: true, radius: 6, ...outwardOffset(B, O, 18) });
+    const offP = outwardOffset(P, O, 20);
+    drawPoint(ctx, P.x, P.y, 'P(拖)', pCol, {
       draggable: true,
       radius: 6.5,
-      oy: P.y < O.y ? -16 : 18
+      ox: offP.ox,
+      oy: offP.oy
     });
+
+    setInvariants('cir2-invariants', [
+      { label: '圆心角 ∠AOB', val: `${Math.round(central)}°` },
+      { label: '圆周角 ∠APB', val: `${pAngleVal.toFixed(1).replace(/\.0$/, '')}°`, highlight: true },
+      { label: '比值 ∠APB / ∠AOB', val: isMinor ? '互补 (180°-θ)' : '0.50 (恒定!)', highlight: !isMinor },
+      { label: '当前位置', val: isDiameter ? '半圆直径 90°' : isMinor ? '劣弧（互补角）' : '优弧（定角）' }
+    ]);
+
+    if (isDiameter) {
+      setSnapBadge('cir2-snap-badge', true, '🧲 已磁吸直径临界态：∠AOB = 180° ⇒ ∠APB 恒为 90° 直角（泰勒斯定理）！');
+    } else if (isMinor) {
+      setSnapBadge('cir2-snap-badge', true, `⚡ 点 P 已跨入劣弧：∠APB 突变为互补角 180° - ${theta.toFixed(1).replace(/\.0$/, '')}° = ${pAngleVal.toFixed(1).replace(/\.0$/, '')}°！`);
+    } else {
+      setSnapBadge('cir2-snap-badge', false, '🧲 拖动 A 或 B 让 ∠AOB 接近 180° 将自动磁吸 90° 直角；拖动 P 可绕圆 360°');
+    }
 
     const box = document.getElementById('cir2-insight-box');
     if (box) {
-      if (!isMinor) {
-        box.innerHTML = `<strong style="color:${colors.emerald}">✅ 点 P 在优弧上：圆周角恒等于圆心角的一半！</strong><br>
-        随便在上方蓝弧拖动点 P：不管 <code>△APB</code> 怎么歪斜，<code>∠APB = ½∠AOB = ${pAngleVal.toFixed(1).replace(/\.0$/, '')}°</code> 纹丝不动（同弧所对圆周角全部相等）！<br>
-        ${proofCaseText ? `<span class="text-xs opacity-85">🔍 ${proofCaseText}</span><br>` : ''}
-        👉 <strong>继续把点 P 往下拖过 A 或 B 滑进底部红弧试试！</strong>`;
+      if (isDiameter) {
+        box.innerHTML = `<strong style="color:${colors.emerald}">📐 已磁吸直径！直径所对圆周角恒为 90° 直角！</strong><br>
+        此时圆心角 <code>∠AOB = 180°</code>，无论把点 P 拖到上半圆还是下半圆，<code>∠APB = 90°</code> 纹丝不动！`;
+      } else if (!isMinor) {
+        box.innerHTML = `<strong style="color:${colors.emerald}">✅ 点 P 在优弧上：∠APB 恒等于 ½∠AOB = ${pAngleVal.toFixed(1).replace(/\.0$/, '')}°！</strong><br>
+        ${proofCaseText ? `<span class="text-xs opacity-90">🔍 ${proofCaseText}</span><br>` : ''}
+        👉 试试拖动 <strong>A 或 B</strong> 改变圆心角，或把点 P 拖进底部红弧看互补角突变！`;
       } else {
-        box.innerHTML = `<strong style="color:${colors.coral}">⚡ 警报！点 P 滑进底部劣弧：角度突变为互补角 <code>180° - ${theta}° = ${180 - theta}°</code>！</strong><br>
-        此时点 P 对的是上方优弧（圆心角 <code>360° - ${cir2State.centralDeg}° = ${360 - cir2State.centralDeg}°</code> 的一半）！<br>
-        ⚠️ <strong>上海填空必考无图双解坑</strong>：若题目没画图，只说“半径为 R 的圆中，长为 R 的弦所对的圆周角是多少度？”，圆心角是 60°，圆周角必答 <strong><code>30° 或 150°</code></strong> 两解！`;
+        box.innerHTML = `<strong style="color:${colors.coral}">⚡ 警报！点 P 滑进劣弧：角度突变为互补角 <code>180° - ${theta.toFixed(1).replace(/\.0$/, '')}° = ${pAngleVal.toFixed(1).replace(/\.0$/, '')}°</code>！</strong><br>
+        ⚠️ <strong>上海填空必考无图双解坑</strong>：长为 R 的弦（圆心角 60°）所对圆周角必答 <strong><code>30° 或 150°</code></strong> 两解！`;
       }
     }
   }
@@ -710,23 +987,24 @@
     drawSegment(ctx, P, A, colors.emerald, 2.8);
     drawSegment(ctx, P, B, colors.emerald, 2.8);
     drawSegment(ctx, O, P, colors.blue, 2.2, [5, 3]);
-
     drawRightAngleMark(ctx, P, A, B, 11, colors.emerald);
 
-    drawPoint(ctx, O.x, O.y, 'O (OA=OB=OP)', colors.blue, { oy: 18 });
-    drawPoint(ctx, A.x, A.y, 'A', colors.amber, { ox: -15, oy: 0 });
-    drawPoint(ctx, B.x, B.y, 'B (直径)', colors.amber, { ox: 26, oy: 0 });
-    drawPoint(ctx, P.x, P.y, 'P (恒为 90°！👆拖我)', colors.emerald, {
-      draggable: true,
-      radius: 6.5,
-      oy: P.y < O.y ? -16 : 18
-    });
+    drawPoint(ctx, O.x, O.y, 'O(OA=OB=OP)', colors.blue, { oy: 18 });
+    drawPoint(ctx, A.x, A.y, 'A', colors.amber, outwardOffset(A, O, 18));
+    drawPoint(ctx, B.x, B.y, 'B(直径)', colors.amber, { ox: 26, oy: 0 });
+    drawPoint(ctx, P.x, P.y, 'P(90° 👆拖)', colors.emerald, { draggable: true, radius: 6.5, ...outwardOffset(P, O, 20) });
+
+    setInvariants('cir2-invariants', [
+      { label: '直径圆心角', val: '180°' },
+      { label: '圆周角 ∠APB', val: '90.0° (恒定!)', highlight: true },
+      { label: '斜边中线 OP', val: 'OP = ½AB = R', highlight: true }
+    ]);
+    setSnapBadge('cir2-snap-badge', true, '📐 泰勒斯定理：动点 P 绕圆任意滑动，∠APB 永远保持 90°！');
 
     const box = document.getElementById('cir2-insight-box');
     if (box) {
       box.innerHTML = `<strong style="color:${colors.emerald}">📐 泰勒斯半圆定理（遇直径，构直角！）</strong>：<br>
-      直径 <code>AB</code> 所对的圆心角是平角 <code>180°</code>，所以圆周上任意一点 P 对直径张开的圆周角<strong>永远是 90° 直角</strong>！<br>
-      🔗 <strong>跨章节顿悟</strong>：看虚线半径 <code>OP = OA = OB = ½AB</code>——这不就是<strong>八年级上册第22章“直角三角形斜边上的中线等于斜边的一半”</strong>最直观的几何真身吗！反过来，只要看见直角三角形，它的斜边就自带一个隐形外接圆！`;
+      直径 <code>AB</code> 所对圆周角<strong>永远是 90° 直角</strong>！看虚线半径 <code>OP = OA = OB = ½AB</code>——正是八上“直角三角形斜边中线等于斜边一半”的几何真身！`;
     }
   }
 
@@ -740,7 +1018,6 @@
     const C = ptAt(38);
     const D = ptAt(-32);
 
-    // Exterior extension ray BC past C to E
     const bcLen = Math.hypot(C.x - B.x, C.y - B.y) || 1;
     const E = { x: C.x + ((C.x - B.x) / bcLen) * 58, y: C.y + ((C.y - B.y) / bcLen) * 58 };
 
@@ -751,7 +1028,6 @@
     drawSegment(ctx, D, A, colors.fg, 2.5);
     drawSegment(ctx, C, E, colors.coral, 2.4, [5, 3]);
 
-    // Exact interior angle at A (between AB and AD)
     const angleBetween = (V, P1, P2) => {
       const v1x = P1.x - V.x, v1y = P1.y - V.y;
       const v2x = P2.x - V.x, v2y = P2.y - V.y;
@@ -767,21 +1043,37 @@
     drawAngleArc(ctx, C, D, B, 22, colors.amber, `${angC}°`);
     drawAngleArc(ctx, C, E, D, 24, colors.coral, `外角${angA}°`);
 
-    drawPoint(ctx, A.x, A.y, 'A (👆拖我滑动)', colors.blue, { draggable: true, radius: 6.5, oy: -15 });
-    drawPoint(ctx, B.x, B.y, 'B', colors.fg, { ox: -15, oy: 10 });
-    drawPoint(ctx, C.x, C.y, 'C', colors.amber, { oy: 18 });
-    drawPoint(ctx, D.x, D.y, 'D', colors.fg, { ox: 15, oy: -6 });
+    drawPoint(ctx, A.x, A.y, 'A(👆拖)', colors.blue, { draggable: true, radius: 6.5, ...outwardOffset(A, O, 18) });
+    drawPoint(ctx, B.x, B.y, 'B', colors.fg, outwardOffset(B, O, 18));
+    drawPoint(ctx, C.x, C.y, 'C', colors.amber, outwardOffset(C, O, 18));
+    drawPoint(ctx, D.x, D.y, 'D', colors.fg, outwardOffset(D, O, 18));
     drawPoint(ctx, E.x, E.y, 'E', colors.coral, { radius: 3.5, ox: 12, oy: 6 });
+
+    setInvariants('cir2-invariants', [
+      { label: '内角 ∠A', val: `${angA}°` },
+      { label: '对角 ∠C', val: `${angC}°` },
+      { label: '对角和 ∠A+∠C', val: '180° (恒定!)', highlight: true },
+      { label: '外角 ∠DCE', val: `${angA}° = ∠A`, highlight: true }
+    ]);
+    setSnapBadge('cir2-snap-badge', true, `🔄 圆内接四边形不变量：∠A + ∠C = 180°，外角 ∠DCE = ∠A = ${angA}°！`);
 
     const box = document.getElementById('cir2-insight-box');
     if (box) {
       box.innerHTML = `<strong style="color:${colors.blue}">🔄 圆内接四边形两大神技（拖动点 A 验证）：</strong><br>
-      1. <strong>对角永远互补</strong>：<code>∠A(${angA}°)</code> 所对弧 + <code>∠C(${angC}°)</code> 所对弧恰好拼成整圆 <code>360°</code>，所以 <strong><code>∠A + ∠C = ½ × 360° = 180°</code></strong>！<br>
-      2. <strong>外角等于内对角</strong>：因为 <code>∠BCD + ∠DCE = 180°</code>，立刻推出 <strong style="color:${colors.coral}">外角 ∠DCE = ∠A = ${angA}°</strong>（中考压轴题在圆里构造“反 A 字相似”的第一跳板）！`;
+      1. <strong>对角永远互补</strong>：<code>∠A(${angA}°) + ∠C(${angC}°) = 180°</code>；<br>
+      2. <strong>外角等于内对角</strong>：<strong style="color:${colors.coral}">外角 ∠DCE = ∠A = ${angA}°</strong>（压轴题构造“反 A 字相似”的第一跳板）！`;
     }
   }
 
   function initCirStage2() {
+    const cSlider = document.getElementById('cir2-central');
+    const cVal = document.getElementById('cir2-central-val');
+    const syncCentralUI = () => {
+      const { central } = getCir2CentralInfo();
+      if (cSlider) cSlider.value = Math.round(central);
+      if (cVal) cVal.textContent = `${Math.round(central)}° (圆周角 ${(central / 2).toFixed(0)}°)`;
+    };
+
     document.querySelectorAll('.cir2-mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         cir2State.mode = btn.getAttribute('data-cir2');
@@ -792,20 +1084,72 @@
       });
     });
 
-    const cSlider = document.getElementById('cir2-central');
-    const cVal = document.getElementById('cir2-central-val');
     cSlider?.addEventListener('input', () => {
-      cir2State.centralDeg = parseFloat(cSlider.value);
-      if (cVal) cVal.textContent = `${Math.round(cir2State.centralDeg)}° (圆周角 ${cir2State.centralDeg / 2}°)`;
+      let c = parseFloat(cSlider.value);
+      if (c >= 177) c = 180;
+      cir2State.aDeg = 90 + c / 2;
+      cir2State.bDeg = 90 - c / 2;
+      syncCentralUI();
+      markCirMilestone('cir2_exp');
       drawCirStage2();
     });
 
-    document.getElementById('btn-cir2-major')?.addEventListener('click', () => {
-      animateVal(() => cir2State.pDeg, (v) => (cir2State.pDeg = v), -62, 500, drawCirStage2);
+    // 3 Proof-Case Presets + Diameter Critical State + Minor Arc + Reset
+    document.getElementById('btn-cir2-case1')?.addEventListener('click', () => {
+      cir2State.aDeg = 145;
+      cir2State.bDeg = 35;
+      cir2State.showProofAux = true;
+      document.getElementById('btn-cir2-aux')?.classList.add('is-active');
+      syncCentralUI();
+      animateVal(() => cir2State.pDeg, (v) => (cir2State.pDeg = v), -35, 480, drawCirStage2);
+      markCirMilestone('cir2_exp');
     });
+
+    document.getElementById('btn-cir2-case2')?.addEventListener('click', () => {
+      cir2State.aDeg = 145;
+      cir2State.bDeg = 35;
+      cir2State.showProofAux = true;
+      document.getElementById('btn-cir2-aux')?.classList.add('is-active');
+      syncCentralUI();
+      animateVal(() => cir2State.pDeg, (v) => (cir2State.pDeg = v), -88, 480, drawCirStage2);
+      markCirMilestone('cir2_exp');
+    });
+
+    document.getElementById('btn-cir2-case3')?.addEventListener('click', () => {
+      cir2State.aDeg = 145;
+      cir2State.bDeg = 35;
+      cir2State.showProofAux = true;
+      document.getElementById('btn-cir2-aux')?.classList.add('is-active');
+      syncCentralUI();
+      animateVal(() => cir2State.pDeg, (v) => (cir2State.pDeg = v), -150, 480, drawCirStage2);
+      markCirMilestone('cir2_exp');
+    });
+
+    document.getElementById('btn-cir2-diam-snap')?.addEventListener('click', () => {
+      cir2State.aDeg = 180;
+      cir2State.bDeg = 0;
+      syncCentralUI();
+      animateVal(() => cir2State.pDeg, (v) => (cir2State.pDeg = v), -62, 460, drawCirStage2);
+      markCirMilestone('cir2_exp');
+    });
+
     document.getElementById('btn-cir2-minor')?.addEventListener('click', () => {
+      cir2State.aDeg = 145;
+      cir2State.bDeg = 35;
+      syncCentralUI();
       animateVal(() => cir2State.pDeg, (v) => (cir2State.pDeg = v), 90, 520, drawCirStage2);
       markCirMilestone('cir2_exp');
+    });
+
+    document.getElementById('btn-cir2-reset')?.addEventListener('click', () => {
+      cir2State.aDeg = 145;
+      cir2State.bDeg = 35;
+      cir2State.pDeg = -62;
+      cir2State.showProofAux = true;
+      cir2State.proofHighlight = -1;
+      document.getElementById('btn-cir2-aux')?.classList.add('is-active');
+      syncCentralUI();
+      drawCirStage2();
     });
 
     const btnAux = document.getElementById('btn-cir2-aux');
@@ -828,29 +1172,69 @@
         const r = canvas.getBoundingClientRect();
         const x = e.clientX - r.left, y = e.clientY - r.top;
         const { x: cx, y: cy, r: R } = cir2State.lastCircle;
-        const targetDeg = cir2State.mode === 'cyclic' ? cir2State.cyclicADeg : cir2State.pDeg;
-        const px = cx + R * Math.cos(targetDeg * DEG);
-        const py = cy + R * Math.sin(targetDeg * DEG);
-        if (Math.hypot(x - px, y - py) <= 36) {
-          cir2State.draggingP = true;
+        const distToDeg = (deg) => Math.hypot(x - (cx + R * Math.cos(deg * DEG)), y - (cy + R * Math.sin(deg * DEG)));
+
+        if (cir2State.mode === 'cyclic') {
+          if (distToDeg(cir2State.cyclicADeg) <= 36) {
+            cir2State.draggingTarget = 'P';
+            canvas.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          }
+          return;
+        }
+
+        if (cir2State.mode === 'diameter') {
+          if (distToDeg(cir2State.pDeg) <= 36) {
+            cir2State.draggingTarget = 'P';
+            canvas.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          }
+          return;
+        }
+
+        // In inscribed mode, pick nearest among P, A, B within 34px
+        const candidates = [
+          { key: 'P', d: distToDeg(cir2State.pDeg) },
+          { key: 'A', d: distToDeg(cir2State.aDeg) },
+          { key: 'B', d: distToDeg(cir2State.bDeg) }
+        ].sort((u, v) => u.d - v.d);
+
+        if (candidates[0].d <= 34) {
+          cir2State.draggingTarget = candidates[0].key;
           canvas.setPointerCapture(e.pointerId);
           e.preventDefault();
         }
       });
 
       canvas.addEventListener('pointermove', (e) => {
-        if (!cir2State.draggingP) return;
+        if (!cir2State.draggingTarget) return;
         const deg = getAng(e);
         if (cir2State.mode === 'cyclic') {
           cir2State.cyclicADeg = Math.max(-165, Math.min(-55, deg));
-        } else {
+        } else if (cir2State.draggingTarget === 'P') {
           cir2State.pDeg = deg;
+        } else if (cir2State.draggingTarget === 'A') {
+          let nextA = deg;
+          const oppB = wrapDeg(cir2State.bDeg + 180);
+          if (Math.abs(wrapDeg(nextA - oppB)) <= 3.0) nextA = oppB; // magnetic snap to diameter!
+          if (Math.abs(wrapDeg(nextA - cir2State.bDeg)) >= 24) {
+            cir2State.aDeg = nextA;
+            syncCentralUI();
+          }
+        } else if (cir2State.draggingTarget === 'B') {
+          let nextB = deg;
+          const oppA = wrapDeg(cir2State.aDeg + 180);
+          if (Math.abs(wrapDeg(nextB - oppA)) <= 3.0) nextB = oppA; // magnetic snap to diameter!
+          if (Math.abs(wrapDeg(nextB - cir2State.aDeg)) >= 24) {
+            cir2State.bDeg = nextB;
+            syncCentralUI();
+          }
         }
         markCirMilestone('cir2_exp');
         drawCirStage2();
       });
 
-      const stop = () => (cir2State.draggingP = false);
+      const stop = () => (cir2State.draggingTarget = null);
       canvas.addEventListener('pointerup', stop);
       canvas.addEventListener('pointercancel', stop);
     }
@@ -937,21 +1321,36 @@
     drawSegment(ctx, P, B, colors.amber, 3);
 
     const paLen = Math.sqrt(Math.max(0, d * d - R * R));
+    const oh = (R * R) / d;
     drawPoint(ctx, O.x, O.y, 'O(R=4)', colors.fg, { ox: -18, oy: 16 });
-    drawPoint(ctx, A.x, A.y, 'A(切点)', colors.blue, { oy: -15 });
-    drawPoint(ctx, B.x, B.y, 'B(切点)', colors.blue, { oy: 17 });
-    drawPoint(ctx, P.x, P.y, `P (PA=PB=${paLen.toFixed(2)}) 👆自由拖我`, colors.amber, {
+    drawPoint(ctx, A.x, A.y, 'A(切点)', colors.blue, outwardOffset(A, O, 18));
+    drawPoint(ctx, B.x, B.y, 'B(切点)', colors.blue, outwardOffset(B, O, 18));
+    drawPoint(ctx, P.x, P.y, `P(👆拖)`, colors.amber, {
       draggable: true,
       radius: 6.5,
       oy: -16
     });
 
+    const isSpecial60 = Math.abs(d - 8.0) < 0.08;
+    setInvariants('cir3-invariants', [
+      { label: '圆心距 OP', val: d.toFixed(2) },
+      { label: '切线长 PA = PB', val: paLen.toFixed(2), highlight: true },
+      { label: '射影积 OH·OP', val: `${(oh * d).toFixed(1)} = R²(16)`, highlight: true },
+      { label: '∠APB 夹角', val: `${Math.round(2 * (90 - beta * RAD))}°` }
+    ]);
+    setSnapBadge(
+      'cir3-snap-badge',
+      isSpecial60,
+      isSpecial60
+        ? '🧲 已磁吸特殊态 OP = 2R = 8.0：∠OPA = 30°，∠APB = 60°（△PAB 变身等边三角形！）'
+        : '🧲 拖动点 P 至 OP ≈ 8.0（2R）可触发 30°-60° 特殊切线态；拖进圆内看 0 条切线'
+    );
+
     if (box) {
-      const oh = (R * R) / d;
       box.innerHTML = `<strong style="color:${colors.emerald}">⚡ 一张切线长母图串联初中三年几何！</strong>（当前 <code>OP = ${d.toFixed(2)}</code>，<code>PA = PB = ${paLen.toFixed(2)}</code>）：<br>
-      1. <strong>见切点连半径得垂直</strong>：<code>OA ⊥ PA</code>、<code>OB ⊥ PB</code>（证切线口诀：有交点<strong>连半径证垂直</strong>，无交点<strong>作垂直证半径</strong>）；<br>
-      2. <strong>八上 HL 全等 + 七下三线合一</strong>：<code>Rt△OAP ≌ Rt△OBP (HL)</code> ⇒ <code>PA = PB</code>，<code>PO</code> 平分 <code>∠APB</code> 且<strong>垂直平分切点弦 AB</strong>；<br>
-      3. <strong>九上射影相似联动</strong>：在 <code>Rt△OAP</code> 中斜边高 <code>AH ⊥ OP</code> ⇒ <strong><code>OA² = OH · OP</code></strong>（<code>16 = ${oh.toFixed(2)} × ${d.toFixed(2)}</code>）！`;
+      1. <strong>见切点连半径得垂直</strong>：<code>OA ⊥ PA</code>、<code>OB ⊥ PB</code>；<br>
+      2. <strong>八上 HL 全等 + 七下三线合一</strong>：<code>Rt△OAP ≌ Rt△OBP (HL)</code> ⇒ <code>PA = PB</code> 且 <code>PO</code> 垂直平分切点弦 <code>AB</code>；<br>
+      3. <strong>九上射影相似联动</strong>：<code>OA² = OH · OP = 16.0</code>（恒定不变量！）`;
     }
   }
 
@@ -1156,8 +1555,20 @@
     const apexEl = document.getElementById('cir3-apex');
     const apexVal = document.getElementById('cir3-apex-val');
     apexEl?.addEventListener('input', () => {
-      cir3State.circumApex = parseFloat(apexEl.value);
-      if (apexVal) apexVal.textContent = `${Math.round(cir3State.circumApex)}°`;
+      let v = parseFloat(apexEl.value);
+      if (Math.abs(v - 90) <= 2.2) v = 90;
+      cir3State.circumApex = v;
+      apexEl.value = v;
+      if (apexVal) apexVal.textContent = v === 90 ? '90° (磁吸!)' : `${Math.round(v)}°`;
+      setSnapBadge(
+        'cir3-snap-badge',
+        v === 90,
+        v === 90
+          ? '🧲 已磁吸直角态 ∠BAC = 90°：外心 O 精准落在斜边 BC 中点（R = ½BC）！'
+          : v < 90
+          ? '🔵 锐角三角形：外心 O 位于三角形内部'
+          : '⚠️ 钝角三角形：外心 O 跑到了三角形外部！'
+      );
       markCirMilestone('cir3_exp');
       drawCirStage3();
     });
@@ -1165,7 +1576,8 @@
     document.getElementById('btn-cir3-rt90')?.addEventListener('click', () => {
       animateVal(() => cir3State.circumApex, (v) => (cir3State.circumApex = v), 90, 420, () => {
         if (apexEl) apexEl.value = 90;
-        if (apexVal) apexVal.textContent = '90°';
+        if (apexVal) apexVal.textContent = '90° (磁吸!)';
+        setSnapBadge('cir3-snap-badge', true, '🧲 已磁吸直角态 ∠BAC = 90°：外心 O 精准落在斜边 BC 中点（R = ½BC）！');
         drawCirStage3();
       });
     });
@@ -1210,6 +1622,12 @@
         let uy = (e.clientY - r.top - oy) / (unit || 1);
         ux = Math.max(-2.5, Math.min(9.6, ux));
         uy = Math.max(-3.6, Math.min(3.6, uy));
+        // Magnetic snap when OP ≈ 8.0 (2R)
+        const dist = Math.hypot(ux, uy);
+        if (Math.abs(dist - 8.0) <= 0.18 && dist > 0.1) {
+          ux = (ux / dist) * 8.0;
+          uy = (uy / dist) * 8.0;
+        }
         cir3State.px = ux;
         cir3State.py = uy;
         markCirMilestone('cir3_exp');
@@ -1402,7 +1820,23 @@
     }
   ];
 
-  const cirClinicState = { idx: 0, hints: {}, answers: {} };
+  const cirClinicState = { idx: 0, hintLevel: {}, answers: {} };
+
+  const cirClinicL1 = [
+    '关键条件：无图题 + 半径 R = 13 + 两条平行弦 AB = 24、CD = 10（注意未说明两弦在圆心同侧还是异侧！）。',
+    '关键条件：已知跨度弦长 AB = 8（半弦 4）和拱高 CM = 2，求圆弧半径 R。',
+    '关键条件：AB 是 ⊙O 的直径，∠BDC = 35°（弧 BC 所对圆周角）。',
+    '关键条件：PA 切 ⊙O 于 A，PA = 4，圆外截段 PB = 2，且 PO 过圆心 O 交圆于 B。',
+    '关键条件：Rt△ABC 中 ∠C = 90°，两直角边 a = 6，b = 8。'
+  ];
+
+  const cirClinicL2 = [
+    '联想模型：垂径定理“知二推三” + 5-12-13 勾股数 + 双平行弦【同侧相减 / 异侧相加】分类讨论。',
+    '联想模型：赵州桥垂径方程模型——遇弦作弦心距，设半径为 R，用 R - h 表示弦心距列勾股方程。',
+    '联想模型：“遇直径，构 90° 圆周角” + 同弧所对圆周角相等接力导角。',
+    '联想模型：“见切点连半径得垂直” + 斜边 OP = OB + PB = R + 2 列勾股方程。',
+    '联想模型：90° 圆周角所对弦是外接圆直径（2R = c）；直角△内切圆切线长割补公式 r = (a + b - c) / 2。'
+  ];
 
   function renderCirClinic() {
     const mount = document.getElementById('cir-clinic-mount');
@@ -1413,7 +1847,8 @@
     const colors = getThemeColors();
     const idx = cirClinicState.idx;
     const prob = cirClinicProblems[idx];
-    const showHint = !!cirClinicState.hints[idx];
+    const hLvl = cirClinicState.hintLevel[idx] || 0;
+    const showAux = hLvl >= 3;
     const chosen = cirClinicState.answers[idx];
     const solved = chosen !== undefined;
 
@@ -1455,15 +1890,19 @@
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold opacity-75">${prob.tag}</span>
-          <button type="button" id="btn-cir-clinic-hint" class="action-chip ${showHint ? 'is-active' : ''}">
-            ${showHint ? '✨ 已点亮破题辅助线' : '💡 点亮破题辅助线提示'}
-          </button>
+          <div class="scaffold-bar" style="margin:0;">
+            <button type="button" class="scaffold-lvl-btn ${hLvl >= 1 ? 'is-active' : ''}" data-chlvl="1">① 条件高亮</button>
+            <button type="button" class="scaffold-lvl-btn ${hLvl >= 2 ? 'is-active' : ''}" data-chlvl="2">② 联想模型</button>
+            <button type="button" id="btn-cir-clinic-hint" class="scaffold-lvl-btn ${hLvl >= 3 ? 'is-active' : ''}" data-chlvl="3">③ 画辅助线</button>
+          </div>
         </div>
         <h3 class="text-base font-bold leading-snug">${prob.title}</h3>
         <p class="text-sm leading-relaxed opacity-90">${prob.stem}</p>
         <div class="clinic-diagram-box">
-          ${prob.svg(showHint, colors)}
-          ${showHint ? `<div class="text-xs mt-2 pt-2 border-t border-[var(--card-border)] opacity-85">💡 提示：${prob.hintText}</div>` : ''}
+          ${prob.svg(showAux, colors)}
+          ${hLvl >= 1 ? `<div class="text-xs mt-2 pt-2 border-t border-[var(--card-border)] opacity-90"><strong>① 条件：</strong>${cirClinicL1[idx]}</div>` : ''}
+          ${hLvl >= 2 ? `<div class="text-xs mt-1 opacity-90"><strong>② 模型：</strong>${cirClinicL2[idx]}</div>` : ''}
+          ${hLvl >= 3 ? `<div class="text-xs mt-1 font-semibold" style="color:var(--primary)"><strong>③ 辅助线：</strong>${prob.hintText}</div>` : ''}
         </div>
         <div class="grid grid-cols-1 gap-2">${optsHtml}</div>
         ${
@@ -1480,9 +1919,12 @@
         </div>
       </div>`;
 
-    document.getElementById('btn-cir-clinic-hint')?.addEventListener('click', () => {
-      cirClinicState.hints[idx] = !cirClinicState.hints[idx];
-      renderCirClinic();
+    mount.querySelectorAll('[data-chlvl]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = parseInt(btn.getAttribute('data-chlvl'), 10);
+        cirClinicState.hintLevel[idx] = cirClinicState.hintLevel[idx] === target ? target - 1 : target;
+        renderCirClinic();
+      });
     });
 
     mount.querySelectorAll('[data-copt]').forEach((btn) => {
@@ -1506,6 +1948,79 @@
         cirClinicState.idx++;
         renderCirClinic();
       }
+    });
+  }
+
+  // =========================================================================
+  // Mount 4 Interactive Van Hiele 3-Level Proof Scaffolds (∵ / ∴ Fill-in-Blank)
+  // =========================================================================
+  function initProofScaffolds() {
+    mountProofScaffold('cir1-proof-scaffold', {
+      level1: '已知圆弧拱桥跨度 AB = 8，拱高 CM = 2（OM ⊥ AB 且 C 在 OM 延长线上），求半径 R。',
+      level2: '口诀：遇弦必作弦心距！把半弦 AM、弦心距 OM、半径 OA 装进同一个“黄金直角三角形”列勾股方程。',
+      level3: '辅助线：连接半径 OA = R（并在画布点开「拱桥设 R 视角」），此时 OM = OC - CM = R - 2。',
+      onLevelChange: (lvl) => {
+        if (lvl >= 3) {
+          cir1State.mode = 'chord';
+          cir1State.bridgeMode = true;
+          cir1State.chordY = -3.0;
+          drawCirStage1();
+        }
+      },
+      steps: [
+        { prefix: '∵ OM ⊥ AB，由垂径定理得 AM = ½AB =', choices: ['4', '8', '2'], correct: 0, suffix: '；', feedback: '垂径平分弦！' },
+        { prefix: '设半径 OA = OC = R，则弦心距 OM =', choices: ['R + 2', 'R - 2', '2 - R'], correct: 1, suffix: '；', feedback: '整条半径减去拱高！' },
+        { prefix: '在 Rt△OAM 中由勾股定理得 (R - 2)² + 4² =', choices: ['R', '2R', 'R²'], correct: 2, suffix: ' ⇒ R = 5。', feedback: '展开 R² 自动消元！' }
+      ]
+    });
+
+    mountProofScaffold('cir2-proof-scaffold', {
+      level1: '以最基础的“圆心 O 在圆周角 ∠APB 的一边 PA 上”为例，求证 ∠APB = ½∠AOB。',
+      level2: '利用“同圆半径相等”构造等腰三角形 △POB，再借助七下“三角形外角等于不相邻两内角之和”一步秒杀！',
+      level3: '辅助线：连接半径 OB（或作辅助直径 PQ 将一般情况拆为情况①的和/差）。',
+      onLevelChange: (lvl) => {
+        if (lvl >= 3) {
+          cir2State.showProofAux = true;
+          drawCirStage2();
+        }
+      },
+      onStepSolve: (si) => {
+        cir2State.proofHighlight = Math.max(cir2State.proofHighlight, si);
+        drawCirStage2();
+      },
+      steps: [
+        { prefix: '∵ OP、OB 都是 ⊙O 的半径，∴ OP = OB ⇒ △POB 是', choices: ['直角三角形', '等腰三角形', '等边三角形'], correct: 1, suffix: '；', feedback: '半径相等出等腰！' },
+        { prefix: '∴ 等边对等角，得 ∠P =', choices: ['∠B', '∠AOB', '90°'], correct: 0, suffix: '；', feedback: '等腰三角形两底角相等！' },
+        { prefix: '∵ ∠AOB 是 △POB 的外角，∴ ∠AOB = ∠P + ∠B =', choices: ['∠P', '2∠P', '180° - ∠P'], correct: 1, suffix: ' ⇒ ∠APB = ½∠AOB。', feedback: '外角定理证毕！' }
+      ]
+    });
+
+    mountProofScaffold('cir3-proof-scaffold', {
+      level1: '已知 PA、PB 分别切 ⊙O 于点 A、B，求证切线长 PA = PB 且 PO 平分 ∠APB。',
+      level2: '口诀：“见切点，连半径，得垂直”！造出两个共斜边的直角三角形，用八上 HL 判定秒证全等！',
+      level3: '辅助线：连接 OA、OB 和 OP（在画布上点亮蓝线 OA/OB 与绿线 OP）。',
+      onLevelChange: (lvl) => {
+        if (lvl >= 3) {
+          cir3State.showTanAux = true;
+          drawCirStage3();
+        }
+      },
+      steps: [
+        { prefix: '∵ PA、PB 切 ⊙O 于 A、B，∴ ∠OAP = ∠OBP =', choices: ['60°', '90°', '45°'], correct: 1, suffix: '；', feedback: '切线垂直于过切点的半径！' },
+        { prefix: '在 Rt△OAP 和 Rt△OBP 中，OA = OB（半径）且 OP = OP（公共斜边），∴ 全等依据是', choices: ['SSA', 'AAA', 'HL'], correct: 2, suffix: '；', feedback: '直角斜边+直角边 ⇒ HL！' },
+        { prefix: '∴ PA = PB，∠APO = ∠BPO，且由三线合一知 OP 垂直平分', choices: ['切点弦 AB', '半径 OA', '直径'], correct: 0, suffix: '。', feedback: '顺带解锁射影定理 OA²=OH·OP！' }
+      ]
+    });
+
+    mountProofScaffold('s2-hand-proof-scaffold', {
+      level1: '已知共顶点 O 的两个等边三角形 △OAB 与 △OCD，连接左手线 AC 与右手线 BD，求证 AC = BD。',
+      level2: '口诀：“左手拉左手，右手拉右手”！把 △OAC 绕共顶点 O 顺时针旋转 60° 就能完美叠合到 △OBD！',
+      level3: '关键导角：用公共角（或平角加减）证明旋转前后的夹角 ∠AOC = ∠BOD，即可用 SAS 证全等！',
+      steps: [
+        { prefix: '∵ △OAB、△OCD 为等边三角形，∴ OA = OB，OC =', choices: ['OD', 'AB', 'AC'], correct: 0, suffix: '，且 ∠AOB = ∠COD = 60°；', feedback: '两组对应腰相等！' },
+        { prefix: '等式两边同加公共角 ∠BOC，得 ∠AOC =', choices: ['∠COD', '∠BOD', '60°'], correct: 1, suffix: '；', feedback: '旋转前后夹角严格相等！' },
+        { prefix: '∴ △OAC ≌ △OBD，判定依据为', choices: ['SAS', 'ASA', 'SSS'], correct: 0, suffix: ' ⇒ AC = BD 且夹角恒为 60°！', feedback: '拖动上方 0%→100% 滑块眼见为实！' }
+      ]
     });
   }
 
@@ -1560,6 +2075,7 @@
     initCirStage2();
     initCirStage3();
     renderCirClinic();
+    initProofScaffolds();
 
     const defaultTopic = document.documentElement.getAttribute('data-active-topic') || 'circle';
     window.switchGeometryTopic(defaultTopic);

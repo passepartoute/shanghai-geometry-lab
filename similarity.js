@@ -1399,9 +1399,22 @@
       if (pxVal) pxVal.textContent = `x = ${sim3State.px.toFixed(1)}`;
     };
 
+    const updateSim3Snap = () => {
+      const sb = document.getElementById('sim3-snap-badge');
+      if (!sb) return;
+      const isPeak = Math.abs(sim3State.px - 5.0) < 0.05;
+      sb.classList.toggle('is-idle', !isPeak);
+      sb.textContent = isPeak
+        ? '🧲 已磁吸抛物线顶点：x = 5.0 时 BN = ¼(10x - x²) 取得唯一最大值 6.25！'
+        : `📍 当前 MP = ${sim3State.px.toFixed(1)}，BN = ${(0.25 * (10 * sim3State.px - sim3State.px * sim3State.px)).toFixed(2)}（拖近 x = 5.0 自动磁吸极值）`;
+    };
+
     pxEl?.addEventListener('input', () => {
-      sim3State.px = parseFloat(pxEl.value);
+      let v = parseFloat(pxEl.value);
+      if (Math.abs(v - 5.0) <= 0.18) v = 5.0;
+      sim3State.px = v;
       syncPx();
+      updateSim3Snap();
       markSimMilestone('sim3_exp');
       drawSimStage3();
     });
@@ -1409,9 +1422,17 @@
     document.getElementById('btn-sim3-max')?.addEventListener('click', () => {
       animateVal(() => sim3State.px, (v) => (sim3State.px = v), 5.0, 500, () => {
         syncPx();
+        updateSim3Snap();
         drawSimStage3();
       });
       markSimMilestone('sim3_exp');
+    });
+
+    document.getElementById('btn-sim3-reset')?.addEventListener('click', () => {
+      sim3State.px = 3.2;
+      syncPx();
+      updateSim3Snap();
+      drawSimStage3();
     });
 
     document.querySelectorAll('.sim3-rot-type').forEach((btn) => {
@@ -1480,8 +1501,10 @@
           const { x0, x1 } = sim3State.barMN;
           let xv = ((pos.x - x0) / (x1 - x0 || 1)) * 10;
           xv = Math.max(1.2, Math.min(8.8, xv));
+          if (Math.abs(xv - 5.0) <= 0.18) xv = 5.0; // magnetic snap to parabola vertex!
           sim3State.px = xv;
           syncPx();
+          updateSim3Snap();
           markSimMilestone('sim3_exp');
           drawSimStage3();
         } else if (sim3State.draggingRotC) {

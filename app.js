@@ -1307,6 +1307,46 @@
       oy: 18
     });
 
+    // 0%–100% Rotation-Overlap Verification Ghost: rotate △OAC around O by +alpha * progress onto △OBD!
+    const verifyPct = s2State.handVerify || 0;
+    if (verifyPct > 0 && s2State.handExplode < 5) {
+      const rotAng = alpha * (verifyPct / 100);
+      const cR = Math.cos(rotAng);
+      const sR = Math.sin(rotAng);
+      const rotPt = (p) => ({
+        x: O.x + (p.x - O.x) * cR - (p.y - O.y) * sR,
+        y: O.y + (p.x - O.x) * sR + (p.y - O.y) * cR
+      });
+      const A_rot = rotPt(A);
+      const C_rot = rotPt(C);
+      const isDone = verifyPct >= 98;
+      drawPolygonFill(ctx, [O, A_rot, C_rot], colors.emerald, isDone ? 0.32 : 0.22);
+      drawSegment(ctx, O, A_rot, colors.emerald, 2.8, isDone ? [] : [5, 3]);
+      drawSegment(ctx, O, C_rot, colors.emerald, 2.8, isDone ? [] : [5, 3]);
+      drawSegment(ctx, A_rot, C_rot, colors.emerald, 3.2, isDone ? [] : [5, 3]);
+      if (isDone) {
+        ctx.save();
+        ctx.font = '700 13px system-ui, sans-serif';
+        ctx.fillStyle = colors.emerald;
+        ctx.fillText(`✨ 旋转 ${s2State.handShape}° 完全重合！(SAS)`, O.x - 75, O.y - 44);
+        ctx.restore();
+      }
+    }
+
+    const snapBadge = document.getElementById('s2-hand-snap-badge');
+    if (snapBadge) {
+      if (verifyPct >= 98) {
+        snapBadge.classList.remove('is-idle');
+        snapBadge.textContent = `✨ 已吸附 100% 重合：△OAC 绕点 O 顺时针旋转 ${s2State.handShape}° 完美叠合到 △OBD（SAS 证毕）！`;
+      } else if (verifyPct > 0) {
+        snapBadge.classList.add('is-idle');
+        snapBadge.textContent = `🔄 正在旋转验证：已旋转 ${(s2State.handShape * verifyPct / 100).toFixed(1)}° / ${s2State.handShape}°...`;
+      } else {
+        snapBadge.classList.add('is-idle');
+        snapBadge.textContent = `🧲 拖动上方“全等验证动画”滑块至 100%，亲手把 △OAC 转到与 △OBD 完全重合！`;
+      }
+    }
+
     const acUnits = (Math.hypot(C.x - A.x, C.y - A.y) / 20).toFixed(2);
     const bdUnits = (Math.hypot(D.x - B.x, D.y - B.y) / 20).toFixed(2);
     const tele = document.getElementById('s2-hand-telemetry');
@@ -1440,6 +1480,47 @@
         drawStage2();
       });
     }
+
+    const verEl = document.getElementById('s2-hand-verify');
+    const verVal = document.getElementById('s2-hand-verify-val');
+    const syncVerify = () => {
+      if (verEl) verEl.value = Math.round(s2State.handVerify || 0);
+      if (verVal) verVal.textContent = `${Math.round(s2State.handVerify || 0)}%`;
+    };
+    verEl?.addEventListener('input', () => {
+      let v = parseFloat(verEl.value);
+      if (v >= 97) v = 100; // magnetic snap at 100% overlap!
+      s2State.handVerify = v;
+      s2State.handExplode = 0;
+      if (expEl) expEl.value = 0;
+      if (expVal) expVal.textContent = '0%';
+      syncVerify();
+      markMilestone('s2_explored');
+      drawStage2();
+    });
+
+    document.getElementById('btn-s2-hand-verify')?.addEventListener('click', () => {
+      s2State.handExplode = 0;
+      if (expEl) expEl.value = 0;
+      if (expVal) expVal.textContent = '0%';
+      const target = (s2State.handVerify || 0) >= 98 ? 0 : 100;
+      animateValue(() => s2State.handVerify || 0, (v) => (s2State.handVerify = v), target, 720, () => {
+        syncVerify();
+        drawStage2();
+      });
+      markMilestone('s2_explored');
+    });
+
+    document.getElementById('btn-s2-hand-reset')?.addEventListener('click', () => {
+      s2State.handCx = 82;
+      s2State.handCy = 26;
+      s2State.handExplode = 0;
+      s2State.handVerify = 0;
+      if (expEl) expEl.value = 0;
+      if (expVal) expVal.textContent = '0%';
+      syncVerify();
+      drawStage2();
+    });
 
     const btnSpin = document.getElementById('btn-s2-hand-spin');
     if (btnSpin) {

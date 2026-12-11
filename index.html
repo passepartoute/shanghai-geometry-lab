@@ -158,26 +158,32 @@
       <section id="cir-stage-1" class="cir-stage-section surface-card">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <div class="text-xs font-semibold opacity-75">第一关 · 遇弦必作弦心距（垂径定理 + 勾股定理黄金组合）</div>
-            <h2 class="text-base font-bold" style="margin:2px 0 0;">垂径定理实验室：上下拖动弦看勾股恒等式，一键破除双平行弦漏解魔咒！</h2>
+            <div class="text-xs font-semibold opacity-75">第一关 · 遇弦必作弦心距（动态不变量 + 反例探索）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">垂径定理实验室：拖弦看勾股不变量、双平行弦双解与“直径反例”打假！</h2>
           </div>
           <div class="chip-row">
             <button type="button" class="cir1-mode-btn is-active" data-cir1="chord">📐 垂径黄金直角△ &amp; 拱桥方程</button>
             <button type="button" class="cir1-mode-btn" data-cir1="parallel">⚠️ 双平行弦同侧/异侧双解</button>
+            <button type="button" class="cir1-mode-btn" data-cir1="counter">🚫 反例：平分直径不一定垂直</button>
             <button type="button" class="cir1-mode-btn" data-cir1="equiv">🔄 四量等价 &amp; 倍角弦打假</button>
           </div>
         </div>
 
         <div class="lab-layout">
-          <div class="canvas-frame">
-            <canvas id="canvas-cir1" aria-label="圆的垂径定理与双平行弦互动实验画布"></canvas>
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-cir1" aria-label="圆的垂径定理与双平行弦互动实验画布"></canvas>
+            </div>
+            <div id="cir1-invariants" class="invariant-strip"></div>
+            <div id="cir1-snap-badge" class="snap-badge is-idle">🧲 拖近 d = 3.0（3-4-5 勾股态）或 d = 0（直径）将自动磁吸</div>
           </div>
 
           <div class="space-y-4">
             <div id="cir1-pane-chord" class="cir1-pane">
-              <div class="text-xs font-semibold mb-2">👆 直接在圆内上下拖动蓝弦 AB，或点开拱桥设 R 方程模式：</div>
-              <div class="mb-2">
+              <div class="text-xs font-semibold mb-2">👆 直接上下拖动蓝弦 AB（约束在圆内滑动），支持鼠标与触屏：</div>
+              <div class="chip-row mb-2">
                 <button type="button" id="btn-cir1-bridge" class="action-chip">🌉 切换“赵州桥/隧道水位”设 R 列方程视角</button>
+                <button type="button" id="btn-cir1-reset" class="action-chip">↺ 重置图形</button>
               </div>
               <div class="slider-group">
                 <div class="slider-label">
@@ -193,6 +199,21 @@
               <div class="chip-row">
                 <button type="button" id="btn-cir1-same" class="action-chip">① 圆心同侧（间距 = 4 - 3 = 1）</button>
                 <button type="button" id="btn-cir1-opp" class="action-chip">② 滑过圆心到异侧（间距 = 4 + 3 = 7）</button>
+              </div>
+            </div>
+
+            <div id="cir1-pane-counter" class="cir1-pane hidden">
+              <div class="text-xs font-semibold mb-2">🚫 反例探索器：为什么推论必须强调“平分弦（<strong>不是直径</strong>）的直径垂直于弦”？</div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>旋转第二条直径 CD（两条直径永远互相平分于圆心 O！）</span>
+                  <span id="cir1-counter-val" class="slider-val">夹角 52°（不垂直！）</span>
+                </div>
+                <input id="cir1-counter-ang" type="range" min="15" max="165" step="1" value="52" />
+              </div>
+              <div class="chip-row mt-2">
+                <button type="button" id="btn-cir1-counter-skew" class="action-chip">🚫 反例态（斜交 52°）</button>
+                <button type="button" id="btn-cir1-counter-90" class="action-chip">📐 临界态（90° 磁吸垂直）</button>
               </div>
             </div>
 
@@ -215,41 +236,63 @@
             </div>
           </div>
         </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 垂径定理“知二推三”与易错反例速查</summary>
+            <div class="drawer-body">
+              <p class="mb-2">一条直线若具备以下 5 个条件中的<strong>任意 2 个</strong>：① 过圆心、② 垂直于弦、③ 平分弦、④ 平分劣弧、⑤ 平分优弧，即可推出其余 3 个。</p>
+              <p>⚠️ <strong>唯一例外（反例）</strong>：当已知条件是“① 过圆心 + ③ 平分弦”时，被平分的弦<strong>不能是直径</strong>！点击上方「🚫 反例」标签，把两条直径转到 52°，它们在圆心 O 互相平分，但绝不垂直。</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 拱桥方程 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="cir1-proof-scaffold"></div>
+          </details>
+        </div>
       </section>
 
       <!-- CIRCLE STAGE 2 -->
       <section id="cir-stage-2" class="cir-stage-section surface-card hidden">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <div class="text-xs font-semibold opacity-75">第二关 · 圆周角定理、直径直角与圆内接四边形导角</div>
-            <h2 class="text-base font-bold" style="margin:2px 0 0;">绕圆 360° 拖动点 P：亲眼看优弧“定角不变”如何在跨过弦端点瞬间突变为“互补角”！</h2>
+            <div class="text-xs font-semibold opacity-75">第二关 · 圆周角定理（A、B、P 三点全可拖 + 直径 90° 自动磁吸）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">沿圆周自由拖动 A、B、P：亲眼看优劣弧互补突变、三种证明位置与直径 90° 磁吸！</h2>
           </div>
           <div class="chip-row">
-            <button type="button" class="cir2-mode-btn is-active" data-cir2="inscribed">🎯 圆周角 360° 优劣弧漫游</button>
+            <button type="button" class="cir2-mode-btn is-active" data-cir2="inscribed">🎯 圆周角 A/B/P 自由拖拽</button>
             <button type="button" class="cir2-mode-btn" data-cir2="diameter">📐 直径所对 90° 直角轨迹</button>
             <button type="button" class="cir2-mode-btn" data-cir2="cyclic">🔄 圆内接四边形对角互补</button>
           </div>
         </div>
 
         <div class="lab-layout">
-          <div class="canvas-frame">
-            <canvas id="canvas-cir2" aria-label="圆周角定理360度拖拽互动实验画布"></canvas>
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-cir2" aria-label="圆周角定理360度拖拽互动实验画布"></canvas>
+            </div>
+            <div id="cir2-invariants" class="invariant-strip"></div>
+            <div id="cir2-snap-badge" class="snap-badge is-idle">🧲 拖动 A 或 B 让 ∠AOB 接近 180° 时，将自动吸附并点亮 90° 直角！</div>
           </div>
 
           <div class="space-y-4">
             <div id="cir2-pane-inscribed">
-              <div class="text-xs font-semibold mb-2">👆 直接按住圆周上的点 P 绕整圆拖动（注意滑进底部红弧时的突变！）：</div>
+              <div class="text-xs font-semibold mb-2">👆 点 <strong>A、B、P</strong> 均约束在圆周上可独立拖动！一键切换课本 3 种证明态：</div>
               <div class="chip-row mb-2">
-                <button type="button" id="btn-cir2-major" class="action-chip">移至上方优弧（等于 ½∠AOB）</button>
-                <button type="button" id="btn-cir2-minor" class="action-chip">⚡ 移至底部劣弧（变互补角 180°-θ！）</button>
-                <button type="button" id="btn-cir2-aux" class="action-chip is-active">💡 显示辅助直径拆解 3 种证明位置</button>
+                <button type="button" id="btn-cir2-case1" class="action-chip">① 圆心在角边上</button>
+                <button type="button" id="btn-cir2-case2" class="action-chip">② 圆心在角内部</button>
+                <button type="button" id="btn-cir2-case3" class="action-chip">③ 圆心在角外部</button>
+                <button type="button" id="btn-cir2-diam-snap" class="action-chip">📐 临界态：直径 180°→90°</button>
+                <button type="button" id="btn-cir2-minor" class="action-chip">⚡ 移至劣弧（互补角）</button>
+                <button type="button" id="btn-cir2-aux" class="action-chip is-active">💡 显示辅助直径 PQ</button>
+                <button type="button" id="btn-cir2-reset" class="action-chip">↺ 重置图形</button>
               </div>
               <div class="slider-group">
                 <div class="slider-label">
-                  <span>调节圆心角 ∠AOB 大小</span>
+                  <span>也可微调圆心角 ∠AOB（拖到 180° 自动磁吸直径！）</span>
                   <span id="cir2-central-val" class="slider-val">110° (圆周角 55°)</span>
                 </div>
-                <input id="cir2-central" type="range" min="60" max="164" step="2" value="110" />
+                <input id="cir2-central" type="range" min="44" max="180" step="2" value="110" />
               </div>
             </div>
 
@@ -260,6 +303,20 @@
               <button type="button" class="primary-next-btn" data-goto-cir-stage="cir-stage-3">下一关：切线长激光钳 &amp; 外心/内心 →</button>
             </div>
           </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 核心不变量与“无图圆周角双解”特例对比</summary>
+            <div class="drawer-body">
+              <p class="mb-2"><strong>核心不变量</strong>：在同圆中，只要点 P 在优弧 AB 上滑动，<code>∠APB ÷ ∠AOB = 0.50</code> 恒定不变；一旦跨过 A 或 B 滑进劣弧，立刻切换为互补角 <code>180° - ½∠AOB</code>。</p>
+              <p>⚠️ <strong>特例陷阱</strong>：一条非直径弦把圆分成一优一劣两条弧，因此“长为 R 的弦（圆心角 60°）所对的圆周角”必有 <strong>30° 或 150°</strong> 两解；唯独<strong>直径（180°）</strong>两半弧都是半圆，圆周角唯一为 <strong>90°</strong>！</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 圆周角定理 ∵/∴ 交互填空证明</summary>
+            <div class="drawer-body" id="cir2-proof-scaffold"></div>
+          </details>
         </div>
       </section>
 
@@ -278,16 +335,20 @@
         </div>
 
         <div class="lab-layout">
-          <div class="canvas-frame">
-            <canvas id="canvas-cir3" aria-label="圆的切线长定理、内外心与正多边形互动画布"></canvas>
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-cir3" aria-label="圆的切线长定理、内外心与正多边形互动画布"></canvas>
+            </div>
+            <div id="cir3-invariants" class="invariant-strip"></div>
+            <div id="cir3-snap-badge" class="snap-badge is-idle">🧲 拖近特殊位置（如 OP = 8.0 或 ∠BAC = 90°）将自动磁吸反馈</div>
           </div>
 
           <div class="space-y-4">
             <div id="cir3-pane-tangent" class="cir3-pane">
-              <div class="text-xs font-semibold mb-2">👆 直接在画布上随意拖动黄点 P（试试把它拖进圆内部，再拉远到圆外！）：</div>
+              <div class="text-xs font-semibold mb-2">👆 直接在画布上随意拖动黄点 P（试试拖进圆内部看 0 条切线，再拉到圆外！）：</div>
               <div class="chip-row">
                 <button type="button" id="btn-cir3-tan-aux" class="action-chip is-active">💡 点亮切点半径与射影直角网 (OA²=OH·OP)</button>
-                <button type="button" id="btn-cir3-tan-reset" class="action-chip">重置标准位置</button>
+                <button type="button" id="btn-cir3-tan-reset" class="action-chip">↺ 重置图形</button>
               </div>
             </div>
 
@@ -303,7 +364,7 @@
                 </div>
                 <div class="slider-group">
                   <div class="slider-label">
-                    <span>调节顶角 ∠BAC（锐角在内部 → 直角在斜边中点 → 钝角跑到外部！）</span>
+                    <span>调节顶角 ∠BAC（±2° 内自动磁吸 90° 直角态！）</span>
                     <span id="cir3-apex-val" class="slider-val">90°</span>
                   </div>
                   <input id="cir3-apex" type="range" min="52" max="124" step="1" value="90" />
@@ -336,6 +397,13 @@
               <button type="button" class="primary-next-btn" data-goto-cir-stage="cir-stage-4">进入第四关：5 道圆高频母题诊所 →</button>
             </div>
           </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 切线长 HL 全等 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="cir3-proof-scaffold"></div>
+          </details>
         </div>
       </section>
 
@@ -566,15 +634,19 @@
         </div>
 
         <div class="lab-layout">
-          <div class="canvas-frame">
-            <canvas id="canvas-sim3" aria-label="中考压轴一线三等角动点函数与手拉手旋转相似画布"></canvas>
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-sim3" aria-label="中考压轴一线三等角动点函数与手拉手旋转相似画布"></canvas>
+            </div>
+            <div id="sim3-snap-badge" class="snap-badge is-idle">🧲 拖动动点 P 接近中点 x = 5.0 时自动磁吸并高亮最大极值 BN = 6.25</div>
           </div>
 
           <div class="space-y-4">
             <div id="sim3-pane-kfunc">
               <div class="text-xs font-semibold mb-2">👆 直接拖动底边 MN 上的动点 P，同时观察右侧实时生成的抛物线轨迹！</div>
-              <div class="mb-2">
-                <button type="button" id="btn-sim3-max" class="action-chip is-active">🏆 一键移至中点 x = 5（看 BN 最大极值 6.25）</button>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-sim3-max" class="action-chip is-active">🏆 一键吸附中点 x = 5（最大极值 6.25）</button>
+                <button type="button" id="btn-sim3-reset" class="action-chip">↺ 重置图形</button>
               </div>
               <div class="slider-group">
                 <div class="slider-label">
@@ -848,7 +920,16 @@
               <div class="chip-row mb-2">
                 <button type="button" class="s2-hand-shape is-active" data-shape="60">双等边三角形（60°）</button>
                 <button type="button" class="s2-hand-shape" data-shape="90">双等腰直角（90°）</button>
+                <button type="button" id="btn-s2-hand-verify" class="action-chip is-active">▶ 一键旋转叠合验证 (SAS)</button>
                 <button type="button" id="btn-s2-hand-spin" class="action-chip">🔄 自动旋转</button>
+                <button type="button" id="btn-s2-hand-reset" class="action-chip">↺ 重置图形</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>✨ 全等验证动画：将 △OAC 绕点 O 顺时针旋转叠合到 △OBD</span>
+                  <span id="s2-hand-verify-val" class="slider-val">0%</span>
+                </div>
+                <input id="s2-hand-verify" type="range" min="0" max="100" step="1" value="0" />
               </div>
               <div class="slider-group">
                 <div class="slider-label">
@@ -858,6 +939,7 @@
                 <input id="s2-hand-explode" type="range" min="0" max="100" step="1" value="0" />
               </div>
               <div id="s2-hand-telemetry" class="telemetry-bar"></div>
+              <div id="s2-hand-snap-badge" class="snap-badge is-idle">🧲 拖动上方“全等验证动画”滑块至 100%，亲手把 △OAC 转到与 △OBD 完全重合！</div>
             </div>
 
             <div id="s2-intuition-box" class="callout-box"></div>
@@ -865,6 +947,13 @@
         </div>
 
         <div id="s2-proof-box" class="callout-box mt-4"></div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 手拉手 SAS 全等 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="s2-hand-proof-scaffold"></div>
+          </details>
+        </div>
 
         <div class="flex justify-between items-center mt-4">
           <button type="button" class="action-chip" data-goto-stage="stage-1">← 返回第一关</button>

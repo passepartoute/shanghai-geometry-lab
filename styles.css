@@ -578,3 +578,217 @@ input[type="range"] {
 .pl-3 { padding-left: 12px; }
 .border-t { border-top: 1px solid var(--card-border); }
 .border-l-2 { border-left: 2px solid currentColor; }
+
+/* Touch-safe interactive canvases */
+.canvas-frame canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+.canvas-frame canvas:active {
+  cursor: grabbing;
+}
+
+/* Live Invariant Telemetry Strip */
+.invariant-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.inv-chip {
+  background: var(--content);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inv-chip.is-highlight {
+  border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+  background: color-mix(in srgb, var(--success) 9%, var(--card));
+}
+
+.inv-chip-label {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.inv-chip-val {
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+/* Magnetic Snap Feedback Badge */
+.snap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--success) 55%, var(--border));
+  background: color-mix(in srgb, var(--success) 14%, var(--card));
+  color: var(--success);
+  margin-top: 8px;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.snap-badge.is-idle {
+  border-color: var(--card-border);
+  background: var(--content);
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+/* Van Hiele Progressive Disclosure Drawers */
+.van-hiele-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+}
+
+details.van-hiele-drawer {
+  background: var(--content);
+  border: 1px solid var(--card-border);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+details.van-hiele-drawer[open] {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+
+details.van-hiele-drawer > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+
+details.van-hiele-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.van-hiele-drawer > summary::after {
+  content: '展开 ▾';
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+details.van-hiele-drawer[open] > summary::after {
+  content: '收起 ▴';
+  color: var(--primary);
+}
+
+.drawer-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--card-border);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* 3-Level Auxiliary Line Scaffolding & Interactive Proof Blanks */
+.scaffold-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.scaffold-lvl-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.scaffold-lvl-btn:hover {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.scaffold-lvl-btn.is-active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, var(--card));
+  color: var(--primary);
+}
+
+.proof-line {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.proof-line.is-solved {
+  border-color: color-mix(in srgb, var(--success) 48%, var(--border));
+  background: color-mix(in srgb, var(--success) 7%, var(--card));
+}
+
+.proof-blank-choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  vertical-align: middle;
+  margin: 0 4px;
+}
+
+.proof-blank-btn {
+  appearance: none;
+  border: 1px dashed var(--primary);
+  background: var(--content);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.proof-blank-btn:hover {
+  background: color-mix(in srgb, var(--primary) 14%, var(--card));
+}
+
+.proof-blank-btn.is-correct {
+  border-style: solid;
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 16%, var(--card));
+  color: var(--success);
+}
+
+.proof-blank-btn.is-wrong {
+  border-style: solid;
+  border-color: var(--error);
+  background: color-mix(in srgb, var(--error) 14%, var(--card));
+  color: var(--error);
+}
+
