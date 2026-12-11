@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-active-topic="circle">
+<html lang="zh-CN" data-active-topic="extremum">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 圆 · 相似三角形 · 全等三角形三大核心专题</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖九下《圆》（垂径定理、双平行弦分类、圆周角360°拖动、切线长与内外心）、九上《相似三角形》与七下《全等三角形》深度互动精讲。" />
+  <title>沪教版初中几何互动精讲平台 · 动点最值 · 圆 · 相似 · 全等四大核心专题</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖中考压轴《动点最值》（将军饮马、隐圆一箭穿心、胡不归）、九下《圆》、九上《相似三角形》与七下《全等三角形》深度互动精讲。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="app-shell">
     <!-- Top Multi-Topic Switcher Bar -->
     <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
-      <span class="text-xs font-bold opacity-75">📚 已解锁三大几何支柱专题：</span>
-      <button type="button" class="topic-pill-btn is-active" data-topic-switch="circle">
-        ★ 专题 03 · 九下第31章《圆》（综合压轴 · 新）
+      <span class="text-xs font-bold opacity-75">📚 已解锁四大几何核心专题：</span>
+      <button type="button" class="topic-pill-btn is-active" data-topic-switch="extremum">
+        ★ 专题 04 · 中考压轴《动点最值》（将军饮马 · 隐圆 · 胡不归 · 新）
+      </button>
+      <button type="button" class="topic-pill-btn" data-topic-switch="circle">
+        专题 03 · 九下第31章《圆》（垂径 · 圆周角 · 切线）
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="similarity">
         专题 02 · 九上第28章《相似三角形》（比例核心）
@@ -25,10 +28,10 @@
 
     <!-- Dynamic Editorial Header -->
     <header class="page-header">
-      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 九下中考综合压轴专题 03</div>
-      <h1 id="page-main-title" class="page-title">圆：从“垂径·圆周角动态直觉”到“切线破题与多解避坑”</h1>
+      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 中考压轴专题 04</div>
+      <h1 id="page-main-title" class="page-title">动点最值：将军饮马 · 隐圆一箭穿心 · 胡不归全动态实验室</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        圆是初中平面几何<strong>集大成的终极板块</strong>（串联全等 <code>HL</code>、勾股方程与相似射影）。本实验室支持 360° 拖动圆周点看优劣弧互补切换、上下移动弦演示双平行弦同侧/异侧双解、自由拖动圆外点看切线长激光钳与内外心对比。
+        动点最值是<strong>上海中考填空 18 题与综合压轴 24/25 题的拉分王牌</strong>。本实验室用实时极值曲线、对称翻折动画、隐圆轨迹留痕与特殊位置磁吸，把“化折为直”“一箭穿心”“加权垂线段最短”三大通法彻底讲透。
       </p>
 
       <div class="header-bar">
@@ -53,7 +56,7 @@
           <button type="button" class="action-chip is-active" data-roadmap-tab="chapters">📚 六至九年级 13 章几何全景路线</button>
           <button type="button" class="action-chip" data-roadmap-tab="changes">⚡ 新旧沪教版变动避坑 &amp; 全等/相似对比表</button>
         </div>
-        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：九下第 31 章《圆》（中考几何综合压轴）</span>
+        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：中考压轴综合专题《动点最值》（贯通轴对称 · 勾股 · 三角 · 隐圆）</span>
       </div>
 
       <div data-roadmap-pane="chapters">
@@ -70,8 +73,8 @@
           <div class="roadmap-col" data-roadmap-grade="7">
             <div class="text-xs font-bold mb-1">第二阶 · 七年级（推理分水岭）</div>
             <div class="text-xs leading-relaxed">
-              • <strong>七上 第14章《图形的运动》</strong>：旋转、翻折、中心对称<br>
-              • <strong>七下 第16章《相交线与平行线》</strong> &amp; <strong>第18章《等腰/中垂线》</strong>（外心基础！）<br>
+              • <strong>七上 第14章《图形的运动》</strong>：旋转、翻折、中心对称（将军饮马基础！）<br>
+              • <strong>七下 第16章《相交线与平行线》</strong> &amp; <strong>第18章《等腰/中垂线》</strong><br>
               • <strong>✅ 七下 第17章《三角形》</strong>：全等判定与辅助线<br>
               <button type="button" class="action-chip mt-2" data-topic-switch="congruence">进入【专题01：全等三角形】→</button>
             </div>
@@ -80,7 +83,7 @@
           <div class="roadmap-col" data-roadmap-grade="8">
             <div class="text-xs font-bold mb-1">第三阶 · 八年级（直角与四边形）</div>
             <div class="text-xs leading-relaxed opacity-90">
-              • <strong>八上 第22章《直角三角形》</strong>：斜边中线、HL、角平分线（内心基础！）、勾股定理<br>
+              • <strong>八上 第22章《直角三角形》</strong>：斜边中线、HL、角平分线、勾股定理<br>
               • <strong>八下 第23章《四边形》</strong>：平行四边形、中位线、矩菱正<br>
               • <strong>八下 第24章《平面直角坐标系》</strong>：距离与中点公式
             </div>
@@ -90,11 +93,12 @@
             <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（中考压轴核心）</div>
             <div class="text-xs leading-relaxed">
               • <strong>✅ 九上 第28章《相似三角形》</strong>：A/8/母子/一线三等角相似<br>
-              • <strong>九上 第29章《三角初步》</strong> &amp; <strong>第30章《投影与视图》</strong><br>
-              • <strong>🔥 九下 第31章《圆》</strong>：垂径定理、圆周角、切线与正多边形<br>
+              • <strong>✅ 九下 第31章《圆》</strong>：垂径定理、圆周角、切线与正多边形<br>
+              • <strong>🔥 综合压轴《动点最值》</strong>：将军饮马 · 隐圆轨迹 · 胡不归<br>
               <div class="chip-row mt-2">
                 <button type="button" class="action-chip" data-topic-switch="similarity">专题02：相似 →</button>
                 <button type="button" class="action-chip" data-topic-switch="circle">专题03：圆 →</button>
+                <button type="button" class="action-chip" data-topic-switch="extremum">专题04：动点最值 →</button>
               </div>
             </div>
           </div>
@@ -105,7 +109,7 @@
         <div class="callout-box">
           <strong>📌 2024—2026 新版沪教版（33章）vs 旧版（28章）刷题避坑提示：</strong><br>
           1. <strong>几何推理大幅前置</strong>：新版在<strong>七下第16章</strong>即单设《命题与证明》，等腰三角形与中垂线同步前置至七下第18章。<br>
-          2. <strong>圆与三大支柱贯通</strong>：九下第31章《圆》高度依赖八上勾股定理（垂径弦心距）、HL全等（切线长）与九上相似三角形（圆周角导角造母子/反A相似）。
+          2. <strong>动点最值贯通四年几何</strong>：上海中考 18 题与 24/25 题最值压轴综合了七上轴对称（将军饮马）、八上直角斜边中线与九下圆（隐圆一箭穿心）及九上锐角三角比（胡不归）。
         </div>
         <div style="overflow-x:auto;">
           <table class="compare-table">
@@ -144,9 +148,239 @@
     </section>
 
     <!-- =====================================================================
-         TOPIC 03 PANE: 九下第 31 章《圆》（默认激活）
+         TOPIC 04 PANE: 中考压轴《动点最值》（默认激活）
          ===================================================================== -->
-    <div id="topic-pane-circle">
+    <div id="topic-pane-extremum">
+      <nav id="ext-stage-nav" class="stage-tabs" aria-label="动点最值四关导航">
+        <button type="button" class="ext-stage-tab is-active" data-ext-stage="ext-stage-1">① 将军饮马：轴对称化折为直 &amp; 实时 U 型曲线</button>
+        <button type="button" class="ext-stage-tab" data-ext-stage="ext-stage-2">② 隐圆最值：轨迹留痕 &amp; 一箭穿心 (d±r)</button>
+        <button type="button" class="ext-stage-tab" data-ext-stage="ext-stage-3">③ 胡不归：PA + k·PB 锐角三角化垂线段</button>
+        <button type="button" class="ext-stage-tab" data-ext-stage="ext-stage-4">④ 动点最值破题诊所（5道中考高频压轴）</button>
+      </nav>
+
+      <!-- EXTREMUM STAGE 1 -->
+      <section id="ext-stage-1" class="ext-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 轨迹与极值追踪 + 轴对称翻折可视化（两点之间线段最短）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">将军饮马实验室：拖动河岸动点 P 看 U 型曲线，一键翻折 B→B' 磁吸三点共线！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="ext1-mode-btn is-active" data-ext1="river">🐎 经典将军饮马（PA + PB）</button>
+            <button type="button" class="ext1-mode-btn" data-ext1="angle">📐 变式：角内双对称（△PMN 周长最小）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ext1" aria-label="将军饮马对称翻折与最短路径动态实验画布"></canvas>
+            </div>
+            <div id="ext1-invariants" class="invariant-strip"></div>
+            <div id="ext1-snap-badge" class="snap-badge is-idle">🧲 拖动河岸点 P 靠近交点自动磁吸最小值（两点之间线段最短！）</div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="canvas-frame">
+              <canvas id="canvas-ext1-chart" aria-label="将军饮马 PA+PB 实时 U 型变化曲线"></canvas>
+            </div>
+
+            <div class="chip-row">
+              <button type="button" id="btn-ext1-fold-play" class="action-chip is-active">🪞 对称翻折动画 (B → B')</button>
+              <button type="button" id="btn-ext1-snap-min" class="action-chip">🏆 一键磁吸三点共线最小</button>
+              <button type="button" id="btn-ext1-reset" class="action-chip">↺ 重置图形</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>🪞 对称翻折进度（0% 原图同侧 → 100% 镜像过河）</span>
+                <span id="ext1-fold-val" class="slider-val">100%</span>
+              </div>
+              <input id="ext1-fold" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <div id="ext1-river-slider-box" class="slider-group">
+              <div class="slider-label">
+                <span>拖动河岸动点 P（或直接拖拽画布里的 P、A、B！）</span>
+                <span id="ext1-px-val" class="slider-val">x = 7.20</span>
+              </div>
+              <input id="ext1-px" type="range" min="0.5" max="9.5" step="0.05" value="7.2" />
+            </div>
+
+            <div id="ext1-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs opacity-75">已掌握“化折为直”？</span>
+              <button type="button" class="primary-next-btn" data-goto-ext-stage="ext-stage-2">下一关：隐圆轨迹与一箭穿心 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 将军饮马两大母题对比（同侧求和 vs 异侧求差）</summary>
+            <div class="drawer-body">
+              <p class="mb-2">• <strong>同侧求【和最小】<code>PA + PB</code></strong>：作对称把同侧变<strong>异侧</strong>，连结 <code>AB'</code> 交河岸得最小值（两点之间线段最短）。</p>
+              <p>• <strong>同侧求【差最大】<code>|PA - PB|</code></strong>：利用三角形两边之差小于第三边 <code>|PA - PB| ≤ AB</code>，直接连结 <code>AB</code> 延长交河岸（三点共线取得最大值 <code>AB</code>），<strong>不需要对称</strong>！若两点在异侧求差最大，才先对称到同侧！</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 将军饮马 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="ext1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- EXTREMUM STAGE 2 -->
+      <section id="ext-stage-2" class="ext-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 上海中考 18 题王牌（隐圆轨迹留痕 + 一箭穿心）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">隐圆最值实验室：拖动动点 P 看隐圆轨迹留痕，连心线穿心秒杀 d-r 与 d+r！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="ext2-mode-btn is-active" data-ext2="fixedr">⭕ 定点定长（折叠轨迹圆 d±r）</button>
+            <button type="button" class="ext2-mode-btn" data-ext2="rt90">📐 90° 定弦隐圆（斜边中点圆心）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ext2" aria-label="隐圆轨迹留痕与一箭穿心极值实验画布"></canvas>
+            </div>
+            <div id="ext2-invariants" class="invariant-strip"></div>
+            <div id="ext2-snap-badge" class="snap-badge is-idle">🧲 拖动动点 P 绕隐圆留痕，接近连心线自动磁吸最小/最大值！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="canvas-frame">
+              <canvas id="canvas-ext2-chart" aria-label="隐圆动点距离实时波动极值曲线"></canvas>
+            </div>
+
+            <div class="chip-row">
+              <button type="button" id="btn-ext2-min" class="action-chip is-active">🎯 一键磁吸最小值 (d - r)</button>
+              <button type="button" id="btn-ext2-max" class="action-chip">🚀 一键磁吸最大值 (d + r)</button>
+              <button type="button" id="btn-ext2-locus" class="action-chip is-active">💡 显示隐圆与连心线</button>
+              <button type="button" id="btn-ext2-reset" class="action-chip">↺ 重置图形</button>
+            </div>
+
+            <div id="ext2-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-ext-stage="ext-stage-1">← 返回第一关</button>
+              <button type="button" class="primary-next-btn" data-goto-ext-stage="ext-stage-3">下一关：胡不归 PA + k·PB →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 上海中考两大“隐圆触发信号”速查</summary>
+            <div class="drawer-body">
+              <p class="mb-2">1. <strong>定点定长信号</strong>：折叠（<code>AB' = AB</code>）、旋转（<code>OP' = OP</code>）、等腰动腰，只要一个动点到定点的距离不变 ⇒ 立刻锁定圆心和半径！</p>
+              <p>2. <strong>定弦定角信号</strong>：线段 <code>AB</code> 固定且动点满足 <code>∠APB = 90°</code>（或恒定 60°/120°）⇒ 90° 时圆心就在 <code>AB</code> 中点，半径 <code>R = ½AB</code>！</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 一箭穿心 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="ext2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- EXTREMUM STAGE 3 -->
+      <section id="ext-stage-3" class="ext-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 进阶压轴（锐角三角比 + 垂线段最短）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">胡不归实验室：用 sin α = k 把加权折线 PA + k·PB 神奇降维成垂线段最短！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="ext3-k-btn is-active" data-k="half">k = ½（构 30° 射线）</button>
+            <button type="button" class="ext3-k-btn" data-k="sqrt2">k = √2/2（构 45° 射线）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ext3" aria-label="胡不归加权最短路径互动实验画布"></canvas>
+            </div>
+            <div id="ext3-invariants" class="invariant-strip"></div>
+            <div id="ext3-snap-badge" class="snap-badge is-idle">🧲 拖动公路上的点 P 靠近垂足交点自动磁吸最小值！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="canvas-frame">
+              <canvas id="canvas-ext3-chart" aria-label="胡不归 PA+k·PB 实时 U 型曲线"></canvas>
+            </div>
+
+            <div class="chip-row">
+              <button type="button" id="btn-ext3-aux-play" class="action-chip is-active">📐 射线与垂线段构造动画</button>
+              <button type="button" id="btn-ext3-snap-min" class="action-chip">🏆 一键磁吸垂线段最短</button>
+              <button type="button" id="btn-ext3-reset" class="action-chip">↺ 重置图形</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>📐 辅助射线角 α（sin α = k）构造进度</span>
+                <span id="ext3-aux-val" class="slider-val">100%</span>
+              </div>
+              <input id="ext3-aux" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>拖动公路动点 P（也可直接在画布拖动！）</span>
+                <span id="ext3-px-val" class="slider-val">x = 2.00</span>
+              </div>
+              <input id="ext3-px" type="range" min="0.4" max="9.2" step="0.05" value="2.0" />
+            </div>
+
+            <div id="ext3-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-ext-stage="ext-stage-2">← 返回第二关</button>
+              <button type="button" class="primary-next-btn" data-goto-ext-stage="ext-stage-4">进入第四关：5 道动点最值母题诊所 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 胡不归（直线动点）vs 阿氏圆（圆上动点）辨析</summary>
+            <div class="drawer-body">
+              <p class="mb-2">遇到形如 <code>PA + k·PB</code>（或先提公因式把系数化到 <code>0 &lt; k &lt; 1</code>）的加权最值题，先看<strong>动点 P 在哪条轨道上</strong>：</p>
+              <p>• <strong>动点 P 在直线上</strong> ⇒ <strong>胡不归</strong>（构角 <code>sin α = k</code>，转化为垂线段最短）；<br>
+                 • <strong>动点 P 在圆弧上</strong> ⇒ <strong>阿氏圆</strong>（在半径上截子母相似点 <code>M</code> 使 <code>OM/r = r/OB = k</code>，转化为 <code>PA + PM ≥ AM</code>）！</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 胡不归 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="ext3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- EXTREMUM STAGE 4 -->
+      <section id="ext-stage-4" class="ext-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 将军饮马 · 双对称 · 折叠隐圆 · 90° 隐圆 · 胡不归综合实战</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">动点最值破题诊所：善用右上角 3 级辅助线脚手架逐级通关！</h2>
+          </div>
+          <span id="ext-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="ext-clinic-pills" class="chip-row mb-3"></div>
+        <div id="ext-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 03 PANE: 九下第 31 章《圆》（一键随时切换）
+         ===================================================================== -->
+    <div id="topic-pane-circle" class="hidden">
       <nav id="cir-stage-nav" class="stage-tabs" aria-label="圆章节四关导航">
         <button type="button" class="cir-stage-tab is-active" data-cir-stage="cir-stage-1">① 垂径与弦心距：拱桥方程 &amp; 双平行弦双解</button>
         <button type="button" class="cir-stage-tab" data-cir-stage="cir-stage-2">② 圆周角 360° 拖拽：优劣弧突变 · 直径直角 · 内接四边形</button>
@@ -1023,5 +1257,6 @@
   <script src="./app.js"></script>
   <script src="./similarity.js"></script>
   <script src="./circle.js"></script>
+  <script src="./extremum.js"></script>
 </body>
 </html>

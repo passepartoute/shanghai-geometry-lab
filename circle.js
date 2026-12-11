@@ -314,6 +314,8 @@
     render();
   }
 
+  window.mountGeometryProofScaffold = mountProofScaffold;
+
   // =========================================================================
   // Progress Tracking for Topic 03 Circle (9 milestones)
   // =========================================================================
@@ -339,7 +341,7 @@
   }
 
   // =========================================================================
-  // Global 3-Topic Switcher (专题03 圆 / 专题02 相似 / 专题01 全等)
+  // Global 4-Topic Switcher (专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
   // =========================================================================
   window.switchGeometryTopic = function (topic) {
     document.documentElement.setAttribute('data-active-topic', topic);
@@ -349,6 +351,7 @@
       }
     });
 
+    const paneExt = document.getElementById('topic-pane-extremum');
     const paneCir = document.getElementById('topic-pane-circle');
     const paneSim = document.getElementById('topic-pane-similarity');
     const paneCong = document.getElementById('topic-pane-congruence');
@@ -361,15 +364,25 @@
       const g = col.getAttribute('data-roadmap-grade');
       col.classList.toggle(
         'is-current',
-        (topic === 'congruence' && g === '7') || ((topic === 'similarity' || topic === 'circle') && g === '9')
+        (topic === 'congruence' && g === '7') || ((topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
+    paneExt?.classList.toggle('hidden', topic !== 'extremum');
     paneCir?.classList.toggle('hidden', topic !== 'circle');
     paneSim?.classList.toggle('hidden', topic !== 'similarity');
     paneCong?.classList.toggle('hidden', topic !== 'congruence');
 
-    if (topic === 'circle') {
+    if (topic === 'extremum') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 中考压轴专题 04';
+      if (titleEl) titleEl.textContent = '动点最值：将军饮马 · 隐圆一箭穿心 · 胡不归全动态实验室';
+      if (subEl) {
+        subEl.innerHTML =
+          '动点最值是<strong>上海中考填空 18 题与综合压轴 24/25 题的拉分王牌</strong>。本实验室用实时极值曲线、对称翻折动画、隐圆轨迹留痕与特殊位置磁吸，把“化折为直”“一箭穿心”“加权垂线段最短”三大通法彻底讲透。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：中考压轴综合专题《动点最值》（贯通七上轴对称 · 八上勾股 · 九上三角 · 九下隐圆）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'circle') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 九下中考综合压轴专题 03';
       if (titleEl) titleEl.textContent = '圆：从“垂径·圆周角动态直觉”到“切线破题与多解避坑”';
       if (subEl) {
