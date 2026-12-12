@@ -341,7 +341,7 @@
   }
 
   // =========================================================================
-  // Global 4-Topic Switcher (专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
+  // Global 5-Topic Switcher (专题05 四边形 / 专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
   // =========================================================================
   window.switchGeometryTopic = function (topic) {
     document.documentElement.setAttribute('data-active-topic', topic);
@@ -351,6 +351,7 @@
       }
     });
 
+    const paneQuad = document.getElementById('topic-pane-quad');
     const paneExt = document.getElementById('topic-pane-extremum');
     const paneCir = document.getElementById('topic-pane-circle');
     const paneSim = document.getElementById('topic-pane-similarity');
@@ -364,16 +365,28 @@
       const g = col.getAttribute('data-roadmap-grade');
       col.classList.toggle(
         'is-current',
-        (topic === 'congruence' && g === '7') || ((topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
+        (topic === 'congruence' && g === '7') ||
+          (topic === 'quad' && g === '8') ||
+          ((topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
+    paneQuad?.classList.toggle('hidden', topic !== 'quad');
     paneExt?.classList.toggle('hidden', topic !== 'extremum');
     paneCir?.classList.toggle('hidden', topic !== 'circle');
     paneSim?.classList.toggle('hidden', topic !== 'similarity');
     paneCong?.classList.toggle('hidden', topic !== 'congruence');
 
-    if (topic === 'extremum') {
+    if (topic === 'quad') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 八下核心专题 05';
+      if (titleEl) titleEl.textContent = '四边形：矩菱正变形判定 · 中点四边形不变量 · 折纸与 45° 半角模型';
+      if (subEl) {
+        subEl.innerHTML =
+          '八下第 23 章《四边形》是<strong>上海中考 23 题几何证明与填空压轴的绝对常客</strong>。本实验室用边角磁吸变形器、等腰梯形反例打假、任意四边形中点不变量、0%–100% 矩形折纸与正方形 45° 半角旋转拼接，把全章难点掰开揉碎讲透。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：八下第 23 章《四边形》（特殊平行四边形与中位线核心板块）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'extremum') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 中考压轴专题 04';
       if (titleEl) titleEl.textContent = '动点最值：将军饮马 · 隐圆一箭穿心 · 胡不归全动态实验室';
       if (subEl) {

@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-active-topic="extremum">
+<html lang="zh-CN" data-active-topic="quad">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 动点最值 · 圆 · 相似 · 全等四大核心专题</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖中考压轴《动点最值》（将军饮马、隐圆一箭穿心、胡不归）、九下《圆》、九上《相似三角形》与七下《全等三角形》深度互动精讲。" />
+  <title>沪教版初中几何互动精讲平台 · 四边形 · 动点最值 · 圆 · 相似 · 全等五大核心专题</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖八下《四边形》、中考压轴《动点最值》、九下《圆》、九上《相似三角形》与七下《全等三角形》五大专题深度互动精讲。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="app-shell">
     <!-- Top Multi-Topic Switcher Bar -->
     <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
-      <span class="text-xs font-bold opacity-75">📚 已解锁四大几何核心专题：</span>
-      <button type="button" class="topic-pill-btn is-active" data-topic-switch="extremum">
-        ★ 专题 04 · 中考压轴《动点最值》（将军饮马 · 隐圆 · 胡不归 · 新）
+      <span class="text-xs font-bold opacity-75">📚 已解锁五大几何核心专题：</span>
+      <button type="button" class="topic-pill-btn is-active" data-topic-switch="quad">
+        ★ 专题 05 · 八下第23章《四边形》（矩菱正 · 中点 · 折纸半角 · 新）
+      </button>
+      <button type="button" class="topic-pill-btn" data-topic-switch="extremum">
+        专题 04 · 中考压轴《动点最值》（将军饮马 · 隐圆 · 胡不归）
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="circle">
         专题 03 · 九下第31章《圆》（垂径 · 圆周角 · 切线）
@@ -28,10 +31,10 @@
 
     <!-- Dynamic Editorial Header -->
     <header class="page-header">
-      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 中考压轴专题 04</div>
-      <h1 id="page-main-title" class="page-title">动点最值：将军饮马 · 隐圆一箭穿心 · 胡不归全动态实验室</h1>
+      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 八下核心专题 05</div>
+      <h1 id="page-main-title" class="page-title">四边形：矩菱正变形判定 · 中点四边形不变量 · 折纸与 45° 半角模型</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        动点最值是<strong>上海中考填空 18 题与综合压轴 24/25 题的拉分王牌</strong>。本实验室用实时极值曲线、对称翻折动画、隐圆轨迹留痕与特殊位置磁吸，把“化折为直”“一箭穿心”“加权垂线段最短”三大通法彻底讲透。
+        八下第 23 章《四边形》是<strong>上海中考 23 题几何证明与填空压轴的绝对常客</strong>。本实验室用边角磁吸变形器、等腰梯形反例打假、任意四边形中点不变量、0%–100% 矩形折纸与正方形 45° 半角旋转拼接，把全章难点掰开揉碎讲透。
       </p>
 
       <div class="header-bar">
@@ -56,7 +59,7 @@
           <button type="button" class="action-chip is-active" data-roadmap-tab="chapters">📚 六至九年级 13 章几何全景路线</button>
           <button type="button" class="action-chip" data-roadmap-tab="changes">⚡ 新旧沪教版变动避坑 &amp; 全等/相似对比表</button>
         </div>
-        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：中考压轴综合专题《动点最值》（贯通轴对称 · 勾股 · 三角 · 隐圆）</span>
+        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：八下第 23 章《四边形》（特殊平行四边形与中位线核心板块）</span>
       </div>
 
       <div data-roadmap-pane="chapters">
@@ -80,21 +83,22 @@
             </div>
           </div>
 
-          <div class="roadmap-col" data-roadmap-grade="8">
-            <div class="text-xs font-bold mb-1">第三阶 · 八年级（直角与四边形）</div>
-            <div class="text-xs leading-relaxed opacity-90">
+          <div class="roadmap-col is-current" data-roadmap-grade="8">
+            <div class="text-xs font-bold mb-1">★ 第三阶 · 八年级（直角与四边形）</div>
+            <div class="text-xs leading-relaxed">
               • <strong>八上 第22章《直角三角形》</strong>：斜边中线、HL、角平分线、勾股定理<br>
-              • <strong>八下 第23章《四边形》</strong>：平行四边形、中位线、矩菱正<br>
-              • <strong>八下 第24章《平面直角坐标系》</strong>：距离与中点公式
+              • <strong>🔥 八下 第23章《四边形》</strong>：平行四边形、中位线、矩菱正、折纸半角<br>
+              • <strong>八下 第24章《平面直角坐标系》</strong>：距离与中点公式<br>
+              <button type="button" class="action-chip mt-2" data-topic-switch="quad">进入【专题05：四边形】→</button>
             </div>
           </div>
 
-          <div class="roadmap-col is-current" data-roadmap-grade="9">
-            <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（中考压轴核心）</div>
+          <div class="roadmap-col" data-roadmap-grade="9">
+            <div class="text-xs font-bold mb-1">第四阶 · 九年级（中考压轴核心）</div>
             <div class="text-xs leading-relaxed">
               • <strong>✅ 九上 第28章《相似三角形》</strong>：A/8/母子/一线三等角相似<br>
               • <strong>✅ 九下 第31章《圆》</strong>：垂径定理、圆周角、切线与正多边形<br>
-              • <strong>🔥 综合压轴《动点最值》</strong>：将军饮马 · 隐圆轨迹 · 胡不归<br>
+              • <strong>✅ 综合压轴《动点最值》</strong>：将军饮马 · 隐圆轨迹 · 胡不归<br>
               <div class="chip-row mt-2">
                 <button type="button" class="action-chip" data-topic-switch="similarity">专题02：相似 →</button>
                 <button type="button" class="action-chip" data-topic-switch="circle">专题03：圆 →</button>
@@ -109,7 +113,7 @@
         <div class="callout-box">
           <strong>📌 2024—2026 新版沪教版（33章）vs 旧版（28章）刷题避坑提示：</strong><br>
           1. <strong>几何推理大幅前置</strong>：新版在<strong>七下第16章</strong>即单设《命题与证明》，等腰三角形与中垂线同步前置至七下第18章。<br>
-          2. <strong>动点最值贯通四年几何</strong>：上海中考 18 题与 24/25 题最值压轴综合了七上轴对称（将军饮马）、八上直角斜边中线与九下圆（隐圆一箭穿心）及九上锐角三角比（胡不归）。
+          2. <strong>八下《四边形》承上启下</strong>：用七下平行线与全等推导矩/菱/正判定，用三角形中位线打通中点四边形，再用折纸与 45° 半角直通九年级相似与动点压轴。
         </div>
         <div style="overflow-x:auto;">
           <table class="compare-table">
@@ -148,9 +152,261 @@
     </section>
 
     <!-- =====================================================================
-         TOPIC 04 PANE: 中考压轴《动点最值》（默认激活）
+         TOPIC 05 PANE: 八下第 23 章《四边形》（默认激活）
          ===================================================================== -->
-    <div id="topic-pane-extremum">
+    <div id="topic-pane-quad">
+      <nav id="quad-stage-nav" class="stage-tabs" aria-label="四边形四关导航">
+        <button type="button" class="quad-stage-tab is-active" data-quad-stage="quad-stage-1">① 矩菱正变形判定 &amp; 等腰梯形反例打假</button>
+        <button type="button" class="quad-stage-tab" data-quad-stage="quad-stage-2">② 中点四边形（瓦里尼翁）万能不变量</button>
+        <button type="button" class="quad-stage-tab" data-quad-stage="quad-stage-3">③ 矩形 0%–100% 折纸方程 &amp; 正方形 45° 半角</button>
+        <button type="button" class="quad-stage-tab" data-quad-stage="quad-stage-4">④ 四边形破题诊所（5道中考高频母题）</button>
+      </nav>
+
+      <!-- QUAD STAGE 1 -->
+      <section id="quad-stage-1" class="quad-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 动态几何不变量 + 特殊位置磁吸 + 反例探索器</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">平行四边形变形判定链：拖顶点 D 磁吸矩/菱/正，一键看“等腰梯形”反例打假！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="quad1-mode-btn is-active" data-q1="morph">🔷 平行四边形 → 矩 / 菱 / 正变形器</button>
+            <button type="button" class="quad1-mode-btn" data-q1="counter">🚫 反例：一组平行 + 另一组相等 ≠ ▱</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-quad1" aria-label="特殊平行四边形动态变形与反例打假画布"></canvas>
+            </div>
+            <div id="quad1-invariants" class="invariant-strip"></div>
+            <div id="quad1-snap-badge" class="snap-badge is-idle">🧲 拖动顶点 D：靠近 90° 磁吸矩形，靠近 AD = 6.0 磁吸菱形！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="quad1-pane-morph">
+              <div class="text-xs font-semibold mb-2">👆 直接拖拽画布里的顶点 D，或一键切换四大演示态：</div>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-q1-para" class="action-chip">🔷 一般 ▱</button>
+                <button type="button" id="btn-q1-rect" class="action-chip">📐 矩形 (90°)</button>
+                <button type="button" id="btn-q1-rhom" class="action-chip">💎 菱形 (AD=AB)</button>
+                <button type="button" id="btn-q1-sq" class="action-chip">👑 正方形 (双特权)</button>
+                <button type="button" id="btn-q1-diags" class="action-chip is-active">💡 显示对角线</button>
+                <button type="button" id="btn-q1-reset" class="action-chip">↺ 重置图形</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节内角 ∠A（±2.5° 自动磁吸 90° 矩形态！）</span>
+                  <span id="quad1-ang-val" class="slider-val">68°</span>
+                </div>
+                <input id="quad1-ang" type="range" min="46" max="134" step="1" value="68" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节邻边 AD（固定底边 AB = 6.0，±0.2 自动磁吸菱形态！）</span>
+                  <span id="quad1-side-val" class="slider-val">4.6</span>
+                </div>
+                <input id="quad1-side" type="range" min="3.4" max="7.6" step="0.1" value="4.6" />
+              </div>
+            </div>
+
+            <div id="quad1-pane-counter" class="hidden">
+              <div class="text-xs font-semibold mb-2">🧭 固定 AD ∥ BC 且 AB = DC = 4.5，摆动圆规观察两个交点 C₁ 与 C₂：</div>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-q1-c-para" class="action-chip">✅ 交点 C₁（平行四边形）</button>
+                <button type="button" id="btn-q1-c-trap" class="action-chip is-active">🚫 交点 C₂（等腰梯形反例！）</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>圆规摆动进度（保持 DC = AB = 4.5 不变）</span>
+                  <span id="quad1-counter-val" class="slider-val">等腰梯形 (反例!)</span>
+                </div>
+                <input id="quad1-counter-swing" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+            </div>
+
+            <div id="quad1-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs opacity-75">已搞清矩/菱/正判定链？</span>
+              <button type="button" class="primary-next-btn" data-goto-quad-stage="quad-stage-2">下一关：中点四边形万能不变量 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 矩 / 菱 / 正从“平行四边形”出发的判定速查表</summary>
+            <div class="drawer-body">
+              <p class="mb-1.5">• <strong>平行四边形 → 矩形</strong>：① 有一个角是 <code>90°</code>；② 两条对角线<strong>相等</strong>（<code>AC = BD</code>）。</p>
+              <p class="mb-1.5">• <strong>平行四边形 → 菱形</strong>：① 有一组邻边<strong>相等</strong>；② 两条对角线<strong>互相垂直</strong>（<code>AC ⊥ BD</code>）。</p>
+              <p>• <strong>正方形</strong> = 矩形 + 菱形（两套特权同时拉满，面积 <code>S = a² = ½d²</code>）。</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + “对角线相等 ⇒ 矩形” ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="quad1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- QUAD STAGE 2 -->
+      <section id="quad-stage-2" class="quad-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 三角形中位线定理 × 瓦里尼翁中点四边形不变量</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">任意拖动外部 4 个顶点：内部中点四边形面积恒为 ½，形状完全取决于原对角线！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="quad2-preset-btn is-active" data-q2p="any">任意凸四边形 (→▱)</button>
+            <button type="button" class="quad2-preset-btn" data-q2p="eq">等腰梯形 AC=BD (→💎菱形)</button>
+            <button type="button" class="quad2-preset-btn" data-q2p="perp">筝形/菱形 AC⊥BD (→📐矩形)</button>
+            <button type="button" class="quad2-preset-btn" data-q2p="both">正方形 既等又垂 (→👑正方形)</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-quad2" aria-label="任意四边形中点四边形不变量互动实验画布"></canvas>
+            </div>
+            <div id="quad2-invariants" class="invariant-strip"></div>
+            <div id="quad2-snap-badge" class="snap-badge is-idle">👆 拖动 A/B/C/D 四个顶点观察中点四边形不变量！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="text-xs font-semibold">👆 外四边形 <strong>A、B、C、D</strong> 四个顶点均可自由拖拽，也可点上方预设瞬间对比：</div>
+            <div class="chip-row">
+              <button type="button" id="btn-q2-diags" class="action-chip is-active">💡 显示原对角线 AC &amp; BD（中位线之母）</button>
+              <button type="button" id="btn-q2-reset" class="action-chip">↺ 重置图形</button>
+            </div>
+
+            <div id="quad2-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-quad-stage="quad-stage-1">← 返回第一关</button>
+              <button type="button" class="primary-next-btn" data-goto-quad-stage="quad-stage-3">下一关：矩形折纸 &amp; 正方形 45° 半角 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 上海中考“中点四边形”易混对照表（别被外框骗了！）</summary>
+            <div class="drawer-body">
+              <p class="mb-1.5">• 顺次连<strong>矩形</strong>四边中点 ⇒ <strong>菱形</strong>（不是矩形！因为矩形对角线相等但不垂直）；</p>
+              <p class="mb-1.5">• 顺次连<strong>菱形</strong>四边中点 ⇒ <strong>矩形</strong>（不是菱形！因为菱形对角线垂直但不相等）；</p>
+              <p>• 顺次连<strong>等腰梯形</strong>四边中点 ⇒ <strong>菱形</strong>（等腰梯形对角线相等！）。</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 中位线证中点四边形 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="quad2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- QUAD STAGE 3 -->
+      <section id="quad-stage-3" class="quad-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 几何变换可视化（0%–100% 折纸动画 &amp; 90° 旋转拼接）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">亲手折纸 + 旋转拼合：秒破矩形折叠勾股方程与正方形 45° 半角模型！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="quad3-mode-btn is-active" data-q3="fold">📄 矩形对角折纸（3-4-5 + 隐藏菱形）</button>
+            <button type="button" class="quad3-mode-btn" data-q3="halfangle">✂️ 正方形 45° 半角模型（旋转拼接！）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-quad3" aria-label="矩形折纸动画与正方形45度半角旋转实验画布"></canvas>
+            </div>
+            <div id="quad3-invariants" class="invariant-strip"></div>
+            <div id="quad3-snap-badge" class="snap-badge is-idle">🧲 拖动动画滑块至 100% 触发完全重合磁吸！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="quad3-pane-fold">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-q3-fold-play" class="action-chip is-active">▶ 一键演示折纸（点 C 折至点 A）</button>
+                <button type="button" id="btn-q3-fold-reset" class="action-chip">↺ 重置 3-4-5 标准态</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>📄 纸片沿折痕 EF 翻折进度（0% 展开 → 100% 重合）</span>
+                  <span id="quad3-fold-val" class="slider-val">100%</span>
+                </div>
+                <input id="quad3-fold" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节矩形长度 BC（固定宽 AB = 4，BC = 8 磁吸 3-4-5 整数解！）</span>
+                  <span id="quad3-len-val" class="slider-val">8.0 (3-4-5 磁吸!)</span>
+                </div>
+                <input id="quad3-len" type="range" min="6.0" max="10.0" step="0.1" value="8.0" />
+              </div>
+            </div>
+
+            <div id="quad3-pane-half" class="hidden">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-q3-rot-play" class="action-chip is-active">▶ 一键旋 90° 拼合（△ADF → △ABG）</button>
+                <button type="button" id="btn-q3-half-reset" class="action-chip">↺ 重置图形</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>🔄 旋转拼合进度（将 △ADF 绕 A 顺时针旋 90° 到 △ABG）</span>
+                  <span id="quad3-rot-val" class="slider-val">100%</span>
+                </div>
+                <input id="quad3-rot" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>拖动底边动点 E（也可直接拖拽画布里的点 E，保持 ∠EAF = 45°！）</span>
+                  <span id="quad3-be-val" class="slider-val">BE = 2.0</span>
+                </div>
+                <input id="quad3-be" type="range" min="0.8" max="5.2" step="0.1" value="2.0" />
+              </div>
+            </div>
+
+            <div id="quad3-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-quad-stage="quad-stage-2">← 返回第二关</button>
+              <button type="button" class="primary-next-btn" data-goto-quad-stage="quad-stage-4">进入第四关：5 道四边形母题诊所 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 正方形 45° 半角模型 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="quad3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- QUAD STAGE 4 -->
+      <section id="quad-stage-4" class="quad-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 判定反例 · 中点四边形 · 菱形等积 · 矩形折纸 · 45° 半角实战</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">四边形互动破题诊所：点击右上角 3 级脚手架逐级突破！</h2>
+          </div>
+          <span id="quad-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="quad-clinic-pills" class="chip-row mb-3"></div>
+        <div id="quad-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 04 PANE: 中考压轴《动点最值》（一键随时切换）
+         ===================================================================== -->
+    <div id="topic-pane-extremum" class="hidden">
       <nav id="ext-stage-nav" class="stage-tabs" aria-label="动点最值四关导航">
         <button type="button" class="ext-stage-tab is-active" data-ext-stage="ext-stage-1">① 将军饮马：轴对称化折为直 &amp; 实时 U 型曲线</button>
         <button type="button" class="ext-stage-tab" data-ext-stage="ext-stage-2">② 隐圆最值：轨迹留痕 &amp; 一箭穿心 (d±r)</button>
@@ -1258,5 +1514,6 @@
   <script src="./similarity.js"></script>
   <script src="./circle.js"></script>
   <script src="./extremum.js"></script>
+  <script src="./quadrilateral.js"></script>
 </body>
 </html>
