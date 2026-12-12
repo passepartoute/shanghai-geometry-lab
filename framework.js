@@ -134,7 +134,8 @@
       grade: '七上 第14章',
       title: '图形的运动',
       shortSub: '平移 · 旋转 · 轴对称',
-      topicKey: null,
+      topicKey: 'motion',
+      topicLabel: '专题 09 · 图形的运动实验室',
       spines: ['proof', 'calc', 'exam'],
       summary: '几何辅助线的“总导演”：平移、旋转、轴对称、中心对称都是刚体变换（保形保大小），全等模型、折纸、半角旋转与将军饮马全靠它！',
       keyPoints: [
@@ -189,7 +190,8 @@
       grade: '八下 第24章',
       title: '平面直角坐标系',
       shortSub: '对称坐标 · 距离 · 中点',
-      topicKey: null,
+      topicKey: 'coord',
+      topicLabel: '专题 10 · 平面直角坐标系实验室',
       spines: ['calc', 'exam'],
       summary: '数形结合的总开关：用坐标刻画平移与对称，用勾股定理推导两点距离公式，直接桥接九年级二次函数压轴题与动点坐标计算。',
       keyPoints: [
@@ -379,7 +381,7 @@
   }
 
   const fwState = {
-    selectedId: 'n_iso',
+    selectedId: 'n_trans',
     spine: 'all', // 'all' | 'proof' | 'calc' | 'exam' | 'labs'
     traceDeep: true, // true = highlight full ancestor/descendant chain; false = direct neighbors only
     mastered: loadMastered()

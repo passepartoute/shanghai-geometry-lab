@@ -357,6 +357,8 @@
     if (quickSel && quickSel.value !== topic) quickSel.value = topic;
 
     const paneOverview = document.getElementById('topic-pane-overview');
+    const paneCoord = document.getElementById('topic-pane-coord');
+    const paneMotion = document.getElementById('topic-pane-motion');
     const paneIso = document.getElementById('topic-pane-iso');
     const paneTrig = document.getElementById('topic-pane-trig');
     const paneRt = document.getElementById('topic-pane-rt');
@@ -375,13 +377,15 @@
       col.classList.toggle(
         'is-current',
         topic === 'overview' ||
-          ((topic === 'congruence' || topic === 'iso') && g === '7') ||
-          ((topic === 'quad' || topic === 'rt') && g === '8') ||
+          ((topic === 'congruence' || topic === 'iso' || topic === 'motion') && g === '7') ||
+          ((topic === 'quad' || topic === 'rt' || topic === 'coord') && g === '8') ||
           ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
     paneOverview?.classList.toggle('hidden', topic !== 'overview');
+    paneCoord?.classList.toggle('hidden', topic !== 'coord');
+    paneMotion?.classList.toggle('hidden', topic !== 'motion');
     paneIso?.classList.toggle('hidden', topic !== 'iso');
     paneTrig?.classList.toggle('hidden', topic !== 'trig');
     paneRt?.classList.toggle('hidden', topic !== 'rt');
@@ -396,9 +400,27 @@
       if (titleEl) titleEl.textContent = '沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！';
       if (subEl) {
         subEl.innerHTML =
-          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 8 大互动实验室。';
+          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 10 大互动实验室。';
       }
       if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 · 35 条前置依赖链）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'coord') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 八下核心专题 10';
+      if (titleEl) titleEl.textContent = '平面直角坐标系：对称平移 · 距离与中点 · 一线三垂直 90° 与平行四边形三解';
+      if (subEl) {
+        subEl.innerHTML =
+          '八下第 24 章《平面直角坐标系》是<strong>几何通往中考 24/25 题二次函数压轴的总开关</strong>。本实验室用可拖拽格点画布打通点到轴距离防坑、对称平移、勾股距离与中点、90° 旋转 <code>(−b, a)</code> 与平行四边形第四顶点三解分类讨论。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：八下第 24 章《平面直角坐标系》（数形结合核心枢纽）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'motion') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 七上核心专题 09';
+      if (titleEl) titleEl.textContent = '图形的运动：平移 · 旋转 · 轴对称 · 中心对称四大刚体变换总导演';
+      if (subEl) {
+        subEl.innerHTML =
+          '七上第 14 章《图形的运动》在知识图谱中<strong>直接解锁全等、等腰、四边形、坐标系与动点最值 5 大板块</strong>！本实验室用 0%–100% 四大刚体运动动画、平行四边形 0 对称轴打假与双中垂线反找旋转中心，把几何辅助线的底层逻辑一次讲透。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：七上第 14 章《图形的运动》（四大刚体变换总源头）';
       window.dispatchEvent(new Event('themechange'));
     } else if (topic === 'iso') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 七下核心专题 08';
