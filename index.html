@@ -9,47 +9,33 @@
 </head>
 <body>
   <main class="app-shell">
-    <!-- Top Multi-Topic Switcher Bar -->
-    <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
-      <span class="text-xs font-bold opacity-75">📚 知识框架 &amp; 七大互动专题：</span>
-      <button type="button" class="topic-pill-btn is-active" data-topic-switch="overview">
-        🗺️ 00 · 知识依赖全景图（先学谁/靠什么/通往哪 · 新）
-      </button>
-      <button type="button" class="topic-pill-btn" data-topic-switch="trig">
-        专题 07 · 九上第29章《锐角三角比》
-      </button>
-      <button type="button" class="topic-pill-btn" data-topic-switch="rt">
-        专题 06 · 八上第22章《直角△与勾股》
-      </button>
-      <button type="button" class="topic-pill-btn" data-topic-switch="quad">
-        专题 05 · 八下第23章《四边形》
-      </button>
-      <button type="button" class="topic-pill-btn" data-topic-switch="extremum">
-        专题 04 · 中考压轴《动点最值》
-      </button>
-      <button type="button" class="topic-pill-btn" data-topic-switch="circle">
-        专题 03 · 九下第31章《圆》
-      </button>
-      <button type="button" class="topic-pill-btn" data-topic-switch="similarity">
-        专题 02 · 九上第28章《相似三角形》
-      </button>
-      <button type="button" class="topic-pill-btn" data-topic-switch="congruence">
-        专题 01 · 七下第17章《全等三角形》
-      </button>
-    </div>
-
     <!-- Dynamic Editorial Header -->
     <header class="page-header">
       <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 全学段知识依赖框架</div>
       <h1 id="page-main-title" class="page-title">沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>（缺哪块补哪块）与<strong>🟢 后续进阶解锁</strong>（学完通往哪道压轴题），并支持一键直达 7 大互动实验室。
+        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 7 大互动实验室。
       </p>
 
       <div class="header-bar">
-        <button type="button" id="btn-toggle-roadmap" class="action-chip">
-          🗺️ <span id="roadmap-btn-label">展开新旧教材对照 &amp; 四年文字大纲</span>
-        </button>
+        <div class="chip-row">
+          <button type="button" id="btn-back-overview" class="action-chip is-active hidden" data-topic-switch="overview">
+            ← 返回知识依赖全景图
+          </button>
+          <select id="topic-quick-select" class="topic-quick-select" aria-label="快速切换知识全景图或互动专题实验室">
+            <option value="overview" selected>🗺️ 00 · 知识依赖全景图（总览）</option>
+            <option value="trig">专题 07 · 九上第29章《锐角三角比》</option>
+            <option value="rt">专题 06 · 八上第22章《直角△与勾股》</option>
+            <option value="quad">专题 05 · 八下第23章《四边形》</option>
+            <option value="extremum">专题 04 · 中考压轴《动点最值》</option>
+            <option value="circle">专题 03 · 九下第31章《圆》</option>
+            <option value="similarity">专题 02 · 九上第28章《相似三角形》</option>
+            <option value="congruence">专题 01 · 七下第17章《全等三角形》</option>
+          </select>
+          <button type="button" id="btn-toggle-roadmap" class="action-chip">
+            📚 <span id="roadmap-btn-label">新旧教材对比</span>
+          </button>
+        </div>
 
         <div class="progress-pill" aria-label="当前专题探索进度">
           <span>当前进度</span>
@@ -171,34 +157,34 @@
       <section class="surface-card">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <div class="text-xs font-semibold opacity-75">全局知识图谱 · 16 个核心模块 · 35 条“前置 → 进阶”因果依赖链</div>
-            <h2 class="text-base font-bold" style="margin:2px 0 0;">点击图谱中任意章节，立刻看清它的“前置根基”与“后续解锁”，还能自检掌握进度！</h2>
+            <div class="text-xs font-semibold opacity-75">全局知识图谱 · 16 个核心模块 · 35 条“前置 → 进阶”因果依赖链（单击溯源 / 双击进实验室）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">点击图谱中任意章节，立刻看清它的“前置根基”与“后续解锁”！</h2>
           </div>
           <div class="chip-row">
-            <button type="button" id="btn-fw-trace-deep" class="action-chip is-active">🔗 整链溯源：开（显示全部祖先/后代）</button>
-            <button type="button" id="btn-fw-reset-master" class="action-chip">↺ 重置掌握标记</button>
+            <button type="button" id="btn-fw-trace-deep" class="action-chip is-active">🔗 整链溯源：开</button>
+            <button type="button" id="btn-fw-reset-master" class="action-chip">↺ 重置掌握</button>
           </div>
         </div>
 
         <div class="chip-row mb-3">
-          <span class="text-xs font-bold opacity-75" style="align-self:center;">主干学习路线滤镜：</span>
+          <span class="text-xs font-bold opacity-75" style="align-self:center;">主干路线滤镜：</span>
           <button type="button" class="fw-spine-btn is-active" data-fw-spine="all">🌐 全部全景</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="proof">🔍 证明与模型主线（平行→全等→四边形→相似→圆）</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="calc">📏 计算与最值主线（勾股→三角比→坐标→动点最值）</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="exam">🔥 中考压轴溯源（23 / 24 / 25 题）</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="labs">⚡ 仅高亮已建成 7 大互动实验室</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="proof">🔍 证明主线（平行→全等→四边形→相似→圆）</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="calc">📏 计算与最值主线（勾股→三角比→坐标→最值）</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="exam">🔥 中考压轴溯源（23/24/25题）</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="labs">⚡ 已建成 7 大互动实验室</button>
         </div>
 
         <div class="fw-layout">
           <div class="fw-graph-card">
             <div class="fw-graph-scroll">
-              <svg id="fw-graph-svg" viewBox="0 0 960 560" role="img" aria-label="沪教版初中几何知识依赖全景图谱"></svg>
+              <svg id="fw-graph-svg" viewBox="0 0 1000 476" role="img" aria-label="沪教版初中几何知识依赖全景图谱"></svg>
             </div>
             <div class="fw-legend">
               <span class="fw-legend-item"><span class="fw-dot is-sel"></span>当前选中节点</span>
               <span class="fw-legend-item"><span class="fw-dot is-pre"></span>前置基础（实线=直接依赖 / 虚线=底层根基）</span>
               <span class="fw-legend-item"><span class="fw-dot is-next"></span>后续进阶（实线=直接解锁 / 虚线=远期辐射）</span>
-              <span class="fw-legend-item">👆 手机端可左右滑动查看完整五年阶梯</span>
+              <span class="fw-legend-item">💡 双击带 ⚡ 的节点可直接进入该互动实验室</span>
             </div>
           </div>
 

@@ -351,6 +351,11 @@
       }
     });
 
+    const backBtn = document.getElementById('btn-back-overview');
+    backBtn?.classList.toggle('hidden', topic === 'overview');
+    const quickSel = document.getElementById('topic-quick-select');
+    if (quickSel && quickSel.value !== topic) quickSel.value = topic;
+
     const paneOverview = document.getElementById('topic-pane-overview');
     const paneTrig = document.getElementById('topic-pane-trig');
     const paneRt = document.getElementById('topic-pane-rt');

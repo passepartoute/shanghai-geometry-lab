@@ -76,14 +76,14 @@ code {
 }
 
 .app-shell {
-  max-width: 1040px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 24px 16px 56px;
+  padding: 14px 16px 48px;
 }
 
 /* Header & Progress */
 .page-header {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .eyebrow {
@@ -91,22 +91,22 @@ code {
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--muted-foreground);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .page-title {
-  font-size: clamp(1.38rem, 2.8vw, 1.85rem);
+  font-size: clamp(1.3rem, 2.5vw, 1.72rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.28;
-  margin: 0 0 8px;
+  line-height: 1.26;
+  margin: 0 0 6px;
 }
 
 .page-subtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted-foreground);
-  max-width: 760px;
+  max-width: 860px;
 }
 
 .header-bar {
@@ -114,8 +114,20 @@ code {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.topic-quick-select {
+  appearance: auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .progress-pill {
@@ -856,38 +868,53 @@ details.van-hiele-drawer[open] > summary::after {
    Knowledge Dependency Framework Overview (专题 00 · 全学段知识依赖图谱)
    ========================================================================= */
 .fw-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-  gap: 16px;
-  align-items: start;
-}
-
-@media (max-width: 980px) {
-  .fw-layout {
-    grid-template-columns: 1fr;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .fw-graph-card {
   background: var(--content);
   border: 1px solid var(--card-border);
   border-radius: 12px;
-  padding: 12px;
+  padding: 10px 12px;
 }
 
 .fw-graph-scroll {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 4px;
 }
 
 #fw-graph-svg {
   display: block;
   width: 100%;
-  min-width: 760px;
+  min-width: 0;
   height: auto;
   user-select: none;
+}
+
+@media (max-width: 640px) {
+  #fw-graph-svg {
+    min-width: 660px;
+  }
+}
+
+.fw-inspector-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.05fr) minmax(240px, 1fr) minmax(240px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .fw-inspector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fw-insp-col {
+  min-width: 0;
 }
 
 .fw-lane-bg {

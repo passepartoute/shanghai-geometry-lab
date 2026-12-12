@@ -8,25 +8,25 @@
 
   const STORAGE_KEY = 'shanghai_geo_mastered_v1';
 
-  // 5-column swimlane layout in 960 x 560 SVG viewBox
+  // 5-column symmetric swimlane layout in 1000 x 476 SVG viewBox (8..992 span, zero clipping)
   const COLUMNS = [
-    { id: 1, title: '第一阶 · 六年级', sub: '空间直观与工具', x: 92 },
-    { id: 2, title: '第二阶 · 七年级', sub: '变换与推理分水岭', x: 282 },
-    { id: 3, title: '第三阶 · 八年级', sub: '计算地基与四边形', x: 478 },
-    { id: 4, title: '第四阶 · 九年级', sub: '比例 · 三角 · 圆', x: 674 },
-    { id: 5, title: '第五阶 · 中考压轴', sub: '综合与最值大成', x: 866 }
+    { id: 1, title: '第一阶 · 六年级', sub: '空间直观与工具', x: 100 },
+    { id: 2, title: '第二阶 · 七年级', sub: '变换与推理分水岭', x: 300 },
+    { id: 3, title: '第三阶 · 八年级', sub: '计算地基与四边形', x: 500 },
+    { id: 4, title: '第四阶 · 九年级', sub: '比例 · 三角 · 圆', x: 700 },
+    { id: 5, title: '第五阶 · 中考压轴', sub: '综合与最值大成', x: 900 }
   ];
 
-  const NODE_W = 154;
-  const NODE_H = 74;
+  const NODE_W = 160;
+  const NODE_H = 66;
 
   const NODES = [
     // Col 1: Grade 6
     {
       id: 'n_seg',
       col: 1,
-      x: 92,
-      y: 146,
+      x: 100,
+      y: 132,
       grade: '六上 第4章',
       title: '线段与角',
       shortSub: '中点 · 余补角 · 最短',
@@ -42,8 +42,8 @@
     {
       id: 'n_cir6',
       col: 1,
-      x: 92,
-      y: 316,
+      x: 100,
+      y: 266,
       grade: '六下 第6章',
       title: '圆与扇形',
       shortSub: '弧长 · 扇形面积',
@@ -58,8 +58,8 @@
     {
       id: 'n_cyl',
       col: 1,
-      x: 92,
-      y: 462,
+      x: 100,
+      y: 400,
       grade: '六下 第8章',
       title: '圆柱与圆锥',
       shortSub: '侧面展开 · 3D→2D',
@@ -76,8 +76,8 @@
     {
       id: 'n_para',
       col: 2,
-      x: 282,
-      y: 108,
+      x: 300,
+      y: 106,
       grade: '七下 第16章',
       title: '相交与平行线',
       shortSub: '三线八角 · ∵/∴证明',
@@ -93,8 +93,8 @@
     {
       id: 'n_cong',
       col: 2,
-      x: 282,
-      y: 228,
+      x: 300,
+      y: 204,
       grade: '七下 第17章',
       title: '全等三角形',
       shortSub: 'SSS/SAS/ASA · 辅助线',
@@ -111,8 +111,8 @@
     {
       id: 'n_iso',
       col: 2,
-      x: 282,
-      y: 348,
+      x: 300,
+      y: 302,
       grade: '七下 第18章',
       title: '等腰与中垂线',
       shortSub: '三线合一 · 等边 · 外心',
@@ -128,8 +128,8 @@
     {
       id: 'n_trans',
       col: 2,
-      x: 282,
-      y: 468,
+      x: 300,
+      y: 400,
       grade: '七上 第14章',
       title: '图形的运动',
       shortSub: '平移 · 旋转 · 轴对称',
@@ -147,8 +147,8 @@
     {
       id: 'n_quad',
       col: 3,
-      x: 478,
-      y: 132,
+      x: 500,
+      y: 126,
       grade: '八下 第23章',
       title: '四边形',
       shortSub: '矩菱正 · 中位线 · 半角',
@@ -165,8 +165,8 @@
     {
       id: 'n_rt',
       col: 3,
-      x: 478,
-      y: 290,
+      x: 500,
+      y: 260,
       grade: '八上 第22章',
       title: '直角△与勾股',
       shortSub: '勾股 · 斜边中线 · 30°',
@@ -183,8 +183,8 @@
     {
       id: 'n_coord',
       col: 3,
-      x: 478,
-      y: 448,
+      x: 500,
+      y: 394,
       grade: '八下 第24章',
       title: '平面直角坐标系',
       shortSub: '对称坐标 · 距离 · 中点',
@@ -202,8 +202,8 @@
     {
       id: 'n_sim',
       col: 4,
-      x: 674,
-      y: 108,
+      x: 700,
+      y: 106,
       grade: '九上 第28章',
       title: '相似三角形',
       shortSub: 'A/8/母子 · k² · 一线三等角',
@@ -220,8 +220,8 @@
     {
       id: 'n_trig',
       col: 4,
-      x: 674,
-      y: 228,
+      x: 700,
+      y: 204,
       grade: '九上 第29章',
       title: '锐角三角比',
       shortSub: 'sin/cos/tan · 坡比 · 破斜',
@@ -238,8 +238,8 @@
     {
       id: 'n_cir9',
       col: 4,
-      x: 674,
-      y: 348,
+      x: 700,
+      y: 302,
       grade: '九下 第31章',
       title: '圆',
       shortSub: '垂径 · 圆周角 · 切线长',
@@ -256,8 +256,8 @@
     {
       id: 'n_proj',
       col: 4,
-      x: 674,
-      y: 468,
+      x: 700,
+      y: 400,
       grade: '九上 第30章',
       title: '投影与视图',
       shortSub: '主俯左三视图还原',
@@ -274,8 +274,8 @@
     {
       id: 'n_ext',
       col: 5,
-      x: 866,
-      y: 214,
+      x: 900,
+      y: 192,
       grade: '中考 18 / 24 压轴',
       title: '动点最值压轴',
       shortSub: '将军饮马 · 隐圆 · 胡不归',
@@ -292,8 +292,8 @@
     {
       id: 'n_exam23',
       col: 5,
-      x: 866,
-      y: 362,
+      x: 900,
+      y: 332,
       grade: '中考 23 / 25 压轴',
       title: '几何证明与动态综合',
       shortSub: '倒角 · 比例 · 分类讨论',
@@ -492,13 +492,13 @@
 
     // Swimlane column headers & subtle backdrops
     COLUMNS.forEach((col, idx) => {
-      const bx = col.x - NODE_W / 2 - 12;
-      const bw = NODE_W + 24;
+      const bx = col.x - 92;
+      const bw = 184;
       html += `
         <g class="fw-lane">
-          <rect x="${bx}" y="12" width="${bw}" height="536" rx="12" class="fw-lane-bg ${idx % 2 === 0 ? 'is-alt' : ''}"></rect>
-          <text x="${col.x}" y="34" text-anchor="middle" class="fw-lane-title">${col.title}</text>
-          <text x="${col.x}" y="52" text-anchor="middle" class="fw-lane-sub">${col.sub}</text>
+          <rect x="${bx}" y="10" width="${bw}" height="456" rx="12" class="fw-lane-bg ${idx % 2 === 0 ? 'is-alt' : ''}"></rect>
+          <text x="${col.x}" y="32" text-anchor="middle" class="fw-lane-title">${col.title}</text>
+          <text x="${col.x}" y="50" text-anchor="middle" class="fw-lane-sub">${col.sub}</text>
         </g>
       `;
     });
@@ -592,16 +592,16 @@
 
       html += `
         <g class="fw-node ${roleClass} ${isMastered ? 'is-mastered' : ''} ${hasLab ? 'has-lab' : ''}" data-fw-node="${node.id}" role="button" tabindex="0" aria-label="${node.grade} ${node.title}">
-          <rect x="${nx}" y="${ny}" width="${NODE_W}" height="${NODE_H}" rx="11" class="fw-node-rect"></rect>
+          <rect x="${nx}" y="${ny}" width="${NODE_W}" height="${NODE_H}" rx="10" class="fw-node-rect"></rect>
           ${
             relationTag
-              ? `<rect x="${nx + NODE_W - 60}" y="${ny - 10}" width="56" height="19" rx="9" class="fw-rel-pill"></rect>
-                 <text x="${nx + NODE_W - 32}" y="${ny + 3}" text-anchor="middle" class="fw-rel-text">${relationTag}</text>`
+              ? `<rect x="${nx + NODE_W - 60}" y="${ny - 9}" width="56" height="18" rx="9" class="fw-rel-pill"></rect>
+                 <text x="${nx + NODE_W - 32}" y="${ny + 4}" text-anchor="middle" class="fw-rel-text">${relationTag}</text>`
               : ''
           }
-          <text x="${nx + 10}" y="${ny + 20}" class="fw-node-grade">${node.grade}</text>
-          <text x="${nx + 10}" y="${ny + 42}" class="fw-node-title">${node.title}</text>
-          <text x="${nx + 10}" y="${ny + 61}" class="fw-node-sub">${statusBadge}</text>
+          <text x="${nx + 10}" y="${ny + 18}" class="fw-node-grade">${node.grade}</text>
+          <text x="${nx + 10}" y="${ny + 38}" class="fw-node-title">${node.title}</text>
+          <text x="${nx + 10}" y="${ny + 56}" class="fw-node-sub">${statusBadge}</text>
         </g>
       `;
     });
@@ -609,13 +609,21 @@
 
     svg.innerHTML = html;
 
-    // Bind click & keyboard events on nodes
+    // Bind click, double-click (jump directly to lab), & keyboard events on nodes
     svg.querySelectorAll('[data-fw-node]').forEach((el) => {
+      const nid = el.getAttribute('data-fw-node');
       const selectIt = () => {
-        fwState.selectedId = el.getAttribute('data-fw-node');
+        fwState.selectedId = nid;
         renderFrameworkAll();
       };
       el.addEventListener('click', selectIt);
+      el.addEventListener('dblclick', () => {
+        const nd = nodeMap[nid];
+        if (nd && nd.topicKey && typeof window.switchGeometryTopic === 'function') {
+          window.switchGeometryTopic(nd.topicKey);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -648,7 +656,7 @@
               <button type="button" class="fw-dep-card is-pre" data-fw-jump="${fn.id}">
                 <div class="fw-dep-head">
                   <strong>${done ? '✅' : '🧱'} ${fn.grade} · ${fn.title}</strong>
-                  <span class="fw-dep-tag">${fn.topicKey && fn.id !== 'n_exam23' ? '有实验室' : '点击溯源 →'}</span>
+                  <span class="fw-dep-tag">${fn.topicKey && fn.id !== 'n_exam23' ? '有实验室' : '溯源 →'}</span>
                 </div>
                 <div class="fw-dep-why">${e.why}</div>
               </button>`;
@@ -664,7 +672,7 @@
               <button type="button" class="fw-dep-card is-next" data-fw-jump="${tn.id}">
                 <div class="fw-dep-head">
                   <strong>🚀 ${tn.grade} · ${tn.title}</strong>
-                  <span class="fw-dep-tag">${tn.topicKey && tn.id !== 'n_exam23' ? '有实验室' : '点击查看 →'}</span>
+                  <span class="fw-dep-tag">${tn.topicKey && tn.id !== 'n_exam23' ? '有实验室' : '查看 →'}</span>
                 </div>
                 <div class="fw-dep-why">${e.why}</div>
               </button>`;
@@ -674,72 +682,63 @@
 
     const readyBanner =
       isMastered
-        ? `<div class="callout-box is-success">✅ 你已将本章标记为<strong>已掌握</strong>！可以点击下方“学完直接解锁”向更高阶板块推进。</div>`
+        ? `<div class="callout-box is-success">✅ 已标记<strong>已掌握</strong>！可点右侧“直接解锁”继续进阶。</div>`
         : unmasteredPre.length === 0
-        ? `<div class="callout-box is-success">🟢 <strong>前置条件已齐备！</strong>本章的所有直接前置都已点亮，现在最适合攻克本章。</div>`
-        : `<div class="callout-box">💡 <strong>学习顺序建议：</strong>本章直接依赖 <strong>${unmasteredPre.map((e) => nodeMap[e.from].title).join('、')}</strong>（共 ${unmasteredPre.length} 项未勾选掌握），如果卡壳建议先点左侧橙色前置节点回炉！</div>`;
+        ? `<div class="callout-box is-success">🟢 <strong>前置条件已齐备！</strong>可直接攻克本章。</div>`
+        : `<div class="callout-box">💡 建议先巩固前置：<strong>${unmasteredPre.map((e) => nodeMap[e.from].title).join('、')}</strong>（${unmasteredPre.length} 项未标掌握）</div>`;
 
     mount.innerHTML = `
-      <div class="fw-inspector-head">
-        <div>
-          <span class="tag-pill">${node.grade}</span>
-          <h3 class="text-base font-bold mt-1">${node.title}</h3>
+      <div class="fw-inspector-grid">
+        <div class="fw-insp-col">
+          <div class="fw-inspector-head">
+            <div>
+              <span class="tag-pill">${node.grade}</span>
+              <h3 class="text-base font-bold mt-1">${node.title}</h3>
+            </div>
+            <button type="button" id="btn-fw-toggle-master" class="action-chip ${isMastered ? 'is-active' : ''}">
+              ${isMastered ? '✅ 已掌握' : '⬜ 标记掌握'}
+            </button>
+          </div>
+          <p class="text-xs leading-relaxed opacity-90 mb-2">${node.summary}</p>
+          <div class="invariant-strip mb-2" style="margin-top:0;">
+            <div class="invariant-kpi">
+              <span class="kpi-label">直接前置 / 根基</span>
+              <span class="kpi-val">${preEdges.length} / ${allAnc.size} 章</span>
+            </div>
+            <div class="invariant-kpi">
+              <span class="kpi-label">直接解锁 / 辐射</span>
+              <span class="kpi-val">${nextEdges.length} / ${allDesc.size} 章</span>
+            </div>
+          </div>
+          ${readyBanner}
+          ${
+            node.topicKey
+              ? `<div class="mt-2">
+                   <button type="button" id="btn-fw-open-lab" class="primary-next-btn" style="width:100%;">
+                     ⚡ 进入【${node.topicLabel}】→
+                   </button>
+                 </div>`
+              : `<div class="mt-2 text-xs opacity-75" style="padding:7px 10px;border-radius:8px;border:1px dashed var(--border);">
+                   📌 框架节点（未单开实验室），可先点旁侧前置/进阶的互动实验室！
+                 </div>`
+          }
+          <div class="fw-dep-section">
+            <div class="fw-dep-title">🔑 本章核心考点</div>
+            <ul class="text-xs leading-relaxed space-y-1" style="margin:0;padding-left:18px;">
+              ${node.keyPoints.map((kp) => `<li>${kp}</li>`).join('')}
+            </ul>
+          </div>
         </div>
-        <button type="button" id="btn-fw-toggle-master" class="action-chip ${isMastered ? 'is-active' : ''}">
-          ${isMastered ? '✅ 已掌握（点击取消）' : '⬜ 标记为已掌握'}
-        </button>
-      </div>
 
-      <p class="text-xs leading-relaxed opacity-90 mb-3">${node.summary}</p>
-
-      <div class="invariant-strip mb-3" style="margin-top:0;">
-        <div class="invariant-kpi">
-          <span class="kpi-label">直接前置</span>
-          <span class="kpi-val">${preEdges.length} 块基石</span>
+        <div class="fw-insp-col">
+          <div class="fw-dep-title is-pre">🧱 直接前置基础（靠谁打底？）</div>
+          <div class="space-y-2">${preHtml}</div>
         </div>
-        <div class="invariant-kpi">
-          <span class="kpi-label">全部底层根基</span>
-          <span class="kpi-val">${allAnc.size} 章</span>
+
+        <div class="fw-insp-col">
+          <div class="fw-dep-title is-next">🚀 直接解锁进阶（通往哪里？）</div>
+          <div class="space-y-2">${nextHtml}</div>
         </div>
-        <div class="invariant-kpi">
-          <span class="kpi-label">直接解锁后续</span>
-          <span class="kpi-val">${nextEdges.length} 个板块</span>
-        </div>
-        <div class="invariant-kpi">
-          <span class="kpi-label">总辐射进阶</span>
-          <span class="kpi-val">${allDesc.size} 章</span>
-        </div>
-      </div>
-
-      ${readyBanner}
-
-      ${
-        node.topicKey
-          ? `<div class="mt-3 mb-3">
-               <button type="button" id="btn-fw-open-lab" class="primary-next-btn" style="width:100%;">
-                 ⚡ 一键进入【${node.topicLabel}】动手互动 →
-               </button>
-             </div>`
-          : `<div class="mt-2 mb-3 text-xs opacity-75" style="padding:8px 10px;border-radius:8px;border:1px dashed var(--border);">
-               📌 本章目前为大纲框架节点（尚未单开互动实验室）。你可以先体验其上下游已建成的 7 大互动实验室，或随时告诉我优先把本章也做成互动实验室！
-             </div>`
-      }
-
-      <div class="fw-dep-section">
-        <div class="fw-dep-title is-pre">🧱 它的直接前置基础（必须先稳固谁？）</div>
-        <div class="space-y-2">${preHtml}</div>
-      </div>
-
-      <div class="fw-dep-section">
-        <div class="fw-dep-title is-next">🚀 学完它直接解锁哪些进阶？（为什么必须学好它？）</div>
-        <div class="space-y-2">${nextHtml}</div>
-      </div>
-
-      <div class="fw-dep-section">
-        <div class="fw-dep-title">🔑 本章核心考点速览</div>
-        <ul class="text-xs leading-relaxed space-y-1" style="margin:0;padding-left:18px;">
-          ${node.keyPoints.map((kp) => `<li>${kp}</li>`).join('')}
-        </ul>
       </div>
     `;
 
@@ -830,7 +829,7 @@
     deepBtn?.addEventListener('click', () => {
       fwState.traceDeep = !fwState.traceDeep;
       deepBtn.classList.toggle('is-active', fwState.traceDeep);
-      deepBtn.textContent = fwState.traceDeep ? '🔗 整链溯源：开（显示全部祖先/后代）' : '🔗 整链溯源：关（仅看直接上下游）';
+      deepBtn.textContent = fwState.traceDeep ? '🔗 整链溯源：开' : '🔗 整链溯源：关';
       renderFrameworkAll();
     });
 
@@ -838,6 +837,14 @@
       fwState.mastered = new Set(['n_seg']);
       saveMastered(fwState.mastered);
       renderFrameworkAll();
+    });
+
+    const quickSel = document.getElementById('topic-quick-select');
+    quickSel?.addEventListener('change', () => {
+      if (typeof window.switchGeometryTopic === 'function') {
+        window.switchGeometryTopic(quickSel.value);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
 
     // Expose quick focus helper
