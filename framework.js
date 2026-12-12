@@ -116,7 +116,8 @@
       grade: '七下 第18章',
       title: '等腰与中垂线',
       shortSub: '三线合一 · 等边 · 外心',
-      topicKey: null,
+      topicKey: 'iso',
+      topicLabel: '专题 08 · 等腰与垂直平分线实验室',
       spines: ['proof', 'exam'],
       summary: '新版前置的核心枢纽！“等边对等角”“三线合一”与“垂直平分线”是直角三角形、圆周角证明和大量倒角题的直接发动机。',
       keyPoints: [
@@ -378,7 +379,7 @@
   }
 
   const fwState = {
-    selectedId: 'n_trig',
+    selectedId: 'n_iso',
     spine: 'all', // 'all' | 'proof' | 'calc' | 'exam' | 'labs'
     traceDeep: true, // true = highlight full ancestor/descendant chain; false = direct neighbors only
     mastered: loadMastered()

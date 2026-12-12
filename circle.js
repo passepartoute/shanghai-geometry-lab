@@ -357,6 +357,7 @@
     if (quickSel && quickSel.value !== topic) quickSel.value = topic;
 
     const paneOverview = document.getElementById('topic-pane-overview');
+    const paneIso = document.getElementById('topic-pane-iso');
     const paneTrig = document.getElementById('topic-pane-trig');
     const paneRt = document.getElementById('topic-pane-rt');
     const paneQuad = document.getElementById('topic-pane-quad');
@@ -374,13 +375,14 @@
       col.classList.toggle(
         'is-current',
         topic === 'overview' ||
-          (topic === 'congruence' && g === '7') ||
+          ((topic === 'congruence' || topic === 'iso') && g === '7') ||
           ((topic === 'quad' || topic === 'rt') && g === '8') ||
           ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
     paneOverview?.classList.toggle('hidden', topic !== 'overview');
+    paneIso?.classList.toggle('hidden', topic !== 'iso');
     paneTrig?.classList.toggle('hidden', topic !== 'trig');
     paneRt?.classList.toggle('hidden', topic !== 'rt');
     paneQuad?.classList.toggle('hidden', topic !== 'quad');
@@ -394,9 +396,18 @@
       if (titleEl) titleEl.textContent = '沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！';
       if (subEl) {
         subEl.innerHTML =
-          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>（缺哪块补哪块）与<strong>🟢 后续进阶解锁</strong>（学完通往哪道压轴题），并支持一键直达 7 大互动实验室。';
+          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 8 大互动实验室。';
       }
       if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 · 35 条前置依赖链）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'iso') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 七下核心专题 08';
+      if (titleEl) titleEl.textContent = '等腰三角形与垂直平分线：三线合一 · 边角双解避坑 · 60° 等边与外心轨迹';
+      if (subEl) {
+        subEl.innerHTML =
+          '新版沪教将第 18 章《等腰三角形与垂直平分线》前置至<strong>七年级下学期</strong>，直接撑起直角△斜边中线、圆周角证明与外接圆外心。本实验室用三线合一动态磁吸、边角分类反例器、角平分线+平行线与中垂线周长转化，把全章重难点彻底拆透。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：七下第 18 章《等腰三角形》（三线合一与垂直平分线枢纽）';
       window.dispatchEvent(new Event('themechange'));
     } else if (topic === 'trig') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上核心专题 07';

@@ -238,7 +238,8 @@ code {
 .ext-stage-tab,
 .quad-stage-tab,
 .rt-stage-tab,
-.trig-stage-tab {
+.trig-stage-tab,
+.iso-stage-tab {
   appearance: none;
   border: 1px solid var(--border);
   background: var(--card);
@@ -258,7 +259,8 @@ code {
 .ext-stage-tab:hover,
 .quad-stage-tab:hover,
 .rt-stage-tab:hover,
-.trig-stage-tab:hover {
+.trig-stage-tab:hover,
+.iso-stage-tab:hover {
   color: var(--foreground);
   background: var(--secondary);
 }
@@ -269,7 +271,8 @@ code {
 .ext-stage-tab.is-active,
 .quad-stage-tab.is-active,
 .rt-stage-tab.is-active,
-.trig-stage-tab.is-active {
+.trig-stage-tab.is-active,
+.iso-stage-tab.is-active {
   background: var(--primary);
   color: var(--primary-foreground);
   border-color: var(--primary);
@@ -351,6 +354,9 @@ code {
 .trig3-mode-btn,
 .trig3-alt-btn,
 .trig3-grid-btn,
+.iso1-mode-btn,
+.iso2-mode-btn,
+.iso3-mode-btn,
 .fw-spine-btn,
 .clinic-pill-btn {
   appearance: none;
@@ -405,6 +411,9 @@ code {
 .trig3-mode-btn:hover,
 .trig3-alt-btn:hover,
 .trig3-grid-btn:hover,
+.iso1-mode-btn:hover,
+.iso2-mode-btn:hover,
+.iso3-mode-btn:hover,
 .fw-spine-btn:hover,
 .clinic-pill-btn:hover {
   filter: brightness(0.96);
@@ -455,6 +464,9 @@ code {
 .trig3-mode-btn.is-active,
 .trig3-alt-btn.is-active,
 .trig3-grid-btn.is-active,
+.iso1-mode-btn.is-active,
+.iso2-mode-btn.is-active,
+.iso3-mode-btn.is-active,
 .fw-spine-btn.is-active,
 .clinic-pill-btn.is-active {
   background: var(--primary);
