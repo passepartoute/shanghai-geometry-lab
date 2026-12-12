@@ -341,7 +341,7 @@
   }
 
   // =========================================================================
-  // Global 6-Topic Switcher (专题06 勾股与直角△ / 专题05 四边形 / 专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
+  // Global 7-Topic Switcher (专题07 锐角三角比 / 专题06 勾股与直角△ / 专题05 四边形 / 专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
   // =========================================================================
   window.switchGeometryTopic = function (topic) {
     document.documentElement.setAttribute('data-active-topic', topic);
@@ -351,6 +351,7 @@
       }
     });
 
+    const paneTrig = document.getElementById('topic-pane-trig');
     const paneRt = document.getElementById('topic-pane-rt');
     const paneQuad = document.getElementById('topic-pane-quad');
     const paneExt = document.getElementById('topic-pane-extremum');
@@ -368,10 +369,11 @@
         'is-current',
         (topic === 'congruence' && g === '7') ||
           ((topic === 'quad' || topic === 'rt') && g === '8') ||
-          ((topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
+          ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
+    paneTrig?.classList.toggle('hidden', topic !== 'trig');
     paneRt?.classList.toggle('hidden', topic !== 'rt');
     paneQuad?.classList.toggle('hidden', topic !== 'quad');
     paneExt?.classList.toggle('hidden', topic !== 'extremum');
@@ -379,7 +381,16 @@
     paneSim?.classList.toggle('hidden', topic !== 'similarity');
     paneCong?.classList.toggle('hidden', topic !== 'congruence');
 
-    if (topic === 'rt') {
+    if (topic === 'trig') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上核心专题 07';
+      if (titleEl) titleEl.textContent = '锐角三角比与解直角三角形：缩放不变量 · 仰俯坡比方向角 · 破斜为直与网格板斧';
+      if (subEl) {
+        subEl.innerHTML =
+          '九上第 29 章《三角初步》是<strong>连接相似三角形、勾股定理与上海中考 20/21/25 题计算的黄金桥梁</strong>。本实验室用相似缩放不变量画布、单位圆恒等式、仰俯角/坡比/暗礁航线动态模拟、破斜为直作高与网格三板斧，彻底打通三角计算。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：九上第 29 章《三角初步》（锐角三角比与解直角三角形）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'rt') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 八上核心专题 06';
       if (titleEl) titleEl.textContent = '直角三角形与勾股定理：弦图拼接 · 斜边中线 · 30° 倍长与立体展开';
       if (subEl) {

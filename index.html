@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-active-topic="rt">
+<html lang="zh-CN" data-active-topic="trig">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 勾股与直角△ · 四边形 · 动点最值 · 圆 · 相似 · 全等六大专题</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖八上《直角三角形与勾股定理》、八下《四边形》、中考压轴《动点最值》、九下《圆》、九上《相似三角形》与七下《全等三角形》六大核心专题深度互动精讲。" />
+  <title>沪教版初中几何互动精讲平台 · 锐角三角比 · 勾股 · 四边形 · 动点最值 · 圆 · 相似 · 全等七大专题</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖九上《锐角三角比与解直角三角形》、八上《直角三角形与勾股定理》、八下《四边形》、中考压轴《动点最值》、九下《圆》、九上《相似三角形》与七下《全等三角形》七大核心专题深度互动精讲。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="app-shell">
     <!-- Top Multi-Topic Switcher Bar -->
     <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
-      <span class="text-xs font-bold opacity-75">📚 已解锁六大几何核心专题：</span>
-      <button type="button" class="topic-pill-btn is-active" data-topic-switch="rt">
-        ★ 专题 06 · 八上第22章《直角△与勾股》（弦图 · 中线 · 3D展开 · 新）
+      <span class="text-xs font-bold opacity-75">📚 已解锁七大几何核心专题：</span>
+      <button type="button" class="topic-pill-btn is-active" data-topic-switch="trig">
+        ★ 专题 07 · 九上第29章《锐角三角比》（缩放 · 仰俯坡比 · 网格 · 新）
+      </button>
+      <button type="button" class="topic-pill-btn" data-topic-switch="rt">
+        专题 06 · 八上第22章《直角△与勾股》（弦图 · 中线 · 3D展开）
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="quad">
         专题 05 · 八下第23章《四边形》（矩菱正 · 中点 · 折纸半角）
@@ -34,10 +37,10 @@
 
     <!-- Dynamic Editorial Header -->
     <header class="page-header">
-      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 八上核心专题 06</div>
-      <h1 id="page-main-title" class="page-title">直角三角形与勾股定理：弦图拼接 · 斜边中线 · 30° 倍长与立体展开</h1>
+      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上核心专题 07</div>
+      <h1 id="page-main-title" class="page-title">锐角三角比与解直角三角形：缩放不变量 · 仰俯坡比方向角 · 破斜为直与网格板斧</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        八上第 22 章《直角三角形》是<strong>初中几何计算的终极地基</strong>（直接支撑四边形、圆、三角比与动点压轴）。本实验室用 0%–100% 赵爽弦图重排、双解反例避坑、斜边中线磁吸与 3D→2D 蚂蚁爬行展开，把抽象公式变成一眼看穿的动态直觉。
+        九上第 29 章《三角初步》是<strong>连接相似三角形、勾股定理与上海中考 20/21/25 题计算的黄金桥梁</strong>。本实验室用相似缩放不变量画布、单位圆恒等式、仰俯角/坡比/暗礁航线动态模拟、破斜为直作高与网格三板斧，彻底打通三角计算。
       </p>
 
       <div class="header-bar">
@@ -62,7 +65,7 @@
           <button type="button" class="action-chip is-active" data-roadmap-tab="chapters">📚 六至九年级 13 章几何全景路线</button>
           <button type="button" class="action-chip" data-roadmap-tab="changes">⚡ 新旧沪教版变动避坑 &amp; 全等/相似对比表</button>
         </div>
-        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：八上第 22 章《直角三角形》（勾股定理与黄金性质核心底座）</span>
+        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：九上第 29 章《三角初步》（锐角三角比与解直角三角形）</span>
       </div>
 
       <div data-roadmap-pane="chapters">
@@ -86,10 +89,10 @@
             </div>
           </div>
 
-          <div class="roadmap-col is-current" data-roadmap-grade="8">
-            <div class="text-xs font-bold mb-1">★ 第三阶 · 八年级（直角与四边形双全！）</div>
+          <div class="roadmap-col" data-roadmap-grade="8">
+            <div class="text-xs font-bold mb-1">第三阶 · 八年级（直角与四边形双全！）</div>
             <div class="text-xs leading-relaxed">
-              • <strong>🔥 八上 第22章《直角三角形》</strong>：勾股弦图、斜边中线、30°倍长、立体展开<br>
+              • <strong>✅ 八上 第22章《直角三角形》</strong>：勾股弦图、斜边中线、30°倍长、立体展开<br>
               • <strong>✅ 八下 第23章《四边形》</strong>：平行四边形、中位线、矩菱正、折纸半角<br>
               • <strong>八下 第24章《平面直角坐标系》</strong>：距离与中点公式<br>
               <div class="chip-row mt-2">
@@ -99,13 +102,14 @@
             </div>
           </div>
 
-          <div class="roadmap-col" data-roadmap-grade="9">
-            <div class="text-xs font-bold mb-1">第四阶 · 九年级（中考压轴核心）</div>
+          <div class="roadmap-col is-current" data-roadmap-grade="9">
+            <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（中考压轴全通关！）</div>
             <div class="text-xs leading-relaxed">
               • <strong>✅ 九上 第28章《相似三角形》</strong>：A/8/母子/一线三等角相似<br>
-              • <strong>✅ 九下 第31章《圆》</strong>：垂径定理、圆周角、切线与正多边形<br>
-              • <strong>✅ 综合压轴《动点最值》</strong>：将军饮马 · 隐圆轨迹 · 胡不归<br>
+              • <strong>🔥 九上 第29章《三角初步》</strong>：锐角三角比、仰俯坡比、破斜为直与网格<br>
+              • <strong>✅ 九下 第31章《圆》</strong> &amp; <strong>综合压轴《动点最值》</strong><br>
               <div class="chip-row mt-2">
+                <button type="button" class="action-chip" data-topic-switch="trig">专题07：三角比 →</button>
                 <button type="button" class="action-chip" data-topic-switch="similarity">专题02：相似 →</button>
                 <button type="button" class="action-chip" data-topic-switch="circle">专题03：圆 →</button>
                 <button type="button" class="action-chip" data-topic-switch="extremum">专题04：动点最值 →</button>
@@ -118,8 +122,8 @@
       <div data-roadmap-pane="changes" class="hidden mt-3 space-y-2">
         <div class="callout-box">
           <strong>📌 2024—2026 新版沪教版（33章）vs 旧版（28章）刷题避坑提示：</strong><br>
-          1. <strong>直角三角形单独成章</strong>：新版把旧版分散在《几何证明》中的斜边中线、30°直角边、HL、角平分线与勾股定理整合为<strong>八上第22章《直角三角形》</strong>。<br>
-          2. <strong>七八九年级全线贯通</strong>：目前平台已覆盖七下（全等）、八上（勾股直角）、八下（四边形）、九上（相似）、九下（圆）与中考压轴（动点最值）全部六大主力板块！
+          1. <strong>锐角三角比改名《三角初步》</strong>：旧版九上《锐角的三角比》在新版定名为<strong>九上第29章《三角初步》</strong>，紧接第28章《相似三角形》——因为三角比本质就是相似直角三角形的边长比不变量！<br>
+          2. <strong>七八九年级全线贯通</strong>：目前平台已覆盖七下（全等）、八上（勾股直角）、八下（四边形）、九上（相似 + 锐角三角比）、九下（圆）与中考压轴（动点最值）全部七大主力板块！
         </div>
         <div style="overflow-x:auto;">
           <table class="compare-table">
@@ -158,9 +162,334 @@
     </section>
 
     <!-- =====================================================================
-         TOPIC 06 PANE: 八上第 22 章《直角三角形与勾股定理》（默认激活）
+         TOPIC 07 PANE: 九上第 29 章《锐角三角比与解直角三角形》（默认激活）
          ===================================================================== -->
-    <div id="topic-pane-rt">
+    <div id="topic-pane-trig">
+      <nav id="trig-stage-nav" class="stage-tabs" aria-label="锐角三角比四关导航">
+        <button type="button" class="trig-stage-tab is-active" data-trig-stage="trig-stage-1">① 缩放不变量 · 30°/45°/60° 磁吸 &amp; 非直角反例</button>
+        <button type="button" class="trig-stage-tab" data-trig-stage="trig-stage-2">② 三大实战建模：仰俯角测高 · 坡比 i · 航海暗礁</button>
+        <button type="button" class="trig-stage-tab" data-trig-stage="trig-stage-3">③ 破斜为直作高切割 &amp; 网格格点三板斧</button>
+        <button type="button" class="trig-stage-tab" data-trig-stage="trig-stage-4">④ 锐角三角比破题诊所（5道高频母题）</button>
+      </nav>
+
+      <!-- TRIG STAGE 1 -->
+      <section id="trig-stage-1" class="trig-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 动态几何不变量（为什么叫“三角比”？）+ 反例打假</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动顶点 B 与缩放滑块 k：肉眼见证三角形怎么变大变小，sin/cos/tan 纹丝不动！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="trig1-mode-btn is-active" data-trig1="ratio">📐 相似缩放不变量 &amp; 趋势图</button>
+            <button type="button" class="trig1-mode-btn" data-trig1="identity">⭕ 单位斜边 (sin²+cos²=1)</button>
+            <button type="button" class="trig1-mode-btn" data-trig1="trap">⚠️ 非直角反例打假</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-trig1" aria-label="锐角三角比相似缩放与恒等式实验画布"></canvas>
+            </div>
+            <div id="trig1-invariants" class="invariant-strip"></div>
+            <div id="trig1-snap-badge" class="snap-badge is-idle">👆 拖动红点 B（靠近 30°/45°/60° 自动磁吸）或调缩放比 k！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="trig1-pane-ratio">
+              <div class="chip-row mb-2">
+                <button type="button" class="action-chip" data-trig1-preset="30">🎯 30° 黄金角</button>
+                <button type="button" class="action-chip" data-trig1-preset="45">🎯 45° 等腰直角</button>
+                <button type="button" class="action-chip" data-trig1-preset="60">🎯 60° 黄金角</button>
+                <button type="button" id="btn-trig1-reset" class="action-chip">↺ 重置图形</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>📐 调节锐角 ∠A（±2.2° 自动磁吸 30° / 45° / 60°）</span>
+                  <span id="trig1-ang-val" class="slider-val">30° (磁吸特殊角!)</span>
+                </div>
+                <input id="trig1-ang" type="range" min="15" max="75" step="1" value="30" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>🔍 相似缩放倍数 k（观察三边变长但三角比纹丝不动！）</span>
+                  <span id="trig1-scale-val" class="slider-val">k = 1.00</span>
+                </div>
+                <input id="trig1-scale" type="range" min="0.55" max="1.40" step="0.05" value="1.0" />
+              </div>
+            </div>
+
+            <div id="trig1-pane-identity" class="hidden">
+              <div class="chip-row mb-2">
+                <button type="button" class="action-chip" data-trig1-preset="30">30°</button>
+                <button type="button" class="action-chip" data-trig1-preset="45">45° (sin=cos!)</button>
+                <button type="button" class="action-chip" data-trig1-preset="60">60°</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>⭕ 沿单位圆弧滑动点 B（斜边 R = 1 恒定！）</span>
+                  <span id="trig1-id-ang-val" class="slider-val">30° (磁吸!)</span>
+                </div>
+                <input id="trig1-id-ang" type="range" min="15" max="75" step="1" value="30" />
+              </div>
+            </div>
+
+            <div id="trig1-pane-trap" class="hidden">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-trig1-trap-90" class="action-chip is-active">📐 一键磁吸 ∠C = 90°（回到合法直角△）</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>⚠️ 改变 ∠C 度数（离开 90° 后，直接算 BC/AB 会出错！）</span>
+                  <span id="trig1-trap-ang-val" class="slider-val">72° (非直角)</span>
+                </div>
+                <input id="trig1-trap-ang" type="range" min="62" max="118" step="1" value="72" />
+              </div>
+            </div>
+
+            <div id="trig1-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs opacity-75">已彻底打通锐角三角比本质？</span>
+              <button type="button" class="primary-next-btn" data-goto-trig-stage="trig-stage-2">下一关：仰俯角 · 坡比 · 方向角实战 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 30° / 45° / 60° 特殊角速记口诀表（含沪教版 cot）</summary>
+            <div class="drawer-body">
+              <div style="overflow-x:auto;">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th>锐角 α</th>
+                      <th>sin α（增：分子 √1, √2, √3）</th>
+                      <th>cos α（减：倒着背！）</th>
+                      <th>tan α（增：×√3 递增）</th>
+                      <th>沪教拓展 cot α = 1/tan α</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>30°</strong></td><td><code>1/2</code></td><td><code>√3/2</code></td><td><code>√3/3</code></td><td><code>√3</code></td></tr>
+                    <tr><td><strong>45°</strong></td><td><code>√2/2</code></td><td><code>√2/2</code></td><td><code>1</code></td><td><code>1</code></td></tr>
+                    <tr><td><strong>60°</strong></td><td><code>√3/2</code></td><td><code>1/2</code></td><td><code>√3</code></td><td><code>√3/3</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + “为什么三角比只与角有关” ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="trig1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TRIG STAGE 2 -->
+      <section id="trig-stage-2" class="trig-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 上海中考 20/21 题实战应用建模（仰俯角 · 坡度/坡比 · 航海方向角）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">把文字应用题变成可调动态沙盘：一眼避开俯角标错、坡比误比斜坡、方向角忘减 90° 三大坑！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="trig2-mode-btn is-active" data-trig2="elev">🗼 仰角/俯角测高</button>
+            <button type="button" class="trig2-mode-btn" data-trig2="slope">⛰️ 坡度/坡比 i = h:l</button>
+            <button type="button" class="trig2-mode-btn" data-trig2="bearing">🚢 航海方向角 &amp; 暗礁预警</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-trig2" aria-label="仰俯角坡比与航海方向角动态沙盘画布"></canvas>
+            </div>
+            <div id="trig2-invariants" class="invariant-strip"></div>
+            <div id="trig2-snap-badge" class="snap-badge is-idle">🧲 切换经典角度组合，观察母子双直角方程如何一步解出塔高！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="trig2-pane-elev">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-trig2-elev-3045" class="action-chip is-active">🏆 经典 30°→45°</button>
+                <button type="button" id="btn-trig2-elev-3060" class="action-chip">⚡ 秒杀 30°→60° (等腰!)</button>
+                <button type="button" id="btn-trig2-dep-toggle" class="action-chip is-active">👁️ 隐藏俯角平行线</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>远点 A 仰角 α（靠近 30°/45° 磁吸）</span>
+                  <span id="trig2-alpha-val" class="slider-val">30°</span>
+                </div>
+                <input id="trig2-alpha" type="range" min="18" max="48" step="1" value="30" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>近点 B 仰角 β（靠近 45°/60° 磁吸）</span>
+                  <span id="trig2-beta-val" class="slider-val">45°</span>
+                </div>
+                <input id="trig2-beta" type="range" min="35" max="72" step="1" value="45" />
+              </div>
+            </div>
+
+            <div id="trig2-pane-slope" class="hidden">
+              <div class="chip-row mb-2">
+                <button type="button" class="action-chip" data-slope-preset="2.4" data-slope-h="5">🏆 i=1:2.4 (5-12-13!)</button>
+                <button type="button" class="action-chip" data-slope-preset="0.75" data-slope-h="4">i=1:0.75 (3-4-5)</button>
+                <button type="button" class="action-chip" data-slope-preset="1.732" data-slope-h="5">i=1:√3 (30°)</button>
+                <button type="button" class="action-chip" data-slope-preset="1.0" data-slope-h="5">i=1:1 (45°)</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节坡比系数 m（i = 1 : m，越平缓 m 越大）</span>
+                  <span id="trig2-slope-m-val" class="slider-val">i = 1 : 2.40</span>
+                </div>
+                <input id="trig2-slope-m" type="range" min="0.5" max="3.0" step="0.05" value="2.4" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节坡顶铅直高度 h</span>
+                  <span id="trig2-slope-h-val" class="slider-val">h = 5.0 m</span>
+                </div>
+                <input id="trig2-slope-h" type="range" min="3" max="10" step="0.5" value="5" />
+              </div>
+            </div>
+
+            <div id="trig2-pane-bearing" class="hidden">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-trig2-bear-safe" class="action-chip is-active">✅ 安全态（北偏东 60°→30°）</button>
+                <button type="button" id="btn-trig2-bear-danger" class="action-chip">🚨 触礁态（北偏东 70°→45°）</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>A 处测灯塔方位角（北偏东）</span>
+                  <span id="trig2-bear-a-val" class="slider-val">北偏东 60°</span>
+                </div>
+                <input id="trig2-bear-a" type="range" min="42" max="76" step="1" value="60" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>B 处测灯塔方位角（北偏东）</span>
+                  <span id="trig2-bear-b-val" class="slider-val">北偏东 30°</span>
+                </div>
+                <input id="trig2-bear-b" type="range" min="15" max="55" step="1" value="30" />
+              </div>
+            </div>
+
+            <div id="trig2-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-trig-stage="trig-stage-1">← 返回第一关</button>
+              <button type="button" class="primary-next-btn" data-goto-trig-stage="trig-stage-3">下一关：破斜为直 &amp; 网格三板斧 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 上海应用题“三大易错角”避坑对照表</summary>
+            <div class="drawer-body">
+              <p class="mb-1.5">• <strong>俯角 ≠ 与塔身夹角</strong>：仰角/俯角一律是视线与<strong>水平线</strong>的夹角；由内错角相等得“塔顶看地面的俯角 = 地面看塔顶的仰角”。</p>
+              <p class="mb-1.5">• <strong>坡度 i ≠ sin α</strong>：坡度/坡比永远是 <code>i = h / l = tan α</code>（铅直高 : 水平宽），遇到 <code>1:2.4</code>、<code>1:0.75</code> 立刻联想到 <code>5-12-13</code> 和 <code>3-4-5</code>！</p>
+              <p>• <strong>方向角转内角</strong>：向正东/正西航行时，“北偏东 θ”转入三角形内角必须先用 <code>90° − θ</code>！</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + 双观测点求塔高 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="trig2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TRIG STAGE 3 -->
+      <section id="trig-stage-3" class="trig-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 辅助线核心思想（破斜为直）+ 中考填空网格三板斧</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">没有直角怎么办？亲手落下高线把斜三角形切开，再学网格求三角比三大秒杀技！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="trig3-mode-btn is-active" data-trig3="altitude">✂️ 破斜为直：作高切割器</button>
+            <button type="button" class="trig3-mode-btn" data-trig3="grid">🏁 网格格点三板斧</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-trig3" aria-label="破斜为直作高与网格求三角比画布"></canvas>
+            </div>
+            <div id="trig3-invariants" class="invariant-strip"></div>
+            <div id="trig3-snap-badge" class="snap-badge is-idle">✂️ 对比“背靠背内部高”、“钝角外部高”和“切碎特殊角反例”！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="trig3-pane-altitude">
+              <div class="chip-row mb-2">
+                <button type="button" class="trig3-alt-btn is-active" data-alt="acute">① 锐角背靠背 (30°+45°)</button>
+                <button type="button" class="trig3-alt-btn" data-alt="obtuse">② 钝角外部高 (30°+135°)</button>
+                <button type="button" class="trig3-alt-btn" data-alt="badcut">❌ 反例：切碎 45°!</button>
+              </div>
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-trig3-alt-play" class="action-chip is-active">▶ 一键动画落下破题高线</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>✂️ 高线 CH 落下切割进度（0% → 100%）</span>
+                  <span id="trig3-alt-prog-val" class="slider-val">100%</span>
+                </div>
+                <input id="trig3-alt-prog" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+            </div>
+
+            <div id="trig3-pane-grid" class="hidden">
+              <div class="text-xs font-semibold mb-1.5">切换网格填空题 3 大王牌通法：</div>
+              <div class="chip-row mb-2">
+                <button type="button" class="trig3-grid-btn is-active" data-grid="right">① 勾股验隐藏直角</button>
+                <button type="button" class="trig3-grid-btn" data-grid="shift">② 同位角平移搬家</button>
+                <button type="button" class="trig3-grid-btn" data-grid="area">③ 等面积法反求高</button>
+              </div>
+              <div class="chip-row">
+                <button type="button" id="btn-trig3-grid-aux" class="action-chip is-active">👁️ 隐藏网格辅助线</button>
+              </div>
+            </div>
+
+            <div id="trig3-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-trig-stage="trig-stage-2">← 返回第二关</button>
+              <button type="button" class="primary-next-btn" data-goto-trig-stage="trig-stage-4">进入第四关：5 道三角比高频母题诊所 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 30°/45° 斜三角形作高求解 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="trig3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TRIG STAGE 4 -->
+      <section id="trig-stage-4" class="trig-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 定义防坑 · 特殊角 · 坡比 5-12-13 · 双观测点 · 网格实战</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">锐角三角比破题诊所：点击右上角 3 级脚手架逐级通关！</h2>
+          </div>
+          <span id="trig-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="trig-clinic-pills" class="chip-row mb-3"></div>
+        <div id="trig-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 06 PANE: 八上第 22 章《直角三角形与勾股定理》
+         ===================================================================== -->
+    <div id="topic-pane-rt" class="hidden">
       <nav id="rt-stage-nav" class="stage-tabs" aria-label="直角三角形与勾股四关导航">
         <button type="button" class="rt-stage-tab is-active" data-rt-stage="rt-stage-1">① 勾股弦图重排 (0%–100%) &amp; 逆定理 / 双解陷阱</button>
         <button type="button" class="rt-stage-tab" data-rt-stage="rt-stage-2">② 两大黄金性质：斜边中线磁吸 &amp; 30° 倍长拼等边</button>
@@ -1790,5 +2119,6 @@
   <script src="./extremum.js"></script>
   <script src="./quadrilateral.js"></script>
   <script src="./right-triangle.js"></script>
+  <script src="./trig.js"></script>
 </body>
 </html>
