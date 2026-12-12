@@ -341,7 +341,7 @@
   }
 
   // =========================================================================
-  // Global 7-Topic Switcher (专题07 锐角三角比 / 专题06 勾股与直角△ / 专题05 四边形 / 专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
+  // Global Overview + 7-Topic Switcher
   // =========================================================================
   window.switchGeometryTopic = function (topic) {
     document.documentElement.setAttribute('data-active-topic', topic);
@@ -351,6 +351,7 @@
       }
     });
 
+    const paneOverview = document.getElementById('topic-pane-overview');
     const paneTrig = document.getElementById('topic-pane-trig');
     const paneRt = document.getElementById('topic-pane-rt');
     const paneQuad = document.getElementById('topic-pane-quad');
@@ -367,12 +368,14 @@
       const g = col.getAttribute('data-roadmap-grade');
       col.classList.toggle(
         'is-current',
-        (topic === 'congruence' && g === '7') ||
+        topic === 'overview' ||
+          (topic === 'congruence' && g === '7') ||
           ((topic === 'quad' || topic === 'rt') && g === '8') ||
           ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
+    paneOverview?.classList.toggle('hidden', topic !== 'overview');
     paneTrig?.classList.toggle('hidden', topic !== 'trig');
     paneRt?.classList.toggle('hidden', topic !== 'rt');
     paneQuad?.classList.toggle('hidden', topic !== 'quad');
@@ -381,7 +384,16 @@
     paneSim?.classList.toggle('hidden', topic !== 'similarity');
     paneCong?.classList.toggle('hidden', topic !== 'congruence');
 
-    if (topic === 'trig') {
+    if (topic === 'overview') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 全学段知识依赖框架';
+      if (titleEl) titleEl.textContent = '沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！';
+      if (subEl) {
+        subEl.innerHTML =
+          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>（缺哪块补哪块）与<strong>🟢 后续进阶解锁</strong>（学完通往哪道压轴题），并支持一键直达 7 大互动实验室。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 · 35 条前置依赖链）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'trig') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上核心专题 07';
       if (titleEl) titleEl.textContent = '锐角三角比与解直角三角形：缩放不变量 · 仰俯坡比方向角 · 破斜为直与网格板斧';
       if (subEl) {

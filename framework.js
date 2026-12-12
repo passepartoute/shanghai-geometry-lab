@@ -1,0 +1,858 @@
+/**
+ * 沪教版（五四学制）初中数学 · 几何互动实验室
+ * 专题 00：全学段知识依赖框架与全景图谱（六年级 → 七年级 → 八年级 → 九年级 → 中考压轴）
+ * 展示“哪个知识点的基础是哪个/哪几个”，支持点击节点溯源上下游依赖链、主干学习路径筛选、掌握度自检与一键直达 7 大互动实验室
+ */
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'shanghai_geo_mastered_v1';
+
+  // 5-column swimlane layout in 960 x 560 SVG viewBox
+  const COLUMNS = [
+    { id: 1, title: '第一阶 · 六年级', sub: '空间直观与工具', x: 92 },
+    { id: 2, title: '第二阶 · 七年级', sub: '变换与推理分水岭', x: 282 },
+    { id: 3, title: '第三阶 · 八年级', sub: '计算地基与四边形', x: 478 },
+    { id: 4, title: '第四阶 · 九年级', sub: '比例 · 三角 · 圆', x: 674 },
+    { id: 5, title: '第五阶 · 中考压轴', sub: '综合与最值大成', x: 866 }
+  ];
+
+  const NODE_W = 154;
+  const NODE_H = 74;
+
+  const NODES = [
+    // Col 1: Grade 6
+    {
+      id: 'n_seg',
+      col: 1,
+      x: 92,
+      y: 146,
+      grade: '六上 第4章',
+      title: '线段与角',
+      shortSub: '中点 · 余补角 · 最短',
+      topicKey: null,
+      spines: ['proof', 'calc', 'exam'],
+      summary: '整个初中几何的“字母表”：基本事实（两点之间线段最短）、中点、角平分线以及极其高频的“同角或等角的余角/补角相等”。',
+      keyPoints: [
+        '两点之间线段最短（将军饮马最值的终极公理）',
+        '线段中点与角平分线的符号表达',
+        '同角/等角的余角相等（一线三垂直、相似倒角必备）'
+      ]
+    },
+    {
+      id: 'n_cir6',
+      col: 1,
+      x: 92,
+      y: 316,
+      grade: '六下 第6章',
+      title: '圆与扇形',
+      shortSub: '弧长 · 扇形面积',
+      topicKey: null,
+      spines: ['calc'],
+      summary: '圆的度量启蒙：建立圆周长、弧长、扇形面积与割补法求阴影面积的空间度量直觉。',
+      keyPoints: [
+        '弧长 l = nπr / 180 与扇形面积 S = ½lr',
+        '割补法、容斥法与等积变形求阴影面积'
+      ]
+    },
+    {
+      id: 'n_cyl',
+      col: 1,
+      x: 92,
+      y: 462,
+      grade: '六下 第8章',
+      title: '圆柱与圆锥',
+      shortSub: '侧面展开 · 3D→2D',
+      topicKey: null,
+      spines: ['calc'],
+      summary: '建立立体表面与平面展开图的转化思维，直接为八上“蚂蚁爬行最短路径”与九上“三视图”打下空间直观。',
+      keyPoints: [
+        '圆柱侧面展开是矩形（宽 = 底面周长 2πr）',
+        '圆锥侧面展开扇形弧长 = 底面圆周长'
+      ]
+    },
+
+    // Col 2: Grade 7
+    {
+      id: 'n_para',
+      col: 2,
+      x: 282,
+      y: 108,
+      grade: '七下 第16章',
+      title: '相交与平行线',
+      shortSub: '三线八角 · ∵/∴证明',
+      topicKey: null,
+      spines: ['proof', 'exam'],
+      summary: '新版沪教版将《命题与证明》前置到此章：学会规范书写 ∵/∴ 因果证明，掌握同位角/内错角/同旁内角倒角引擎。',
+      keyPoints: [
+        '三线八角：由角定线（判定）与由线定角（性质）互逆',
+        '规范书写演绎证明（∵ / ∴ 步步有据）',
+        '点到直线的距离（垂线段最短）'
+      ]
+    },
+    {
+      id: 'n_cong',
+      col: 2,
+      x: 282,
+      y: 228,
+      grade: '七下 第17章',
+      title: '全等三角形',
+      shortSub: 'SSS/SAS/ASA · 辅助线',
+      topicKey: 'congruence',
+      topicLabel: '专题 01 · 全等三角形实验室',
+      spines: ['proof', 'exam'],
+      summary: '初中几何推理第一道分水岭！通过证明两个三角形完全重合，把分散的边、角“搬家”到一起，奠定几乎所有几何证明与辅助线技法。',
+      keyPoints: [
+        '四大判定 SSS / SAS / ASA / AAS（警惕 SSA 反例）',
+        '高频辅助线：倍长中线、截长补短、手拉手旋转、K字型',
+        '三角形内角和 180° 与外角定理'
+      ]
+    },
+    {
+      id: 'n_iso',
+      col: 2,
+      x: 282,
+      y: 348,
+      grade: '七下 第18章',
+      title: '等腰与中垂线',
+      shortSub: '三线合一 · 等边 · 外心',
+      topicKey: null,
+      spines: ['proof', 'exam'],
+      summary: '新版前置的核心枢纽！“等边对等角”“三线合一”与“垂直平分线”是直角三角形、圆周角证明和大量倒角题的直接发动机。',
+      keyPoints: [
+        '等腰三角形“三线合一”与等边对等角',
+        '等边三角形 60° 构造与分类讨论',
+        '垂直平分线性质/逆定理（外接圆圆心依据）'
+      ]
+    },
+    {
+      id: 'n_trans',
+      col: 2,
+      x: 282,
+      y: 468,
+      grade: '七上 第14章',
+      title: '图形的运动',
+      shortSub: '平移 · 旋转 · 轴对称',
+      topicKey: null,
+      spines: ['proof', 'calc', 'exam'],
+      summary: '几何辅助线的“总导演”：平移、旋转、轴对称、中心对称都是刚体变换（保形保大小），全等模型、折纸、半角旋转与将军饮马全靠它！',
+      keyPoints: [
+        '轴对称（翻折）：对称轴垂直平分对应点连线',
+        '旋转：共顶点旋转（手拉手、45°半角、旋转相似）',
+        '中心对称（旋转 180°：平行四边形与倍长中线本质）'
+      ]
+    },
+
+    // Col 3: Grade 8
+    {
+      id: 'n_quad',
+      col: 3,
+      x: 478,
+      y: 132,
+      grade: '八下 第23章',
+      title: '四边形',
+      shortSub: '矩菱正 · 中位线 · 半角',
+      topicKey: 'quad',
+      topicLabel: '专题 05 · 四边形实验室',
+      spines: ['proof', 'exam'],
+      summary: '上海中考 23 题几何证明常客！把平行线、全等与直角三角形综合升级为平行四边形 → 矩形/菱形 → 正方形的严密判定链。',
+      keyPoints: [
+        '平行四边形五大判定 & 三角形中位线定理',
+        '矩形、菱形、正方形的对角线性质与递进判定',
+        '矩形折纸勾股方程 & 正方形 45° 半角旋转模型'
+      ]
+    },
+    {
+      id: 'n_rt',
+      col: 3,
+      x: 478,
+      y: 290,
+      grade: '八上 第22章',
+      title: '直角△与勾股',
+      shortSub: '勾股 · 斜边中线 · 30°',
+      topicKey: 'rt',
+      topicLabel: '专题 06 · 直角△与勾股实验室',
+      spines: ['proof', 'calc', 'exam'],
+      summary: '初中几何计算的“终极地基”！勾股定理第一次把图形（直角）与代数方程（a²+b²=c²）打通，直接支撑四边形、坐标系、三角比、圆与最值！',
+      keyPoints: [
+        '勾股定理与逆定理、常见勾股数与无图双解避坑',
+        '斜边中线等于斜边一半、30° 对边等于斜边一半、HL 判定',
+        '3D→2D 立体表面蚂蚁爬行最短路径'
+      ]
+    },
+    {
+      id: 'n_coord',
+      col: 3,
+      x: 478,
+      y: 448,
+      grade: '八下 第24章',
+      title: '平面直角坐标系',
+      shortSub: '对称坐标 · 距离 · 中点',
+      topicKey: null,
+      spines: ['calc', 'exam'],
+      summary: '数形结合的总开关：用坐标刻画平移与对称，用勾股定理推导两点距离公式，直接桥接九年级二次函数压轴题与动点坐标计算。',
+      keyPoints: [
+        '点关于 x 轴、y 轴与原点对称的坐标规律',
+        '两点间距离公式 d = √[(x₁−x₂)² + (y₁−y₂)²]',
+        '中点坐标公式与一线三垂直求点坐标'
+      ]
+    },
+
+    // Col 4: Grade 9
+    {
+      id: 'n_sim',
+      col: 4,
+      x: 674,
+      y: 108,
+      grade: '九上 第28章',
+      title: '相似三角形',
+      shortSub: 'A/8/母子 · k² · 一线三等角',
+      topicKey: 'similarity',
+      topicLabel: '专题 02 · 相似三角形实验室',
+      spines: ['proof', 'calc', 'exam'],
+      summary: '全等三角形的“缩放升级版”（k ≠ 1），也是上海中考 23/24/25 压轴题的绝对比例计算引擎！',
+      keyPoints: [
+        '平行线分线段成比例（正 A / 反 A / 8 字型）',
+        'AA / SAS / SSS / HL 相似判定与面积比 k²',
+        '母子型乘积式（射影定理）、一线三等角与旋转相似'
+      ]
+    },
+    {
+      id: 'n_trig',
+      col: 4,
+      x: 674,
+      y: 228,
+      grade: '九上 第29章',
+      title: '锐角三角比',
+      shortSub: 'sin/cos/tan · 坡比 · 破斜',
+      topicKey: 'trig',
+      topicLabel: '专题 07 · 锐角三角比实验室',
+      spines: ['calc', 'exam'],
+      summary: '相似三角形 + 直角勾股的直接结晶！把“角的大小”翻译成“边长比值”，成为解直角三角形应用题与斜三角形作高的利器。',
+      keyPoints: [
+        '由 AA 相似保证的 sin/cos/tan 缩放不变量与 30°/45°/60°',
+        '仰俯角测高、坡度 i = h:l、航海方向角建模',
+        '破斜为直作高法则 & 网格格点三板斧'
+      ]
+    },
+    {
+      id: 'n_cir9',
+      col: 4,
+      x: 674,
+      y: 348,
+      grade: '九下 第31章',
+      title: '圆',
+      shortSub: '垂径 · 圆周角 · 切线长',
+      topicKey: 'circle',
+      topicLabel: '专题 03 · 圆综合实验室',
+      spines: ['proof', 'calc', 'exam'],
+      summary: '初中平面几何集大成的收官重章：一张切线或垂径图里同时串联了等腰三角形、HL 全等、勾股方程与母子相似射影！',
+      keyPoints: [
+        '垂径定理“知二推三”与设半径 R 列勾股方程',
+        '圆周角定理、直径 90° 与圆内接四边形对角互补',
+        '切线判定/切线长定理、内外心对比与正多边形'
+      ]
+    },
+    {
+      id: 'n_proj',
+      col: 4,
+      x: 674,
+      y: 468,
+      grade: '九上 第30章',
+      title: '投影与视图',
+      shortSub: '主俯左三视图还原',
+      topicKey: null,
+      spines: ['calc'],
+      summary: '新版沪教新增章节，承接六下立体几何直观，用“长对正、高平齐、宽相等”实现三维物体与二维视图的双向互译。',
+      keyPoints: [
+        '平行投影（正投影）与中心投影区别',
+        '三视图画法与还原：主俯长对正、主左高平齐、俯左宽相等'
+      ]
+    },
+
+    // Col 5: Zhongkao Synthesis
+    {
+      id: 'n_ext',
+      col: 5,
+      x: 866,
+      y: 214,
+      grade: '中考 18 / 24 压轴',
+      title: '动点最值压轴',
+      shortSub: '将军饮马 · 隐圆 · 胡不归',
+      topicKey: 'extremum',
+      topicLabel: '专题 04 · 动点最值实验室',
+      spines: ['calc', 'exam'],
+      summary: '上海中考填空 18 题与函数压轴最拉分的综合专题：把轴对称、勾股、锐角三角比、隐圆轨迹与坐标最值熔于一炉！',
+      keyPoints: [
+        '将军饮马：轴对称翻折 + 两点之间线段最短',
+        '隐圆最值：定点定长 / 90° 定弦定角 + 一箭穿心 d ± r',
+        '胡不归：sin α = k 构造垂线段最短（加权折线最值）'
+      ]
+    },
+    {
+      id: 'n_exam23',
+      col: 5,
+      x: 866,
+      y: 362,
+      grade: '中考 23 / 25 压轴',
+      title: '几何证明与动态综合',
+      shortSub: '倒角 · 比例 · 分类讨论',
+      topicKey: 'similarity',
+      topicLabel: '前往核心引擎：专题 02 相似实验室',
+      spines: ['proof', 'exam'],
+      summary: '上海中考 23 题（几何证明）与 25 题（动态几何综合）：以四边形/圆为背景舞台，用相似+三角比+勾股方程建立函数关系并分类讨论！',
+      keyPoints: [
+        '23 题核心：四边形判定 + 全等/相似乘积式证明',
+        '25 题核心：以动点构相似/等腰/直角，解函数解析式与存在性',
+        '前置缺一不可：全等 → 四边形/勾股 → 相似/三角比/圆'
+      ]
+    }
+  ];
+
+  // Directed prerequisite edges: from (foundation) -> to (advanced), with explicit "why" bridge explanation!
+  const EDGES = [
+    // From Grade 6
+    { from: 'n_seg', to: 'n_para', why: '角平分线、邻补角、对顶角与同角余角相等是三线八角倒角的语言基础' },
+    { from: 'n_seg', to: 'n_trans', why: '两点之间线段最短、中点与垂直关系是轴对称/平移/旋转作图的前提' },
+    { from: 'n_cir6', to: 'n_cir9', why: '弧长与扇形面积直觉升级为圆心角、圆周角与圆内综合度量' },
+    { from: 'n_cyl', to: 'n_rt', why: '圆柱/长方体侧面展开为平面矩形，直接用于勾股“蚂蚁爬行最短路径”' },
+    { from: 'n_cyl', to: 'n_proj', why: '常见几何体结构直觉是三视图画法与立体还原的空间前置' },
+
+    // From Grade 7
+    { from: 'n_para', to: 'n_cong', why: '平行线的同位角/内错角提供等角条件，且 ∵/∴ 演绎格式在此全面落地' },
+    { from: 'n_trans', to: 'n_cong', why: '旋转(手拉手)、翻折(截长补短)、中心对称(倍长中线)直接生成全等辅助线' },
+    { from: 'n_cong', to: 'n_iso', why: '用全等三角形证明“等边对等角”“三线合一”及中垂线性质定理' },
+    { from: 'n_trans', to: 'n_iso', why: '等腰三角形本质是轴对称图形，对称轴即底边垂直平分线' },
+    { from: 'n_para', to: 'n_quad', why: '平行四边形定义与对边平行性质、内错角倒角均直接源于平行线' },
+
+    // Into Grade 8
+    { from: 'n_cong', to: 'n_quad', why: '平行四边形对边/对角/对角线平分及半角模型全靠全等三角形证明' },
+    { from: 'n_trans', to: 'n_quad', why: '平行四边形是中心对称图形；矩形折纸(轴对称)与正方形 45° 半角(旋转)全靠变换' },
+    { from: 'n_cong', to: 'n_rt', why: 'HL 判定升级自一般全等；赵爽弦图用 4 个全等直角△重排证明勾股定理' },
+    { from: 'n_iso', to: 'n_rt', why: '斜边中线拆出两个等腰△；30° 倍长拼出等边△；角平分线与中垂线互为姊妹' },
+    { from: 'n_rt', to: 'n_quad', why: '矩形/菱形对角线垂直平分产生大量直角△，折纸与边长计算全靠勾股方程' },
+    { from: 'n_rt', to: 'n_coord', why: '平面内两点间距离公式直接就是坐标系里的勾股定理' },
+    { from: 'n_trans', to: 'n_coord', why: '平移、轴对称、中心对称直接翻译为横纵坐标的加减与变号规律' },
+
+    // Into Grade 9
+    { from: 'n_para', to: 'n_sim', why: '平行线分线段成比例定理直接诞生相似两大母图：正 A 字与 8 字型' },
+    { from: 'n_cong', to: 'n_sim', why: '全等是相似比 k=1 的特例；SSS/SAS/AA 判定与手拉手/K字型结构完全一脉相承' },
+    { from: 'n_quad', to: 'n_sim', why: '三角形中位线是 k=½ 的 A 字相似；平行四边形/梯形是中考 A/8 相似主舞台' },
+    { from: 'n_sim', to: 'n_trig', why: 'AA 相似保证了直角三角形放大缩小时 sin/cos/tan 只取决于角度（核心理论基石！）' },
+    { from: 'n_rt', to: 'n_trig', why: '三角比严格定义在直角△中，30°/45°/60° 值、sin²+cos²=1 与坡比斜边全靠勾股' },
+    { from: 'n_iso', to: 'n_cir9', why: '“同圆半径相等”造出大量等腰△，直接推出圆周角 = ½圆心角与外心定理' },
+    { from: 'n_rt', to: 'n_cir9', why: '垂径定理设 R 勾股方程、直径所对 90°(斜边中线)、切线长 HL 全等全以直角为核心' },
+    { from: 'n_sim', to: 'n_cir9', why: '圆中同弧圆周角相等自动送 AA 相似，切线长母图直接触发射影相似 OA²=OH·OP' },
+    { from: 'n_rt', to: 'n_proj', why: '正投影长度计算与空间高/宽对应关系需要直角投影思维' },
+
+    // Into Zhongkao Synthesis
+    { from: 'n_trans', to: 'n_ext', why: '将军饮马用轴对称“化折为直”；旋转/折叠定点定长催生隐圆轨迹' },
+    { from: 'n_rt', to: 'n_ext', why: '所有折线拉直或穿心后，最终求最短线段长度几乎全靠勾股定理收尾' },
+    { from: 'n_trig', to: 'n_ext', why: '胡不归 PA+k·PB 用 sin α = k 构造垂线段转化加权线段' },
+    { from: 'n_cir9', to: 'n_ext', why: '定点定长与 90° 定弦定角构造隐圆，利用圆外/圆内点到圆最值 d ± r 一箭穿心' },
+    { from: 'n_coord', to: 'n_ext', why: '中考 24 题在抛物线/坐标系中找动点最值与将军饮马交点坐标' },
+
+    { from: 'n_quad', to: 'n_exam23', why: '中考 23 题高频以平行四边形/矩菱正为载体考察证明与辅助线' },
+    { from: 'n_sim', to: 'n_exam23', why: '中考 23/25 题求线段乘积式、函数解析式与存在性讨论的核心武器' },
+    { from: 'n_trig', to: 'n_exam23', why: '用锐角三角比设参数（如设 3k, 4k, 5k）大幅简化 25 题代数计算' },
+    { from: 'n_cir9', to: 'n_exam23', why: '25 题动态相切、圆内接多边形与隐圆综合压轴' }
+  ];
+
+  const nodeMap = Object.fromEntries(NODES.map((n) => [n.id, n]));
+
+  function loadMastered() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return new Set(arr);
+      }
+    } catch (_) {}
+    return new Set(['n_seg']);
+  }
+
+  function saveMastered(set) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    } catch (_) {}
+  }
+
+  const fwState = {
+    selectedId: 'n_trig',
+    spine: 'all', // 'all' | 'proof' | 'calc' | 'exam' | 'labs'
+    traceDeep: true, // true = highlight full ancestor/descendant chain; false = direct neighbors only
+    mastered: loadMastered()
+  };
+
+  function getDirectPrereqs(id) {
+    return EDGES.filter((e) => e.to === id);
+  }
+
+  function getDirectUnlocks(id) {
+    return EDGES.filter((e) => e.from === id);
+  }
+
+  function getAllAncestors(id) {
+    const visited = new Set();
+    const stack = [id];
+    while (stack.length) {
+      const cur = stack.pop();
+      for (const e of EDGES) {
+        if (e.to === cur && !visited.has(e.from)) {
+          visited.add(e.from);
+          stack.push(e.from);
+        }
+      }
+    }
+    return visited;
+  }
+
+  function getAllDescendants(id) {
+    const visited = new Set();
+    const stack = [id];
+    while (stack.length) {
+      const cur = stack.pop();
+      for (const e of EDGES) {
+        if (e.from === cur && !visited.has(e.to)) {
+          visited.add(e.to);
+          stack.push(e.to);
+        }
+      }
+    }
+    return visited;
+  }
+
+  function updateOverviewProgress() {
+    if (document.documentElement.getAttribute('data-active-topic') !== 'overview') return;
+    const total = NODES.length;
+    const count = fwState.mastered.size;
+    const pct = Math.min(100, Math.round((count / total) * 100));
+    const textEl = document.getElementById('learning-progress-text');
+    const barEl = document.getElementById('learning-progress-bar');
+    if (textEl) textEl.textContent = `${count} / ${total} 已掌握`;
+    if (barEl) barEl.style.width = `${Math.max(6, pct)}%`;
+  }
+
+  function getEdgePath(fromNode, toNode) {
+    if (fromNode.col === toNode.col) {
+      // Same-column vertical arc on right side so it never overlaps node text
+      const sx = fromNode.x + NODE_W / 2 - 4;
+      const sy = fromNode.y + (toNode.y > fromNode.y ? 12 : -12);
+      const ex = toNode.x + NODE_W / 2 - 4;
+      const ey = toNode.y + (toNode.y > fromNode.y ? -12 : 12);
+      const bulge = 32;
+      return `M ${sx} ${sy} C ${sx + bulge} ${sy}, ${ex + bulge} ${ey}, ${ex} ${ey}`;
+    }
+    const sx = fromNode.x + NODE_W / 2;
+    const sy = fromNode.y;
+    const ex = toNode.x - NODE_W / 2;
+    const ey = toNode.y;
+    const dx = Math.max(36, (ex - sx) * 0.48);
+    // Subtle vertical arch for multi-column skips so long edges avoid crossing middle boxes
+    const colSpan = toNode.col - fromNode.col;
+    let cyOffset = 0;
+    if (colSpan >= 2) {
+      cyOffset = (sy + ey) / 2 < 280 ? -36 * (colSpan - 1) : 34 * (colSpan - 1);
+    }
+    return `M ${sx} ${sy} C ${sx + dx} ${sy + cyOffset}, ${ex - dx} ${ey + cyOffset}, ${ex} ${ey}`;
+  }
+
+  function isNodeInSpine(node) {
+    if (fwState.spine === 'all') return true;
+    if (fwState.spine === 'labs') return !!node.topicKey && node.id !== 'n_exam23';
+    return node.spines.includes(fwState.spine);
+  }
+
+  function renderFrameworkGraph() {
+    const svg = document.getElementById('fw-graph-svg');
+    if (!svg) return;
+
+    const sel = fwState.selectedId;
+    const directPre = new Set(getDirectPrereqs(sel).map((e) => e.from));
+    const directNext = new Set(getDirectUnlocks(sel).map((e) => e.to));
+    const allAnc = fwState.traceDeep ? getAllAncestors(sel) : directPre;
+    const allDesc = fwState.traceDeep ? getAllDescendants(sel) : directNext;
+
+    const spineFilterActive = fwState.spine !== 'all';
+
+    // Build SVG markup
+    let html = `
+      <defs>
+        <marker id="fw-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="fw-marker-muted"></path>
+        </marker>
+        <marker id="fw-arr-pre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="fw-marker-pre"></path>
+        </marker>
+        <marker id="fw-arr-next" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" class="fw-marker-next"></path>
+        </marker>
+      </defs>
+    `;
+
+    // Swimlane column headers & subtle backdrops
+    COLUMNS.forEach((col, idx) => {
+      const bx = col.x - NODE_W / 2 - 12;
+      const bw = NODE_W + 24;
+      html += `
+        <g class="fw-lane">
+          <rect x="${bx}" y="12" width="${bw}" height="536" rx="12" class="fw-lane-bg ${idx % 2 === 0 ? 'is-alt' : ''}"></rect>
+          <text x="${col.x}" y="34" text-anchor="middle" class="fw-lane-title">${col.title}</text>
+          <text x="${col.x}" y="52" text-anchor="middle" class="fw-lane-sub">${col.sub}</text>
+        </g>
+      `;
+    });
+
+    // Render edges (inactive first, active on top)
+    const edgeItems = EDGES.map((edge) => {
+      const fn = nodeMap[edge.from];
+      const tn = nodeMap[edge.to];
+      let role = 'dim';
+      let z = 0;
+
+      const inSpine = !spineFilterActive || (isNodeInSpine(fn) && isNodeInSpine(tn));
+
+      if (edge.to === sel) {
+        role = 'pre-direct';
+        z = 4;
+      } else if (edge.from === sel) {
+        role = 'next-direct';
+        z = 4;
+      } else if (fwState.traceDeep && allAnc.has(edge.from) && allAnc.has(edge.to)) {
+        role = 'pre-deep';
+        z = 2;
+      } else if (fwState.traceDeep && allDesc.has(edge.from) && allDesc.has(edge.to)) {
+        role = 'next-deep';
+        z = 2;
+      } else if (spineFilterActive && inSpine) {
+        role = 'spine';
+        z = 1;
+      }
+      return { edge, fn, tn, role, z };
+    }).sort((a, b) => a.z - b.z);
+
+    html += '<g class="fw-edges">';
+    edgeItems.forEach(({ fn, tn, role }) => {
+      const d = getEdgePath(fn, tn);
+      const marker =
+        role === 'pre-direct' || role === 'pre-deep'
+          ? 'url(#fw-arr-pre)'
+          : role === 'next-direct' || role === 'next-deep'
+          ? 'url(#fw-arr-next)'
+          : 'url(#fw-arr-muted)';
+      html += `<path d="${d}" class="fw-edge is-${role}" marker-end="${marker}"></path>`;
+    });
+    html += '</g>';
+
+    // Render nodes
+    html += '<g class="fw-nodes">';
+    NODES.forEach((node) => {
+      const nx = node.x - NODE_W / 2;
+      const ny = node.y - NODE_H / 2;
+      const isSel = node.id === sel;
+      const isPreDirect = directPre.has(node.id);
+      const isNextDirect = directNext.has(node.id);
+      const isPreDeep = !isPreDirect && allAnc.has(node.id);
+      const isNextDeep = !isNextDirect && allDesc.has(node.id);
+      const isMastered = fwState.mastered.has(node.id);
+      const hasLab = !!node.topicKey && node.id !== 'n_exam23';
+
+      // Check readiness: all direct prerequisites mastered
+      const preList = getDirectPrereqs(node.id);
+      const allPreReady = preList.every((e) => fwState.mastered.has(e.from));
+
+      let roleClass = 'is-dim';
+      if (isSel) roleClass = 'is-selected';
+      else if (isPreDirect) roleClass = 'is-pre-direct';
+      else if (isNextDirect) roleClass = 'is-next-direct';
+      else if (isPreDeep) roleClass = 'is-pre-deep';
+      else if (isNextDeep) roleClass = 'is-next-deep';
+      else if (spineFilterActive && isNodeInSpine(node)) roleClass = 'is-spine';
+      else if (!spineFilterActive && !sel) roleClass = 'is-normal';
+
+      const statusBadge = isMastered
+        ? '✅ 已掌握'
+        : hasLab
+        ? '⚡ 互动实验室'
+        : allPreReady
+        ? '🟢 可学习'
+        : '📋 基础章节';
+
+      const relationTag = isSel
+        ? '当前焦点'
+        : isPreDirect
+        ? '直接前置'
+        : isNextDirect
+        ? '直接解锁'
+        : isPreDeep
+        ? '底层根基'
+        : isNextDeep
+        ? '远期进阶'
+        : '';
+
+      html += `
+        <g class="fw-node ${roleClass} ${isMastered ? 'is-mastered' : ''} ${hasLab ? 'has-lab' : ''}" data-fw-node="${node.id}" role="button" tabindex="0" aria-label="${node.grade} ${node.title}">
+          <rect x="${nx}" y="${ny}" width="${NODE_W}" height="${NODE_H}" rx="11" class="fw-node-rect"></rect>
+          ${
+            relationTag
+              ? `<rect x="${nx + NODE_W - 60}" y="${ny - 10}" width="56" height="19" rx="9" class="fw-rel-pill"></rect>
+                 <text x="${nx + NODE_W - 32}" y="${ny + 3}" text-anchor="middle" class="fw-rel-text">${relationTag}</text>`
+              : ''
+          }
+          <text x="${nx + 10}" y="${ny + 20}" class="fw-node-grade">${node.grade}</text>
+          <text x="${nx + 10}" y="${ny + 42}" class="fw-node-title">${node.title}</text>
+          <text x="${nx + 10}" y="${ny + 61}" class="fw-node-sub">${statusBadge}</text>
+        </g>
+      `;
+    });
+    html += '</g>';
+
+    svg.innerHTML = html;
+
+    // Bind click & keyboard events on nodes
+    svg.querySelectorAll('[data-fw-node]').forEach((el) => {
+      const selectIt = () => {
+        fwState.selectedId = el.getAttribute('data-fw-node');
+        renderFrameworkAll();
+      };
+      el.addEventListener('click', selectIt);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectIt();
+        }
+      });
+    });
+  }
+
+  function renderFrameworkInspector() {
+    const mount = document.getElementById('fw-inspector-mount');
+    if (!mount) return;
+
+    const node = nodeMap[fwState.selectedId];
+    if (!node) return;
+
+    const preEdges = getDirectPrereqs(node.id);
+    const nextEdges = getDirectUnlocks(node.id);
+    const allAnc = getAllAncestors(node.id);
+    const allDesc = getAllDescendants(node.id);
+    const isMastered = fwState.mastered.has(node.id);
+    const unmasteredPre = preEdges.filter((e) => !fwState.mastered.has(e.from));
+
+    const preHtml = preEdges.length
+      ? preEdges
+          .map((e) => {
+            const fn = nodeMap[e.from];
+            const done = fwState.mastered.has(fn.id);
+            return `
+              <button type="button" class="fw-dep-card is-pre" data-fw-jump="${fn.id}">
+                <div class="fw-dep-head">
+                  <strong>${done ? '✅' : '🧱'} ${fn.grade} · ${fn.title}</strong>
+                  <span class="fw-dep-tag">${fn.topicKey && fn.id !== 'n_exam23' ? '有实验室' : '点击溯源 →'}</span>
+                </div>
+                <div class="fw-dep-why">${e.why}</div>
+              </button>`;
+          })
+          .join('')
+      : '<div class="text-xs opacity-75">🌱 这是整个初中几何体系的<strong>最底层起始基石</strong>，无需其他前置章节！</div>';
+
+    const nextHtml = nextEdges.length
+      ? nextEdges
+          .map((e) => {
+            const tn = nodeMap[e.to];
+            return `
+              <button type="button" class="fw-dep-card is-next" data-fw-jump="${tn.id}">
+                <div class="fw-dep-head">
+                  <strong>🚀 ${tn.grade} · ${tn.title}</strong>
+                  <span class="fw-dep-tag">${tn.topicKey && tn.id !== 'n_exam23' ? '有实验室' : '点击查看 →'}</span>
+                </div>
+                <div class="fw-dep-why">${e.why}</div>
+              </button>`;
+          })
+          .join('')
+      : '<div class="text-xs opacity-75">🏆 这是初中几何的<strong>中考终极压轴出口</strong>，汇集前面所有核心定理与模型！</div>';
+
+    const readyBanner =
+      isMastered
+        ? `<div class="callout-box is-success">✅ 你已将本章标记为<strong>已掌握</strong>！可以点击下方“学完直接解锁”向更高阶板块推进。</div>`
+        : unmasteredPre.length === 0
+        ? `<div class="callout-box is-success">🟢 <strong>前置条件已齐备！</strong>本章的所有直接前置都已点亮，现在最适合攻克本章。</div>`
+        : `<div class="callout-box">💡 <strong>学习顺序建议：</strong>本章直接依赖 <strong>${unmasteredPre.map((e) => nodeMap[e.from].title).join('、')}</strong>（共 ${unmasteredPre.length} 项未勾选掌握），如果卡壳建议先点左侧橙色前置节点回炉！</div>`;
+
+    mount.innerHTML = `
+      <div class="fw-inspector-head">
+        <div>
+          <span class="tag-pill">${node.grade}</span>
+          <h3 class="text-base font-bold mt-1">${node.title}</h3>
+        </div>
+        <button type="button" id="btn-fw-toggle-master" class="action-chip ${isMastered ? 'is-active' : ''}">
+          ${isMastered ? '✅ 已掌握（点击取消）' : '⬜ 标记为已掌握'}
+        </button>
+      </div>
+
+      <p class="text-xs leading-relaxed opacity-90 mb-3">${node.summary}</p>
+
+      <div class="invariant-strip mb-3" style="margin-top:0;">
+        <div class="invariant-kpi">
+          <span class="kpi-label">直接前置</span>
+          <span class="kpi-val">${preEdges.length} 块基石</span>
+        </div>
+        <div class="invariant-kpi">
+          <span class="kpi-label">全部底层根基</span>
+          <span class="kpi-val">${allAnc.size} 章</span>
+        </div>
+        <div class="invariant-kpi">
+          <span class="kpi-label">直接解锁后续</span>
+          <span class="kpi-val">${nextEdges.length} 个板块</span>
+        </div>
+        <div class="invariant-kpi">
+          <span class="kpi-label">总辐射进阶</span>
+          <span class="kpi-val">${allDesc.size} 章</span>
+        </div>
+      </div>
+
+      ${readyBanner}
+
+      ${
+        node.topicKey
+          ? `<div class="mt-3 mb-3">
+               <button type="button" id="btn-fw-open-lab" class="primary-next-btn" style="width:100%;">
+                 ⚡ 一键进入【${node.topicLabel}】动手互动 →
+               </button>
+             </div>`
+          : `<div class="mt-2 mb-3 text-xs opacity-75" style="padding:8px 10px;border-radius:8px;border:1px dashed var(--border);">
+               📌 本章目前为大纲框架节点（尚未单开互动实验室）。你可以先体验其上下游已建成的 7 大互动实验室，或随时告诉我优先把本章也做成互动实验室！
+             </div>`
+      }
+
+      <div class="fw-dep-section">
+        <div class="fw-dep-title is-pre">🧱 它的直接前置基础（必须先稳固谁？）</div>
+        <div class="space-y-2">${preHtml}</div>
+      </div>
+
+      <div class="fw-dep-section">
+        <div class="fw-dep-title is-next">🚀 学完它直接解锁哪些进阶？（为什么必须学好它？）</div>
+        <div class="space-y-2">${nextHtml}</div>
+      </div>
+
+      <div class="fw-dep-section">
+        <div class="fw-dep-title">🔑 本章核心考点速览</div>
+        <ul class="text-xs leading-relaxed space-y-1" style="margin:0;padding-left:18px;">
+          ${node.keyPoints.map((kp) => `<li>${kp}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+
+    document.getElementById('btn-fw-toggle-master')?.addEventListener('click', () => {
+      if (fwState.mastered.has(node.id)) fwState.mastered.delete(node.id);
+      else fwState.mastered.add(node.id);
+      saveMastered(fwState.mastered);
+      renderFrameworkAll();
+    });
+
+    document.getElementById('btn-fw-open-lab')?.addEventListener('click', () => {
+      if (node.topicKey && typeof window.switchGeometryTopic === 'function') {
+        window.switchGeometryTopic(node.topicKey);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    mount.querySelectorAll('[data-fw-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fwState.selectedId = btn.getAttribute('data-fw-jump');
+        renderFrameworkAll();
+      });
+    });
+  }
+
+  function renderFrameworkMatrix() {
+    const tbody = document.getElementById('fw-matrix-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = NODES.map((n) => {
+      const pres = getDirectPrereqs(n.id).map((e) => nodeMap[e.from].title);
+      const nexts = getDirectUnlocks(n.id).map((e) => nodeMap[e.to].title);
+      const isLab = !!n.topicKey && n.id !== 'n_exam23';
+      return `
+        <tr>
+          <td><strong>${n.grade}</strong><br>${n.title}</td>
+          <td>${pres.length ? pres.join('、') : '<em>最底层公理起点</em>'}</td>
+          <td>${nexts.length ? nexts.join('、') : '<em>中考终极压轴出口</em>'}</td>
+          <td>
+            ${
+              isLab
+                ? `<button type="button" class="action-chip" data-fw-table-lab="${n.topicKey}">⚡ 进实验室 →</button>`
+                : `<button type="button" class="action-chip" data-fw-table-focus="${n.id}">🔍 图谱定位</button>`
+            }
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    tbody.querySelectorAll('[data-fw-table-lab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (typeof window.switchGeometryTopic === 'function') {
+          window.switchGeometryTopic(btn.getAttribute('data-fw-table-lab'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+
+    tbody.querySelectorAll('[data-fw-table-focus]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fwState.selectedId = btn.getAttribute('data-fw-table-focus');
+        renderFrameworkAll();
+        document.getElementById('fw-graph-svg')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+  }
+
+  function renderFrameworkAll() {
+    updateOverviewProgress();
+    renderFrameworkGraph();
+    renderFrameworkInspector();
+  }
+
+  function initFrameworkControls() {
+    document.querySelectorAll('.fw-spine-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fwState.spine = btn.getAttribute('data-fw-spine');
+        document.querySelectorAll('.fw-spine-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        // Auto-select a representative node for each spine so the chain lights up immediately
+        if (fwState.spine === 'proof') fwState.selectedId = 'n_sim';
+        else if (fwState.spine === 'calc') fwState.selectedId = 'n_trig';
+        else if (fwState.spine === 'exam') fwState.selectedId = 'n_ext';
+        else if (fwState.spine === 'labs') fwState.selectedId = 'n_rt';
+        renderFrameworkAll();
+      });
+    });
+
+    const deepBtn = document.getElementById('btn-fw-trace-deep');
+    deepBtn?.addEventListener('click', () => {
+      fwState.traceDeep = !fwState.traceDeep;
+      deepBtn.classList.toggle('is-active', fwState.traceDeep);
+      deepBtn.textContent = fwState.traceDeep ? '🔗 整链溯源：开（显示全部祖先/后代）' : '🔗 整链溯源：关（仅看直接上下游）';
+      renderFrameworkAll();
+    });
+
+    document.getElementById('btn-fw-reset-master')?.addEventListener('click', () => {
+      fwState.mastered = new Set(['n_seg']);
+      saveMastered(fwState.mastered);
+      renderFrameworkAll();
+    });
+
+    // Expose quick focus helper
+    window.focusGeometryFrameworkNode = function (nodeId) {
+      if (nodeMap[nodeId]) {
+        fwState.selectedId = nodeId;
+        renderFrameworkAll();
+      }
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initFrameworkControls();
+    renderFrameworkMatrix();
+    renderFrameworkAll();
+    window.addEventListener('themechange', renderFrameworkAll);
+  });
+})();

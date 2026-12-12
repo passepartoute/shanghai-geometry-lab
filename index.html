@@ -1,59 +1,62 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-active-topic="trig">
+<html lang="zh-CN" data-active-topic="overview">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 锐角三角比 · 勾股 · 四边形 · 动点最值 · 圆 · 相似 · 全等七大专题</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖九上《锐角三角比与解直角三角形》、八上《直角三角形与勾股定理》、八下《四边形》、中考压轴《动点最值》、九下《圆》、九上《相似三角形》与七下《全等三角形》七大核心专题深度互动精讲。" />
+  <title>沪教版初中几何互动精讲平台 · 全学段知识依赖全景图 &amp; 七大互动实验室</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，提供六至九年级全学段知识前置依赖全景图谱，以及锐角三角比、勾股、四边形、动点最值、圆、相似、全等七大核心专题深度互动实验室。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="app-shell">
     <!-- Top Multi-Topic Switcher Bar -->
     <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
-      <span class="text-xs font-bold opacity-75">📚 已解锁七大几何核心专题：</span>
-      <button type="button" class="topic-pill-btn is-active" data-topic-switch="trig">
-        ★ 专题 07 · 九上第29章《锐角三角比》（缩放 · 仰俯坡比 · 网格 · 新）
+      <span class="text-xs font-bold opacity-75">📚 知识框架 &amp; 七大互动专题：</span>
+      <button type="button" class="topic-pill-btn is-active" data-topic-switch="overview">
+        🗺️ 00 · 知识依赖全景图（先学谁/靠什么/通往哪 · 新）
+      </button>
+      <button type="button" class="topic-pill-btn" data-topic-switch="trig">
+        专题 07 · 九上第29章《锐角三角比》
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="rt">
-        专题 06 · 八上第22章《直角△与勾股》（弦图 · 中线 · 3D展开）
+        专题 06 · 八上第22章《直角△与勾股》
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="quad">
-        专题 05 · 八下第23章《四边形》（矩菱正 · 中点 · 折纸半角）
+        专题 05 · 八下第23章《四边形》
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="extremum">
-        专题 04 · 中考压轴《动点最值》（将军饮马 · 隐圆 · 胡不归）
+        专题 04 · 中考压轴《动点最值》
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="circle">
-        专题 03 · 九下第31章《圆》（垂径 · 圆周角 · 切线）
+        专题 03 · 九下第31章《圆》
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="similarity">
-        专题 02 · 九上第28章《相似三角形》（比例核心）
+        专题 02 · 九上第28章《相似三角形》
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="congruence">
-        专题 01 · 七下第17章《全等三角形》（推理分水岭）
+        专题 01 · 七下第17章《全等三角形》
       </button>
     </div>
 
     <!-- Dynamic Editorial Header -->
     <header class="page-header">
-      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上核心专题 07</div>
-      <h1 id="page-main-title" class="page-title">锐角三角比与解直角三角形：缩放不变量 · 仰俯坡比方向角 · 破斜为直与网格板斧</h1>
+      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 全学段知识依赖框架</div>
+      <h1 id="page-main-title" class="page-title">沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        九上第 29 章《三角初步》是<strong>连接相似三角形、勾股定理与上海中考 20/21/25 题计算的黄金桥梁</strong>。本实验室用相似缩放不变量画布、单位圆恒等式、仰俯角/坡比/暗礁航线动态模拟、破斜为直作高与网格三板斧，彻底打通三角计算。
+        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>（缺哪块补哪块）与<strong>🟢 后续进阶解锁</strong>（学完通往哪道压轴题），并支持一键直达 7 大互动实验室。
       </p>
 
       <div class="header-bar">
         <button type="button" id="btn-toggle-roadmap" class="action-chip">
-          🗺️ <span id="roadmap-btn-label">展开沪教版四年几何全景地图</span>
+          🗺️ <span id="roadmap-btn-label">展开新旧教材对照 &amp; 四年文字大纲</span>
         </button>
 
         <div class="progress-pill" aria-label="当前专题探索进度">
-          <span>当前专题探索进度</span>
+          <span>当前进度</span>
           <div class="progress-track">
             <div id="learning-progress-bar" class="progress-fill"></div>
           </div>
-          <strong id="learning-progress-text">1 / 9 已探索</strong>
+          <strong id="learning-progress-text">1 / 16 已掌握</strong>
         </div>
       </div>
     </header>
@@ -65,12 +68,12 @@
           <button type="button" class="action-chip is-active" data-roadmap-tab="chapters">📚 六至九年级 13 章几何全景路线</button>
           <button type="button" class="action-chip" data-roadmap-tab="changes">⚡ 新旧沪教版变动避坑 &amp; 全等/相似对比表</button>
         </div>
-        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：九上第 29 章《三角初步》（锐角三角比与解直角三角形）</span>
+        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 · 35 条前置依赖链）</span>
       </div>
 
       <div data-roadmap-pane="chapters">
         <div class="roadmap-grid">
-          <div class="roadmap-col" data-roadmap-grade="6">
+          <div class="roadmap-col is-current" data-roadmap-grade="6">
             <div class="text-xs font-bold mb-1">第一阶 · 六年级（空间直观）</div>
             <div class="text-xs leading-relaxed opacity-90">
               • <strong>六上 第4章《线段与角》</strong>：中点、角平分线、<strong>同角的余角相等</strong><br>
@@ -79,7 +82,7 @@
             </div>
           </div>
 
-          <div class="roadmap-col" data-roadmap-grade="7">
+          <div class="roadmap-col is-current" data-roadmap-grade="7">
             <div class="text-xs font-bold mb-1">第二阶 · 七年级（推理分水岭）</div>
             <div class="text-xs leading-relaxed">
               • <strong>七上 第14章《图形的运动》</strong>：旋转、翻折、中心对称（将军饮马基础！）<br>
@@ -89,7 +92,7 @@
             </div>
           </div>
 
-          <div class="roadmap-col" data-roadmap-grade="8">
+          <div class="roadmap-col is-current" data-roadmap-grade="8">
             <div class="text-xs font-bold mb-1">第三阶 · 八年级（直角与四边形双全！）</div>
             <div class="text-xs leading-relaxed">
               • <strong>✅ 八上 第22章《直角三角形》</strong>：勾股弦图、斜边中线、30°倍长、立体展开<br>
@@ -106,7 +109,7 @@
             <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（中考压轴全通关！）</div>
             <div class="text-xs leading-relaxed">
               • <strong>✅ 九上 第28章《相似三角形》</strong>：A/8/母子/一线三等角相似<br>
-              • <strong>🔥 九上 第29章《三角初步》</strong>：锐角三角比、仰俯坡比、破斜为直与网格<br>
+              • <strong>✅ 九上 第29章《三角初步》</strong>：锐角三角比、仰俯坡比、破斜为直与网格<br>
               • <strong>✅ 九下 第31章《圆》</strong> &amp; <strong>综合压轴《动点最值》</strong><br>
               <div class="chip-row mt-2">
                 <button type="button" class="action-chip" data-topic-switch="trig">专题07：三角比 →</button>
@@ -162,9 +165,71 @@
     </section>
 
     <!-- =====================================================================
-         TOPIC 07 PANE: 九上第 29 章《锐角三角比与解直角三角形》（默认激活）
+         TOPIC 00 PANE: 全学段知识依赖框架与全景图谱（默认激活）
          ===================================================================== -->
-    <div id="topic-pane-trig">
+    <div id="topic-pane-overview">
+      <section class="surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">全局知识图谱 · 16 个核心模块 · 35 条“前置 → 进阶”因果依赖链</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">点击图谱中任意章节，立刻看清它的“前置根基”与“后续解锁”，还能自检掌握进度！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-fw-trace-deep" class="action-chip is-active">🔗 整链溯源：开（显示全部祖先/后代）</button>
+            <button type="button" id="btn-fw-reset-master" class="action-chip">↺ 重置掌握标记</button>
+          </div>
+        </div>
+
+        <div class="chip-row mb-3">
+          <span class="text-xs font-bold opacity-75" style="align-self:center;">主干学习路线滤镜：</span>
+          <button type="button" class="fw-spine-btn is-active" data-fw-spine="all">🌐 全部全景</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="proof">🔍 证明与模型主线（平行→全等→四边形→相似→圆）</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="calc">📏 计算与最值主线（勾股→三角比→坐标→动点最值）</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="exam">🔥 中考压轴溯源（23 / 24 / 25 题）</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="labs">⚡ 仅高亮已建成 7 大互动实验室</button>
+        </div>
+
+        <div class="fw-layout">
+          <div class="fw-graph-card">
+            <div class="fw-graph-scroll">
+              <svg id="fw-graph-svg" viewBox="0 0 960 560" role="img" aria-label="沪教版初中几何知识依赖全景图谱"></svg>
+            </div>
+            <div class="fw-legend">
+              <span class="fw-legend-item"><span class="fw-dot is-sel"></span>当前选中节点</span>
+              <span class="fw-legend-item"><span class="fw-dot is-pre"></span>前置基础（实线=直接依赖 / 虚线=底层根基）</span>
+              <span class="fw-legend-item"><span class="fw-dot is-next"></span>后续进阶（实线=直接解锁 / 虚线=远期辐射）</span>
+              <span class="fw-legend-item">👆 手机端可左右滑动查看完整五年阶梯</span>
+            </div>
+          </div>
+
+          <aside id="fw-inspector-mount" class="fw-inspector-card" aria-live="polite"></aside>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📋 全学段 16 大模块“前置基础 ↔ 后续解锁”文字速查总表（支持一键跳转实验室）</summary>
+            <div class="drawer-body" style="overflow-x:auto;">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>年级与章节</th>
+                    <th>直接前置基础（靠谁打底）</th>
+                    <th>直接解锁进阶（通往哪里）</th>
+                    <th>快捷操作</th>
+                  </tr>
+                </thead>
+                <tbody id="fw-matrix-tbody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 07 PANE: 九上第 29 章《锐角三角比与解直角三角形》
+         ===================================================================== -->
+    <div id="topic-pane-trig" class="hidden">
       <nav id="trig-stage-nav" class="stage-tabs" aria-label="锐角三角比四关导航">
         <button type="button" class="trig-stage-tab is-active" data-trig-stage="trig-stage-1">① 缩放不变量 · 30°/45°/60° 磁吸 &amp; 非直角反例</button>
         <button type="button" class="trig-stage-tab" data-trig-stage="trig-stage-2">② 三大实战建模：仰俯角测高 · 坡比 i · 航海暗礁</button>
@@ -2120,5 +2185,6 @@
   <script src="./quadrilateral.js"></script>
   <script src="./right-triangle.js"></script>
   <script src="./trig.js"></script>
+  <script src="./framework.js"></script>
 </body>
 </html>
