@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-active-topic="quad">
+<html lang="zh-CN" data-active-topic="rt">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 四边形 · 动点最值 · 圆 · 相似 · 全等五大核心专题</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖八下《四边形》、中考压轴《动点最值》、九下《圆》、九上《相似三角形》与七下《全等三角形》五大专题深度互动精讲。" />
+  <title>沪教版初中几何互动精讲平台 · 勾股与直角△ · 四边形 · 动点最值 · 圆 · 相似 · 全等六大专题</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖八上《直角三角形与勾股定理》、八下《四边形》、中考压轴《动点最值》、九下《圆》、九上《相似三角形》与七下《全等三角形》六大核心专题深度互动精讲。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="app-shell">
     <!-- Top Multi-Topic Switcher Bar -->
     <div class="topic-bar" role="navigation" aria-label="沪教版几何专题切换">
-      <span class="text-xs font-bold opacity-75">📚 已解锁五大几何核心专题：</span>
-      <button type="button" class="topic-pill-btn is-active" data-topic-switch="quad">
-        ★ 专题 05 · 八下第23章《四边形》（矩菱正 · 中点 · 折纸半角 · 新）
+      <span class="text-xs font-bold opacity-75">📚 已解锁六大几何核心专题：</span>
+      <button type="button" class="topic-pill-btn is-active" data-topic-switch="rt">
+        ★ 专题 06 · 八上第22章《直角△与勾股》（弦图 · 中线 · 3D展开 · 新）
+      </button>
+      <button type="button" class="topic-pill-btn" data-topic-switch="quad">
+        专题 05 · 八下第23章《四边形》（矩菱正 · 中点 · 折纸半角）
       </button>
       <button type="button" class="topic-pill-btn" data-topic-switch="extremum">
         专题 04 · 中考压轴《动点最值》（将军饮马 · 隐圆 · 胡不归）
@@ -31,10 +34,10 @@
 
     <!-- Dynamic Editorial Header -->
     <header class="page-header">
-      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 八下核心专题 05</div>
-      <h1 id="page-main-title" class="page-title">四边形：矩菱正变形判定 · 中点四边形不变量 · 折纸与 45° 半角模型</h1>
+      <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 八上核心专题 06</div>
+      <h1 id="page-main-title" class="page-title">直角三角形与勾股定理：弦图拼接 · 斜边中线 · 30° 倍长与立体展开</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        八下第 23 章《四边形》是<strong>上海中考 23 题几何证明与填空压轴的绝对常客</strong>。本实验室用边角磁吸变形器、等腰梯形反例打假、任意四边形中点不变量、0%–100% 矩形折纸与正方形 45° 半角旋转拼接，把全章难点掰开揉碎讲透。
+        八上第 22 章《直角三角形》是<strong>初中几何计算的终极地基</strong>（直接支撑四边形、圆、三角比与动点压轴）。本实验室用 0%–100% 赵爽弦图重排、双解反例避坑、斜边中线磁吸与 3D→2D 蚂蚁爬行展开，把抽象公式变成一眼看穿的动态直觉。
       </p>
 
       <div class="header-bar">
@@ -59,7 +62,7 @@
           <button type="button" class="action-chip is-active" data-roadmap-tab="chapters">📚 六至九年级 13 章几何全景路线</button>
           <button type="button" class="action-chip" data-roadmap-tab="changes">⚡ 新旧沪教版变动避坑 &amp; 全等/相似对比表</button>
         </div>
-        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：八下第 23 章《四边形》（特殊平行四边形与中位线核心板块）</span>
+        <span id="roadmap-current-loc" class="text-xs opacity-75">当前坐标：八上第 22 章《直角三角形》（勾股定理与黄金性质核心底座）</span>
       </div>
 
       <div data-roadmap-pane="chapters">
@@ -84,12 +87,15 @@
           </div>
 
           <div class="roadmap-col is-current" data-roadmap-grade="8">
-            <div class="text-xs font-bold mb-1">★ 第三阶 · 八年级（直角与四边形）</div>
+            <div class="text-xs font-bold mb-1">★ 第三阶 · 八年级（直角与四边形双全！）</div>
             <div class="text-xs leading-relaxed">
-              • <strong>八上 第22章《直角三角形》</strong>：斜边中线、HL、角平分线、勾股定理<br>
-              • <strong>🔥 八下 第23章《四边形》</strong>：平行四边形、中位线、矩菱正、折纸半角<br>
+              • <strong>🔥 八上 第22章《直角三角形》</strong>：勾股弦图、斜边中线、30°倍长、立体展开<br>
+              • <strong>✅ 八下 第23章《四边形》</strong>：平行四边形、中位线、矩菱正、折纸半角<br>
               • <strong>八下 第24章《平面直角坐标系》</strong>：距离与中点公式<br>
-              <button type="button" class="action-chip mt-2" data-topic-switch="quad">进入【专题05：四边形】→</button>
+              <div class="chip-row mt-2">
+                <button type="button" class="action-chip" data-topic-switch="rt">专题06：勾股 →</button>
+                <button type="button" class="action-chip" data-topic-switch="quad">专题05：四边形 →</button>
+              </div>
             </div>
           </div>
 
@@ -112,8 +118,8 @@
       <div data-roadmap-pane="changes" class="hidden mt-3 space-y-2">
         <div class="callout-box">
           <strong>📌 2024—2026 新版沪教版（33章）vs 旧版（28章）刷题避坑提示：</strong><br>
-          1. <strong>几何推理大幅前置</strong>：新版在<strong>七下第16章</strong>即单设《命题与证明》，等腰三角形与中垂线同步前置至七下第18章。<br>
-          2. <strong>八下《四边形》承上启下</strong>：用七下平行线与全等推导矩/菱/正判定，用三角形中位线打通中点四边形，再用折纸与 45° 半角直通九年级相似与动点压轴。
+          1. <strong>直角三角形单独成章</strong>：新版把旧版分散在《几何证明》中的斜边中线、30°直角边、HL、角平分线与勾股定理整合为<strong>八上第22章《直角三角形》</strong>。<br>
+          2. <strong>七八九年级全线贯通</strong>：目前平台已覆盖七下（全等）、八上（勾股直角）、八下（四边形）、九上（相似）、九下（圆）与中考压轴（动点最值）全部六大主力板块！
         </div>
         <div style="overflow-x:auto;">
           <table class="compare-table">
@@ -152,9 +158,277 @@
     </section>
 
     <!-- =====================================================================
-         TOPIC 05 PANE: 八下第 23 章《四边形》（默认激活）
+         TOPIC 06 PANE: 八上第 22 章《直角三角形与勾股定理》（默认激活）
          ===================================================================== -->
-    <div id="topic-pane-quad">
+    <div id="topic-pane-rt">
+      <nav id="rt-stage-nav" class="stage-tabs" aria-label="直角三角形与勾股四关导航">
+        <button type="button" class="rt-stage-tab is-active" data-rt-stage="rt-stage-1">① 勾股弦图重排 (0%–100%) &amp; 逆定理 / 双解陷阱</button>
+        <button type="button" class="rt-stage-tab" data-rt-stage="rt-stage-2">② 两大黄金性质：斜边中线磁吸 &amp; 30° 倍长拼等边</button>
+        <button type="button" class="rt-stage-tab" data-rt-stage="rt-stage-3">③ 3D→2D 立体展开：长方体 &amp; 圆柱蚂蚁爬行最短路径</button>
+        <button type="button" class="rt-stage-tab" data-rt-stage="rt-stage-4">④ 直角△与勾股破题诊所（5道高频母题）</button>
+      </nav>
+
+      <!-- RT STAGE 1 -->
+      <section id="rt-stage-1" class="rt-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 几何变换可视化（刚体平移证勾股）+ 反例/双解探索</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">亲手平移 4 个全等直角△：肉眼见证 c² 拆成 a²+b²，一举扫清“3、4 求第三边”双解坑！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="rt1-mode-btn is-active" data-rt1="puzzle">🧩 勾股拼图平移证明 (0%–100%)</button>
+            <button type="button" class="rt1-mode-btn" data-rt1="converse">⚖️ 勾股逆定理（锐→直→钝）</button>
+            <button type="button" class="rt1-mode-btn" data-rt1="dual">⚠️ 无图双解坑（3 和 4 求第三边）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-rt1" aria-label="勾股定理平移证明与逆定理互动实验画布"></canvas>
+            </div>
+            <div id="rt1-invariants" class="invariant-strip"></div>
+            <div id="rt1-snap-badge" class="snap-badge is-idle">🧲 拖动“弦图平移”滑块从 0% 到 100%，亲眼看 c² 变成 a² + b²！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="rt1-pane-puzzle">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-rt1-play" class="action-chip is-active">▶ 一键演示平移重排 (c² ↔ a²+b²)</button>
+                <button type="button" id="btn-rt1-reset" class="action-chip">↺ 重置 3-4-5 标准态</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>🧩 4 个直角△刚体平移进度（0% 中心 c² → 100% 重组 a²+b²）</span>
+                  <span id="rt1-shift-val" class="slider-val">0% (c²)</span>
+                </div>
+                <input id="rt1-shift" type="range" min="0" max="100" step="1" value="0" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节直角边 a（靠近 3.0 磁吸）</span>
+                  <span id="rt1-a-val" class="slider-val">a = 3.0</span>
+                </div>
+                <input id="rt1-a" type="range" min="2.0" max="5.2" step="0.1" value="3.0" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节直角边 b（靠近 4.0 磁吸）</span>
+                  <span id="rt1-b-val" class="slider-val">b = 4.0</span>
+                </div>
+                <input id="rt1-b" type="range" min="2.4" max="5.4" step="0.1" value="4.0" />
+              </div>
+            </div>
+
+            <div id="rt1-pane-converse" class="hidden">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-rt1-conv-90" class="action-chip is-active">📐 一键磁吸 90° 直角态 (c = 5)</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>固定 a = 3, b = 4，旋转夹角 ∠C（±2.5° 自动磁吸 90°！）</span>
+                  <span id="rt1-conv-val" class="slider-val">90° (磁吸直角!)</span>
+                </div>
+                <input id="rt1-conv-ang" type="range" min="36" max="144" step="1" value="90" />
+              </div>
+            </div>
+
+            <div id="rt1-pane-dual" class="hidden">
+              <div class="text-xs font-semibold mb-2">题目未指明谁是斜边！点击切换“4”的两种可能身份：</div>
+              <div class="chip-row">
+                <button type="button" id="btn-rt1-dual-leg" class="action-chip">① 4 当直角边 ⇒ 第三边（斜边）= 5</button>
+                <button type="button" id="btn-rt1-dual-hyp" class="action-chip is-active">② 4 当斜边 ⇒ 第三边 = √7 ≈ 2.65！</button>
+              </div>
+            </div>
+
+            <div id="rt1-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs opacity-75">已掌握勾股面积重排与双解？</span>
+              <button type="button" class="primary-next-btn" data-goto-rt-stage="rt-stage-2">下一关：斜边中线 &amp; 30° 倍长 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 上海必背 5 组经典勾股数 &amp; 常见倍数变式</summary>
+            <div class="drawer-body">
+              <p class="mb-1.5">• <strong>核心勾股数</strong>：<code>3-4-5</code>（倍数 <code>6-8-10</code>、<code>9-12-15</code>）、<code>5-12-13</code>、<code>7-24-25</code>、<code>8-15-17</code>、<code>9-40-41</code>。</p>
+              <p>• <strong>无图双解口诀</strong>：只要看到“直角三角形两边为 m、n（m &lt; n）求第三边”，立刻检验 n 是否能当斜边——一定有 <strong><code>√(m²+n²)</code> 和 <code>√(n²-m²)</code></strong> 两个答案！</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 等面积法证勾股 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="rt1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- RT STAGE 2 -->
+      <section id="rt-stage-2" class="rt-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 八上 22.1 两大黄金性质（不变量磁吸 + 轴对称倍长拼接）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">斜边中线为什么等于斜边一半？30° 对边为什么恰好砍半？亲手拖出来看！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="rt2-mode-btn is-active" data-rt2="median">⚡ 斜边上的中线 = ½斜边</button>
+            <button type="button" class="rt2-mode-btn" data-rt2="deg30">🔺 30° 对边 = ½斜边（倍长拼等边）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-rt2" aria-label="直角三角形斜边中线与30度角性质互动实验画布"></canvas>
+            </div>
+            <div id="rt2-invariants" class="invariant-strip"></div>
+            <div id="rt2-snap-badge" class="snap-badge is-idle">🧲 拖动斜边上的点 D 靠近中点 M 自动磁吸！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div id="rt2-pane-median">
+              <div class="text-xs font-semibold mb-2">👆 画布里 <strong>C（半圆上）和 D（斜边上）</strong>均可自由拖拽！试试把 D 拖向中点 M：</div>
+              <div class="chip-row">
+                <button type="button" id="btn-rt2-snap-mid" class="action-chip is-active">🧲 一键磁吸中点 M (CM=5)</button>
+                <button type="button" id="btn-rt2-med-reset" class="action-chip">↺ 重置图形</button>
+              </div>
+            </div>
+
+            <div id="rt2-pane-deg30" class="hidden">
+              <div class="chip-row mb-2">
+                <button type="button" id="btn-rt2-flip-play" class="action-chip is-active">▶ 一键沿 AC 翻折倍长拼等边</button>
+                <button type="button" id="btn-rt2-30-reset" class="action-chip">↺ 重置 30° 标准态</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>🪞 沿直角边 AC 轴对称翻折进度（0% → 100% 拼出 △ABD）</span>
+                  <span id="rt2-flip-val" class="slider-val">100%</span>
+                </div>
+                <input id="rt2-flip" type="range" min="0" max="100" step="1" value="100" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>调节锐角 ∠A（±2.2° 自动磁吸 30° 拼出 60° 等边三角形！）</span>
+                  <span id="rt2-anga-val" class="slider-val">30° (磁吸!)</span>
+                </div>
+                <input id="rt2-anga" type="range" min="18" max="66" step="1" value="30" />
+              </div>
+            </div>
+
+            <div id="rt2-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-rt-stage="rt-stage-1">← 返回第一关</button>
+              <button type="button" class="primary-next-btn" data-goto-rt-stage="rt-stage-3">下一关：3D→2D 蚂蚁爬行展开 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 范希尔抽屉 ① · 直角三角形常用“遇中点 / 遇 30°”辅助线速查</summary>
+            <div class="drawer-body">
+              <p class="mb-1.5">• <strong>见直角 + 斜边中点</strong> ⇒ 立刻连斜边中线，拆成两个等腰三角形（与九下“直径所对 90° 圆周角”完全同源！）。</p>
+              <p>• <strong>见 30° / 45° / 60° 特殊角</strong> ⇒ 遇斜三角形作垂线切出直角三角形，秒用 <code>1 : √3 : 2</code> 或 <code>1 : 1 : √2</code> 边长比！</p>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 30° 对边等于斜边一半 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="rt2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- RT STAGE 3 -->
+      <section id="rt-stage-3" class="rt-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 空间直观 × 勾股最短路径（0%–100% 立体摊平动画）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">蚂蚁爬行最短路径实验室：亲手把 3D 盒子和圆柱摊平，3 种展开大 PK！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="rt3-mode-btn is-active" data-rt3="box">📦 长方体表面爬行 (4×3×2)</button>
+            <button type="button" class="rt3-mode-btn" data-rt3="cyl">🥫 圆柱侧面爬行（半周长陷阱！）</button>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame">
+              <canvas id="canvas-rt3" aria-label="长方体与圆柱3D展开蚂蚁爬行最短路径画布"></canvas>
+            </div>
+            <div id="rt3-invariants" class="invariant-strip"></div>
+            <div id="rt3-snap-badge" class="snap-badge is-idle">🧲 拖动“3D摊平进度”至 100%，看折线/螺旋线瞬间拉直成对角线！</div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" id="btn-rt3-unfold-play" class="action-chip is-active">▶ 一键 3D → 2D 摊平展开</button>
+              <button type="button" id="btn-rt3-reset" class="action-chip">↺ 重置图形</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>📦 3D 立体 → 2D 平面摊平进度</span>
+                <span id="rt3-unfold-val" class="slider-val">100% (2D 摊平!)</span>
+              </div>
+              <input id="rt3-unfold" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+
+            <div id="rt3-pane-box">
+              <div class="text-xs font-semibold mb-1.5">切换长方体（4×3×2）的 3 种不同展开方式，PK 最短距离：</div>
+              <div class="chip-row">
+                <button type="button" class="rt3-net-btn is-active" data-net="top">🏆 方案② 前+上 (√41 最短!)</button>
+                <button type="button" class="rt3-net-btn" data-net="left">方案③ 左+上 (√45)</button>
+                <button type="button" class="rt3-net-btn" data-net="side">方案① 前+右 (√53)</button>
+              </div>
+            </div>
+
+            <div id="rt3-pane-cyl" class="hidden">
+              <div class="text-xs font-semibold mb-1.5">圆柱底面周长 C = 8，高 h = 3，切换终点位置对比“半周长 vs 整周长”：</div>
+              <div class="chip-row">
+                <button type="button" id="btn-rt3-cyl-half" class="action-chip is-active">① 爬到对面顶部（半周长 4 ⇒ 5）</button>
+                <button type="button" id="btn-rt3-cyl-full" class="action-chip">② 绕整圈回正上方（整周长 8 ⇒ √73）</button>
+              </div>
+            </div>
+
+            <div id="rt3-insight-box" class="callout-box"></div>
+
+            <div class="flex justify-between items-center pt-2">
+              <button type="button" class="action-chip" data-goto-rt-stage="rt-stage-2">← 返回第二关</button>
+              <button type="button" class="primary-next-btn" data-goto-rt-stage="rt-stage-4">进入第四关：5 道勾股高频母题诊所 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 长方体最短展开证明 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="rt3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- RT STAGE 4 -->
+      <section id="rt-stage-4" class="rt-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 无图双解 · 斜边中线 · 30° 连环砍半 · 立体展开实战</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">直角三角形与勾股破题诊所：点击右上角 3 级脚手架逐级通关！</h2>
+          </div>
+          <span id="rt-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="rt-clinic-pills" class="chip-row mb-3"></div>
+        <div id="rt-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 05 PANE: 八下第 23 章《四边形》（一键随时切换）
+         ===================================================================== -->
+    <div id="topic-pane-quad" class="hidden">
       <nav id="quad-stage-nav" class="stage-tabs" aria-label="四边形四关导航">
         <button type="button" class="quad-stage-tab is-active" data-quad-stage="quad-stage-1">① 矩菱正变形判定 &amp; 等腰梯形反例打假</button>
         <button type="button" class="quad-stage-tab" data-quad-stage="quad-stage-2">② 中点四边形（瓦里尼翁）万能不变量</button>
@@ -1515,5 +1789,6 @@
   <script src="./circle.js"></script>
   <script src="./extremum.js"></script>
   <script src="./quadrilateral.js"></script>
+  <script src="./right-triangle.js"></script>
 </body>
 </html>

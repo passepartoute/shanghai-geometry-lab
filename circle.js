@@ -341,7 +341,7 @@
   }
 
   // =========================================================================
-  // Global 5-Topic Switcher (专题05 四边形 / 专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
+  // Global 6-Topic Switcher (专题06 勾股与直角△ / 专题05 四边形 / 专题04 动点最值 / 专题03 圆 / 专题02 相似 / 专题01 全等)
   // =========================================================================
   window.switchGeometryTopic = function (topic) {
     document.documentElement.setAttribute('data-active-topic', topic);
@@ -351,6 +351,7 @@
       }
     });
 
+    const paneRt = document.getElementById('topic-pane-rt');
     const paneQuad = document.getElementById('topic-pane-quad');
     const paneExt = document.getElementById('topic-pane-extremum');
     const paneCir = document.getElementById('topic-pane-circle');
@@ -366,18 +367,28 @@
       col.classList.toggle(
         'is-current',
         (topic === 'congruence' && g === '7') ||
-          (topic === 'quad' && g === '8') ||
+          ((topic === 'quad' || topic === 'rt') && g === '8') ||
           ((topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
+    paneRt?.classList.toggle('hidden', topic !== 'rt');
     paneQuad?.classList.toggle('hidden', topic !== 'quad');
     paneExt?.classList.toggle('hidden', topic !== 'extremum');
     paneCir?.classList.toggle('hidden', topic !== 'circle');
     paneSim?.classList.toggle('hidden', topic !== 'similarity');
     paneCong?.classList.toggle('hidden', topic !== 'congruence');
 
-    if (topic === 'quad') {
+    if (topic === 'rt') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 八上核心专题 06';
+      if (titleEl) titleEl.textContent = '直角三角形与勾股定理：弦图拼接 · 斜边中线 · 30° 倍长与立体展开';
+      if (subEl) {
+        subEl.innerHTML =
+          '八上第 22 章《直角三角形》是<strong>初中几何计算的终极地基</strong>（直接支撑四边形、圆、三角比与动点压轴）。本实验室用 0%–100% 赵爽弦图重排、双解反例避坑、斜边中线磁吸与 3D→2D 蚂蚁爬行展开，把抽象公式变成一眼看穿的动态直觉。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：八上第 22 章《直角三角形》（勾股定理与黄金性质核心底座）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'quad') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 八下核心专题 05';
       if (titleEl) titleEl.textContent = '四边形：矩菱正变形判定 · 中点四边形不变量 · 折纸与 45° 半角模型';
       if (subEl) {
