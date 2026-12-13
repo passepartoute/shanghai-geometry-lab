@@ -309,7 +309,7 @@ code {
 
 @media (min-width: 820px) {
   .lab-layout {
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -321,11 +321,13 @@ code {
   padding: 10px;
   position: relative;
   min-width: 0;
+  overflow: hidden;
 }
 
 .canvas-frame canvas {
   display: block;
   width: 100%;
+  max-width: 100%;
   touch-action: none;
 }
 

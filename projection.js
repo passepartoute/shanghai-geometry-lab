@@ -55,18 +55,18 @@
     };
   }
 
-  function setupCanvas(canvas, aspect = 0.62) {
+  function setupCanvas(canvas, logicalHeight = 340) {
     if (!canvas) return null;
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     canvas.style.width = '100%';
+    canvas.style.height = `${logicalHeight}px`;
     const rect = canvas.getBoundingClientRect();
     const parent = canvas.parentElement;
-    const w = Math.max(260, Math.floor(rect.width || (parent ? parent.clientWidth - 20 : 600) || 600));
-    const h = Math.max(240, Math.round(w * aspect));
-    canvas.style.height = `${h}px`;
-    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+    const w = Math.max(260, Math.floor(rect.width || (parent ? parent.clientWidth - 20 : 540) || 540));
+    const h = logicalHeight;
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
     }
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -156,7 +156,7 @@
 
   function drawProjStage1() {
     const canvas = byId('canvas-proj1');
-    const frame = setupCanvas(canvas, 0.58);
+    const frame = setupCanvas(canvas, 340);
     if (!frame) return;
     const { ctx, w, h } = frame;
     const pal = palette();
@@ -959,7 +959,7 @@
 
   function drawProjStage2() {
     const canvas = byId('canvas-proj2');
-    const frame = setupCanvas(canvas, 0.58);
+    const frame = setupCanvas(canvas, 350);
     if (!frame) return;
     const { ctx, w, h } = frame;
     const pal = palette();
@@ -1309,7 +1309,7 @@
 
   function drawProjStage3() {
     const canvas = byId('canvas-proj3');
-    const frame = setupCanvas(canvas, 0.56);
+    const frame = setupCanvas(canvas, 340);
     if (!frame) return;
     const { ctx, w, h } = frame;
     const pal = palette();
