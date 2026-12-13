@@ -30,7 +30,8 @@
       grade: '六上 第4章',
       title: '线段与角',
       shortSub: '中点 · 余补角 · 最短',
-      topicKey: null,
+      topicKey: 'seg',
+      topicLabel: '专题 12 · 线段与角实验室',
       spines: ['proof', 'calc', 'exam'],
       summary: '整个初中几何的“字母表”：基本事实（两点之间线段最短）、中点、角平分线以及极其高频的“同角或等角的余角/补角相等”。',
       keyPoints: [
@@ -47,7 +48,8 @@
       grade: '六下 第6章',
       title: '圆与扇形',
       shortSub: '弧长 · 扇形面积',
-      topicKey: null,
+      topicKey: 'sec',
+      topicLabel: '专题 13 · 圆扇形与旋转体实验室',
       spines: ['calc'],
       summary: '圆的度量启蒙：建立圆周长、弧长、扇形面积与割补法求阴影面积的空间度量直觉。',
       keyPoints: [
@@ -63,7 +65,8 @@
       grade: '六下 第8章',
       title: '圆柱与圆锥',
       shortSub: '侧面展开 · 3D→2D',
-      topicKey: null,
+      topicKey: 'sec',
+      topicLabel: '专题 13 · 圆扇形与旋转体实验室',
       spines: ['calc'],
       summary: '建立立体表面与平面展开图的转化思维，直接为八上“蚂蚁爬行最短路径”与九上“三视图”打下空间直观。',
       keyPoints: [
@@ -81,7 +84,8 @@
       grade: '七下 第16章',
       title: '相交与平行线',
       shortSub: '三线八角 · ∵/∴证明',
-      topicKey: null,
+      topicKey: 'para',
+      topicLabel: '专题 11 · 相交线与平行线实验室',
       spines: ['proof', 'exam'],
       summary: '新版沪教版将《命题与证明》前置到此章：学会规范书写 ∵/∴ 因果证明，掌握同位角/内错角/同旁内角倒角引擎。',
       keyPoints: [
@@ -381,7 +385,7 @@
   }
 
   const fwState = {
-    selectedId: 'n_trans',
+    selectedId: 'n_para',
     spine: 'all', // 'all' | 'proof' | 'calc' | 'exam' | 'labs'
     traceDeep: true, // true = highlight full ancestor/descendant chain; false = direct neighbors only
     mastered: loadMastered()

@@ -357,6 +357,9 @@
     if (quickSel && quickSel.value !== topic) quickSel.value = topic;
 
     const paneOverview = document.getElementById('topic-pane-overview');
+    const paneSec = document.getElementById('topic-pane-sec');
+    const paneSeg = document.getElementById('topic-pane-seg');
+    const panePara = document.getElementById('topic-pane-para');
     const paneCoord = document.getElementById('topic-pane-coord');
     const paneMotion = document.getElementById('topic-pane-motion');
     const paneIso = document.getElementById('topic-pane-iso');
@@ -377,13 +380,17 @@
       col.classList.toggle(
         'is-current',
         topic === 'overview' ||
-          ((topic === 'congruence' || topic === 'iso' || topic === 'motion') && g === '7') ||
+          ((topic === 'seg' || topic === 'sec') && g === '6') ||
+          ((topic === 'congruence' || topic === 'iso' || topic === 'motion' || topic === 'para') && g === '7') ||
           ((topic === 'quad' || topic === 'rt' || topic === 'coord') && g === '8') ||
           ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
       );
     });
 
     paneOverview?.classList.toggle('hidden', topic !== 'overview');
+    paneSec?.classList.toggle('hidden', topic !== 'sec');
+    paneSeg?.classList.toggle('hidden', topic !== 'seg');
+    panePara?.classList.toggle('hidden', topic !== 'para');
     paneCoord?.classList.toggle('hidden', topic !== 'coord');
     paneMotion?.classList.toggle('hidden', topic !== 'motion');
     paneIso?.classList.toggle('hidden', topic !== 'iso');
@@ -400,9 +407,36 @@
       if (titleEl) titleEl.textContent = '沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！';
       if (subEl) {
         subEl.innerHTML =
-          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 10 大互动实验室。';
+          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 13 大互动实验室（六/七/八年级 100% 全通关！）。';
       }
       if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 · 35 条前置依赖链）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'sec') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 六下核心专题 13';
+      if (titleEl) titleEl.textContent = '圆扇形与圆柱圆锥度量：S=½lr 曲边直觉 · 割补容斥阴影 · 圆锥 0%–100% 卷折';
+      if (subEl) {
+        subEl.innerHTML =
+          '合并覆盖新版<strong>六下第 6 章《圆与扇形》与第 8 章《圆柱与圆锥》</strong>！用曲边三角形切片、割补平移与容斥“橄榄叶”拼图、以及 0%–100% 圆锥卷折咬合动画，把弧长面积与旋转体展开一次打通。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：六下第 6 & 8 章《圆与扇形 · 圆柱与圆锥》';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'seg') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 六上基石专题 12';
+      if (titleEl) titleEl.textContent = '线段与角：双中点/双角平分线不变量 · 同角余角相等 · 钟表夹角与度分秒';
+      if (subEl) {
+        subEl.innerHTML =
+          '六上第 4 章《线段与角》是<strong>整个初中几何体系的最底层基石</strong>！拖动动点见证双中点 <code>MN=½AB</code> 与双角平分线 <code>∠MON=½∠AOB</code> 神奇不变量，用双直角三角尺彻底吃透“同角的余角相等”与钟表夹角。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：六上第 4 章《线段与角》（初中几何最底层起点）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'para') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 七下核心专题 11';
+      if (titleEl) titleEl.textContent = '相交线与平行线：三线八角磁吸打假 · 猪蹄/铅笔头拐点 · 命题与反例';
+      if (subEl) {
+        subEl.innerHTML =
+          '七下第 16 章《相交线与平行线》是<strong>初中演绎证明（∵/∴）的真正起跑线</strong>！通过不平行反例根治“见同位角就相等”，自由拖动拐点体验“逢拐点作平行线”，并交互检验互逆命题真假。';
+      }
+      if (locEl) locEl.textContent = '当前坐标：七下第 16 章《相交线与平行线》（演绎证明起点）';
       window.dispatchEvent(new Event('themechange'));
     } else if (topic === 'coord') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 八下核心专题 10';
