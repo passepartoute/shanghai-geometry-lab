@@ -633,6 +633,7 @@
     {
       title: '母题 1 · 无图直线双解陷阱',
       tag: '分类讨论 · 直线 vs 线段',
+      noDiagram: true,
       prompt: '已知点 A、B、C 在同一条直线上，若 AB = 10 cm，BC = 4 cm，则线段 AC 的长度是（  ）',
       hint1: '📌 条件高亮：题目说的是“直线”且未给图，点 C 可能在 B 的左侧或右侧！',
       hint2: '🧠 联想两张图：C 在线段 AB 上 ⇒ 相减；C 在 AB 延长线上 ⇒ 相加！',
@@ -644,6 +645,18 @@
     {
       title: '母题 2 · 双中点模型秒杀',
       tag: '中点不变量',
+      svg: `<svg viewBox="0 0 340 96" style="width:100%;max-width:360px;height:auto;">
+        <line x1="22" y1="50" x2="318" y2="50" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="40" y1="50" x2="196" y2="50" stroke="#3b82f6" stroke-width="4"/>
+        <line x1="168" y1="50" x2="246" y2="50" stroke="#e11d48" stroke-width="4"/>
+        <circle cx="40" cy="50" r="4.5" fill="#3b82f6"/><text x="40" y="72" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">A</text>
+        <circle cx="168" cy="50" r="4.5" fill="#e11d48"/><text x="168" y="34" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">M(AC中点)</text>
+        <circle cx="196" cy="50" r="4.5" fill="#3b82f6"/><text x="196" y="72" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">B</text>
+        <circle cx="246" cy="50" r="4.5" fill="#e11d48"/><text x="246" y="34" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">N(BC中点)</text>
+        <circle cx="296" cy="50" r="4.5" fill="#10b981"/><text x="296" y="72" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">C</text>
+        <text x="118" y="88" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">AB = 12</text>
+        <text x="207" y="18" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">MN = ?</text>
+      </svg>`,
       prompt: '点 C 在线段 AB 的延长线上，已知 AB = 12，M、N 分别是 AC、BC 的中点，则 MN 的长为（  ）',
       hint1: '📌 条件高亮：不管点 C 在 AB 内部还是延长线上，MN 与 C 的具体位置无关！',
       hint2: '🧠 联想公式：MN = MC − NC = ½AC − ½BC = ½(AC − BC)！',
@@ -655,6 +668,17 @@
     {
       title: '母题 3 · 度分秒 60 进制防错',
       tag: '角度换算 · 60进制',
+      svg: `<svg viewBox="0 0 320 112" style="width:100%;max-width:340px;height:auto;">
+        <line x1="70" y1="92" x2="210" y2="92" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="70" y1="92" x2="70" y2="16" stroke="#64748b" stroke-width="2.5"/>
+        <rect x="70" y="80" width="12" height="12" fill="none" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="70" y1="92" x2="178" y2="26" stroke="#3b82f6" stroke-width="2.8"/>
+        <path d="M 118 92 A 48 48 0 0 0 111 67" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+        <path d="M 102 72 A 38 38 0 0 0 70 54" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+        <text x="166" y="80" fill="#f59e0b" font-size="12" font-weight="700">36°24'</text>
+        <text x="95" y="42" fill="#e11d48" font-size="12" font-weight="700">余角 = ?</text>
+        <text x="250" y="58" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">1° = 60'</text>
+      </svg>`,
       prompt: '将 25.5° 化成度、分的形式，以及计算 90° − 36°24\' 的结果分别是（  ）',
       hint1: '📌 条件高亮：1° = 60\'（不是 100\'！），借 1° 过来变成 60\' 再减！',
       hint2: '🧠 联想换算：0.5° = 0.5 × 60\' = 30\'；89°60\' − 36°24\' = 53°36\'！',
@@ -666,6 +690,19 @@
     {
       title: '母题 4 · 钟表 8:30 夹角（经典防错）',
       tag: '钟表问题',
+      svg: `<svg viewBox="0 0 240 140" style="width:100%;max-width:260px;height:auto;">
+        <circle cx="120" cy="70" r="56" fill="rgba(59,130,246,0.08)" stroke="#64748b" stroke-width="2.4"/>
+        <text x="120" y="28" fill="#64748b" font-size="12" font-weight="700" text-anchor="middle">12</text>
+        <text x="164" y="74" fill="#64748b" font-size="12" font-weight="700" text-anchor="middle">3</text>
+        <text x="120" y="121" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">6</text>
+        <text x="76" y="74" fill="#64748b" font-size="12" font-weight="700" text-anchor="middle">9</text>
+        <text x="84" y="96" fill="#f59e0b" font-size="12" font-weight="700" text-anchor="middle">8</text>
+        <line x1="120" y1="70" x2="120" y2="112" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+        <line x1="120" y1="70" x2="88" y2="79" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="120" cy="70" r="4" fill="#e11d48"/>
+        <path d="M 120 96 A 26 26 0 0 1 95 77" fill="none" stroke="#10b981" stroke-width="2.5"/>
+        <text x="198" y="74" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">8:30</text>
+      </svg>`,
       prompt: '时钟在 8 点 30 分时，时针与分针所成的较小夹角是（  ）',
       hint1: '📌 条件高亮：8:30 时，分针指 6，时针不是指 8，而是指在 8 和 9 正中间！',
       hint2: '🧠 联想万能公式：|30H − 5.5M| = |30 × 8 − 5.5 × 30|！',
@@ -677,6 +714,20 @@
     {
       title: '母题 5 · 双直角三角尺余补不变量',
       tag: '同角余角相等',
+      svg: `<svg viewBox="0 0 320 132" style="width:100%;max-width:340px;height:auto;">
+        <line x1="145" y1="108" x2="45" y2="80" stroke="#3b82f6" stroke-width="2.8"/>
+        <line x1="145" y1="108" x2="173" y2="18" stroke="#3b82f6" stroke-width="2.8"/>
+        <line x1="145" y1="108" x2="112" y2="22" stroke="#10b981" stroke-width="2.8"/>
+        <line x1="145" y1="108" x2="236" y2="75" stroke="#10b981" stroke-width="2.8"/>
+        <circle cx="145" cy="108" r="4" fill="#e11d48"/>
+        <text x="145" y="124" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">O</text>
+        <text x="36" y="76" fill="#3b82f6" font-size="12" font-weight="700">A</text>
+        <text x="104" y="18" fill="#10b981" font-size="12" font-weight="700">B</text>
+        <text x="180" y="18" fill="#3b82f6" font-size="12" font-weight="700">C</text>
+        <text x="246" y="76" fill="#10b981" font-size="12" font-weight="700">D</text>
+        <text x="142" y="54" fill="#f59e0b" font-size="12" font-weight="700" text-anchor="middle">28°</text>
+        <text x="268" y="34" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">∠AOC=∠BOD=90°</text>
+      </svg>`,
       prompt: '将两块直角三角尺的直角顶点 O 重合叠放（∠AOC = ∠BOD = 90°），若 ∠BOC = 28°，则 ∠AOD 的度数是（  ）',
       hint1: '📌 条件高亮：∠AOD = ∠AOC + ∠BOD − ∠BOC！',
       hint2: '🧠 联想不变量：∠AOD + ∠BOC 恒等于 90° + 90° = 180°！',
@@ -738,6 +789,7 @@
         </div>
         <div class="space-y-3">
           <div class="text-sm font-semibold leading-relaxed">${prob.prompt}</div>
+          ${prob.svg ? `<div style="display:flex;justify-content:center;padding:8px;border-radius:10px;background:var(--content);border:1px solid var(--card-border);">${prob.svg}</div>` : prob.noDiagram ? `<div class="text-xs opacity-80" style="padding:6px 10px;border-radius:8px;border:1px dashed var(--border);">🚫 本题为经典无图分类讨论题（不提供配图，请自行画草图防漏解！）</div>` : ''}
           ${hLvl >= 1 ? `<div class="callout-box">${prob.hint1}</div>` : ''}
           ${hLvl >= 2 ? `<div class="callout-box">${prob.hint2}</div>` : ''}
           ${hLvl >= 3 ? `<div class="callout-box is-success">${prob.hint3}</div>` : ''}

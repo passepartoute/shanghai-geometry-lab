@@ -594,6 +594,14 @@
     {
       title: '题 1 · 尺规作线段垂直平分线的半径要求',
       badge: '反例避坑',
+      svg: `<svg viewBox="0 0 280 112" style="width:100%;max-width:300px;height:auto;">
+        <line x1="56" y1="62" x2="224" y2="62" stroke="#64748b" stroke-width="3"/>
+        <path d="M 124 22 A 86 86 0 0 1 124 102" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 4"/>
+        <path d="M 156 22 A 86 86 0 0 0 156 102" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="56" cy="62" r="4.5" fill="#3b82f6"/><text x="42" y="66" fill="#3b82f6" font-size="12" font-weight="700">A</text>
+        <circle cx="224" cy="62" r="4.5" fill="#10b981"/><text x="238" y="66" fill="#10b981" font-size="12" font-weight="700">B</text>
+        <text x="140" y="84" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">AB = 8 cm · 半径 R = ?</text>
+      </svg>`,
       stem: '用尺规作线段 AB（长 8 cm）的垂直平分线时，分别以 A、B 为圆心画弧，所取半径 R 必须满足？',
       hint: '回想第一关反例：半径太小两弧碰不到！',
       options: ['R > 2 cm', 'R ≥ 4 cm', 'R > 4 cm', 'R = 8 cm'],
@@ -603,6 +611,18 @@
     {
       title: '题 2 · 尺规作角平分线的全等依据',
       badge: '原理溯源',
+      svg: `<svg viewBox="0 0 280 124" style="width:100%;max-width:300px;height:auto;">
+        <line x1="46" y1="96" x2="232" y2="96" stroke="#64748b" stroke-width="2.4"/>
+        <line x1="46" y1="96" x2="188" y2="18" stroke="#64748b" stroke-width="2.4"/>
+        <path d="M 118 96 A 72 72 0 0 0 109 61" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="46" y1="96" x2="220" y2="46" stroke="#e11d48" stroke-width="2.6"/>
+        <line x1="109" y1="61" x2="178" y2="58" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="118" y1="96" x2="178" y2="58" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <circle cx="46" cy="96" r="4" fill="#64748b"/><text x="34" y="102" fill="#64748b" font-size="12" font-weight="700">O</text>
+        <circle cx="109" cy="61" r="4" fill="#3b82f6"/><text x="98" y="50" fill="#3b82f6" font-size="12" font-weight="700">M</text>
+        <circle cx="118" cy="96" r="4" fill="#3b82f6"/><text x="118" y="114" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">N</text>
+        <circle cx="178" cy="58" r="4.5" fill="#e11d48"/><text x="188" y="50" fill="#e11d48" font-size="12" font-weight="700">P</text>
+      </svg>`,
       stem: '尺规作 ∠AOB 的平分线 OP 时，得到 OM = ON、PM = PN，再加公共边 OP = OP，由此证明 OP 平分 ∠AOB 依据的全等判定定理是？',
       hint: '三组对应边分别相等！',
       options: ['SAS', 'ASA', 'SSS', 'HL'],
@@ -612,6 +632,13 @@
     {
       title: '题 3 · 外心与内心作图区分',
       badge: '双心辨析',
+      svg: `<svg viewBox="0 0 280 124" style="width:100%;max-width:300px;height:auto;">
+        <line x1="30" y1="102" x2="254" y2="102" stroke="#3b82f6" stroke-width="2.6"/>
+        <line x1="56" y1="112" x2="152" y2="14" stroke="#3b82f6" stroke-width="2.6"/>
+        <line x1="232" y1="112" x2="132" y2="14" stroke="#3b82f6" stroke-width="2.6"/>
+        <circle cx="142" cy="74" r="4.5" fill="#e11d48"/>
+        <text x="142" y="64" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">物流中心(到三边等距)</text>
+      </svg>`,
       stem: '某城市要建一个大型物流中心，要求它到三条两两相交的高速公路（围成三角形）距离完全相等，应建在该三角形的？',
       hint: '到“三边”距离相等 ⇒ 三条角平分线的交点！',
       options: ['外心（三边垂直平分线交点）', '内心（三条角平分线交点）', '重心（三条中线交点）', '垂心（三条高交点）'],
@@ -621,6 +648,12 @@
     {
       title: '题 4 · 残缺圆弧尺规找圆心',
       badge: '圆的确定',
+      svg: `<svg viewBox="0 0 280 116" style="width:100%;max-width:300px;height:auto;">
+        <path d="M 58 76 A 92 92 0 0 1 222 76" fill="none" stroke="#3b82f6" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="140" cy="100" r="4" fill="#e11d48" stroke="#e11d48" stroke-dasharray="2 2"/>
+        <text x="140" y="66" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">残缺古镜圆弧</text>
+        <text x="140" y="92" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">如何尺规找圆心 O ?</text>
+      </svg>`,
       stem: '考古学家挖到一块残缺的圆形古镜碎片，想用尺规找到原镜的圆心，最少需要在弧上任取几个点并作几条中垂线？',
       hint: '不在同一直线上的三点确定一个圆！',
       options: ['2 个点，1 条中垂线', '3 个点，2 条中垂线', '4 个点，3 条中垂线', '任意 1 个点'],
@@ -630,6 +663,20 @@
     {
       title: '题 5 · 上海模考高频：痕迹识图算周长',
       badge: '痕迹逆推',
+      svg: `<svg viewBox="0 0 280 132" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="88,22 46,108 232,108" fill="rgba(59,130,246,0.10)" stroke="#3b82f6" stroke-width="2.4"/>
+        <line x1="139" y1="16" x2="139" y2="122" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <line x1="46" y1="108" x2="139" y2="53" stroke="#10b981" stroke-width="2.4"/>
+        <path d="M 128 32 A 20 20 0 0 1 150 32" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+        <path d="M 128 118 A 20 20 0 0 0 150 118" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+        <circle cx="139" cy="53" r="4.5" fill="#e11d48"/>
+        <text x="88" y="15" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">A</text>
+        <text x="36" y="114" fill="#3b82f6" font-size="12" font-weight="700">B</text>
+        <text x="240" y="114" fill="#3b82f6" font-size="12" font-weight="700">C</text>
+        <text x="150" y="48" fill="#e11d48" font-size="12" font-weight="700">D</text>
+        <text x="52" y="64" fill="#3b82f6" font-size="12" font-weight="700">5</text>
+        <text x="192" y="70" fill="#10b981" font-size="12" font-weight="700">AC=7</text>
+      </svg>`,
       stem: '在 △ABC 中，AB = 5，AC = 7，以 B、C 为圆心大于 ½BC 半径画弧交于 M、N，连直线 MN 交 AC 于 D。则 △ABD 的周长是？',
       hint: '直线 MN 是 BC 的垂直平分线 ⇒ DB = DC ⇒ △ABD 周长 = AB + AD + DB = AB + AC！',
       options: ['10', '12', '14', '无法确定'],
@@ -665,6 +712,7 @@
           <span class="action-chip" style="pointer-events:none;">${q.badge}</span>
         </div>
         <p style="margin:6px 0 10px;line-height:1.65;">${q.stem}</p>
+        ${q.svg ? `<div style="display:flex;justify-content:center;margin:10px 0;padding:8px;border-radius:10px;background:var(--content);border:1px solid var(--card-border);">${q.svg}</div>` : ''}
         <button type="button" id="cmp-clinic-hint-btn" class="action-chip">💡 点亮破题思路</button>
         <div id="cmp-clinic-hint-box" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:8px;border:1px dashed var(--accent);">${q.hint}</div>
       </div>

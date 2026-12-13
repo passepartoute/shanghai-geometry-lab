@@ -858,6 +858,15 @@
     {
       title: '题 1 · 三边关系 + 绝对值化简（七下必考！）',
       badge: '三边关系',
+      svg: `<svg viewBox="0 0 280 124" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="124,22 52,102 224,102" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="124" y="15" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">A</text>
+        <text x="42" y="106" fill="#3b82f6" font-size="12" font-weight="700">B</text>
+        <text x="232" y="106" fill="#3b82f6" font-size="12" font-weight="700">C</text>
+        <text x="74" y="62" fill="#e11d48" font-size="13" font-weight="700">c</text>
+        <text x="184" y="62" fill="#10b981" font-size="13" font-weight="700">b</text>
+        <text x="138" y="118" fill="#f59e0b" font-size="13" font-weight="700" text-anchor="middle">a</text>
+      </svg>`,
       stem: '已知 a、b、c 是 △ABC 的三条边长，化简 |a + b − c| − |a − b − c| 的结果是？',
       hint: '由两边之和大于第三边得 a + b − c > 0，a − b − c = a − (b + c) < 0！去绝对值时负数要加负号变号！',
       options: ['2a', '2b', '2b − 2c', '2a − 2c'],
@@ -867,6 +876,13 @@
     {
       title: '题 2 · 飞镖模型求凹角',
       badge: '飞镖模型',
+      svg: `<svg viewBox="0 0 280 132" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="140,18 52,112 140,78 228,112" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="140" y="13" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">A (42°)</text>
+        <text x="38" y="116" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">B (28°)</text>
+        <text x="242" y="116" fill="#f59e0b" font-size="12" font-weight="700" text-anchor="middle">C (35°)</text>
+        <text x="140" y="102" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">∠BDC = ?</text>
+      </svg>`,
       stem: '在飞镖形凹四边形 ABDC 中，已知 ∠A = 42°，∠B = 28°，∠C = 35°，则凹角 ∠BDC 的度数是？',
       hint: '直接套飞镖模型结论 ∠BDC = ∠A + ∠B + ∠C！',
       options: ['95°', '105°', '115°', '75°'],
@@ -876,6 +892,15 @@
     {
       title: '题 3 · 双内角平分线倒角公式',
       badge: '双角平分线',
+      svg: `<svg viewBox="0 0 280 132" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="132,18 50,114 230,114" fill="rgba(59,130,246,0.10)" stroke="#64748b" stroke-width="2.4"/>
+        <polygon points="136,78 50,114 230,114" fill="rgba(225,29,72,0.16)" stroke="#e11d48" stroke-width="2.4"/>
+        <circle cx="136" cy="78" r="4" fill="#e11d48"/>
+        <text x="132" y="13" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">A (?°)</text>
+        <text x="38" y="118" fill="#64748b" font-size="12" font-weight="700">B</text>
+        <text x="236" y="118" fill="#64748b" font-size="12" font-weight="700">C</text>
+        <text x="136" y="66" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">P (124°)</text>
+      </svg>`,
       stem: '在 △ABC 中，∠B 与 ∠C 的内角平分线交于点 P。若 ∠BPC = 124°，则顶角 ∠A 等于多少度？',
       hint: '逆用 ∠P = 90° + ½∠A！先用 124° − 90° 再乘 2！',
       options: ['34°', '56°', '68°', '72°'],
@@ -885,6 +910,13 @@
     {
       title: '题 4 · 经典“少算一个内角”求边数',
       badge: '多边形内角和',
+      svg: `<svg viewBox="0 0 280 122" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="105,22 175,22 216,58 198,104 82,104 64,58" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="2.4"/>
+        <circle cx="175" cy="22" r="5" fill="#e11d48"/>
+        <text x="218" y="26" fill="#e11d48" font-size="12" font-weight="700">漏算内角 α</text>
+        <text x="140" y="66" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">其余内角和 = 1125°</text>
+        <text x="140" y="84" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">0° &lt; α &lt; 180°</text>
+      </svg>`,
       stem: '小明计算一个凸多边形的内角和时，不小心漏算了一个内角，算得的结果是 1125°。请问这个多边形的边数是？',
       hint: '内角和必是 180° 的整数倍，且漏算的内角严格在 0° 到 180° 之间！算 1125 ÷ 180！',
       options: ['8 边形', '9 边形', '10 边形', '7 边形'],
@@ -894,6 +926,14 @@
     {
       title: '题 5 · 外角和恒 360° 妙求正多边形边数',
       badge: '外角和 360°',
+      svg: `<svg viewBox="0 0 300 116" style="width:100%;max-width:320px;height:auto;">
+        <line x1="40" y1="86" x2="260" y2="86" stroke="#64748b" stroke-width="2.4"/>
+        <line x1="150" y1="86" x2="210" y2="28" stroke="#3b82f6" stroke-width="2.8"/>
+        <path d="M 110 86 A 40 40 0 0 1 178 58" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" stroke-width="2"/>
+        <path d="M 186 86 A 36 36 0 0 0 176 61" fill="rgba(225,29,72,0.18)" stroke="#e11d48" stroke-width="2"/>
+        <text x="108" y="54" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">内角 (x+108)°</text>
+        <text x="220" y="72" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">外角 x°</text>
+      </svg>`,
       stem: '若一个正多边形的每个内角都比它相邻的外角大 108°，则这个正多边形一共有几条边？',
       hint: '设每个外角为 x°，则内角为 (180−x)°，列出 (180−x) − x = 108，求出外角 x 后直接用 360 ÷ x！',
       options: ['8', '10', '12', '15'],
@@ -901,7 +941,6 @@
       explain: '由 (180 − x) − x = 108 ⇒ 2x = 72 ⇒ 外角 x = 36°。因为任何凸多边形外角和恒为 360°，故边数 n = 360 ÷ 36 = 10！',
     },
   ];
-  // Ensure question 1's answer index is cleanly 3 (2a - 2c)
   TP_CLINIC[0].answer = 3;
 
   const tpSolved = new Set();
@@ -934,6 +973,7 @@
           <span class="action-chip" style="pointer-events:none;">${q.badge}</span>
         </div>
         <p style="margin:6px 0 10px;line-height:1.65;">${q.stem}</p>
+        ${q.svg ? `<div style="display:flex;justify-content:center;margin:10px 0;padding:8px;border-radius:10px;background:var(--content);border:1px solid var(--card-border);">${q.svg}</div>` : ''}
         <button type="button" id="tp-clinic-hint-btn" class="action-chip">💡 点亮破题思路</button>
         <div id="tp-clinic-hint-box" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:8px;border:1px dashed var(--accent);">${q.hint}</div>
       </div>

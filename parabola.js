@@ -922,6 +922,17 @@
     {
       title: '题 1 · 铅垂高求抛物线三角形最大面积',
       badge: '铅垂法最值',
+      svg: `<svg viewBox="0 0 300 140" style="width:100%;max-width:320px;height:auto;">
+        <line x1="25" y1="115" x2="275" y2="115" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="85" y1="130" x2="85" y2="14" stroke="#64748b" stroke-width="1.8"/>
+        <path d="M 38 115 Q 130 -18 222 115" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+        <polygon points="85,48 222,115 154,32" fill="rgba(59,130,246,0.16)" stroke="#10b981" stroke-width="2"/>
+        <line x1="154" y1="32" x2="154" y2="82" stroke="#e11d48" stroke-width="2.8"/>
+        <circle cx="85" cy="48" r="4" fill="#3b82f6"/><text x="58" y="48" fill="#3b82f6" font-size="12" font-weight="700">C(0,3)</text>
+        <circle cx="222" cy="115" r="4" fill="#10b981"/><text x="234" y="130" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">B(3,0)</text>
+        <circle cx="154" cy="32" r="4.5" fill="#e11d48"/><text x="164" y="26" fill="#e11d48" font-size="12" font-weight="700">P</text>
+        <circle cx="154" cy="82" r="3.5" fill="#e11d48"/><text x="166" y="76" fill="#e11d48" font-size="12" font-weight="700">Q</text>
+      </svg>`,
       stem: '抛物线 y = −x² + 2x + 3 与 x 轴正半轴交于 B(3, 0)，与 y 轴交于 C(0, 3)。动点 P 在第一象限抛物线上，求 △PBC 面积的最大值。',
       hint: '直线 BC 为 y = −x + 3，铅垂高 PQ = (−x²+2x+3) − (−x+3) = −x² + 3x，在 B、C 横坐标中点 x = 1.5 时最大！',
       options: ['27/8', '9/4', '27/4', '9/2'],
@@ -931,6 +942,15 @@
     {
       title: '题 2 · 两圆一线法防共线伪解',
       badge: '等腰存在性避坑',
+      svg: `<svg viewBox="0 0 280 132" style="width:100%;max-width:300px;height:auto;">
+        <line x1="30" y1="104" x2="250" y2="104" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="88" y1="122" x2="88" y2="14" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="138" y1="122" x2="138" y2="14" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/>
+        <line x1="88" y1="36" x2="188" y2="104" stroke="#3b82f6" stroke-width="2.8"/>
+        <circle cx="88" cy="36" r="4.5" fill="#3b82f6"/><text x="60" y="38" fill="#3b82f6" font-size="12" font-weight="700">A(0,2)</text>
+        <circle cx="188" cy="104" r="4.5" fill="#10b981"/><text x="192" y="122" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">B(2,0)</text>
+        <text x="164" y="24" fill="#f59e0b" font-size="12" font-weight="700">直线 x=1</text>
+      </svg>`,
       stem: '平面直角坐标系中，定点 A(0, 2)、B(2, 0)，点 P 在直线 x = 1 上运动。能使 △PAB 为等腰三角形的点 P 一共有几个？',
       hint: '用两圆一线：圆 A 交 2 点、圆 B 交 2 点、AB 垂直平分线交 1 点——但请检查交点 (1, 1) 是否在直线 AB 上！',
       options: ['5 个', '4 个', '3 个', '2 个'],
@@ -940,6 +960,15 @@
     {
       title: '题 3 · 两线一圆法求直角三角形个数',
       badge: '直角存在性',
+      svg: `<svg viewBox="0 0 280 128" style="width:100%;max-width:300px;height:auto;">
+        <line x1="25" y1="98" x2="255" y2="98" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="65" y1="118" x2="65" y2="16" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="25" y1="42" x2="255" y2="42" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/>
+        <line x1="65" y1="98" x2="195" y2="98" stroke="#3b82f6" stroke-width="3.6"/>
+        <circle cx="65" cy="98" r="4.5" fill="#3b82f6"/><text x="46" y="114" fill="#3b82f6" font-size="12" font-weight="700">A(0,0)</text>
+        <circle cx="195" cy="98" r="4.5" fill="#10b981"/><text x="195" y="114" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">B(4,0)</text>
+        <text x="220" y="34" fill="#f59e0b" font-size="12" font-weight="700" text-anchor="middle">直线 y=2 (P在此运动)</text>
+      </svg>`,
       stem: '已知 A(0, 0)、B(4, 0)，点 P 在水平直线 y = 2 上运动。使 △PAB 为直角三角形的点 P 共有几个？',
       hint: '过 A、B 分别作 AB 垂线交 y = 2 得 2 个点；以 AB 为直径的圆半径 R = 2，正好与 y = 2 相切于 (2, 2)！',
       options: ['2 个', '3 个', '4 个', '5 个'],
@@ -949,6 +978,7 @@
     {
       title: '题 4 · 相似存在性文字表述防漏解',
       badge: '相似双解翻转',
+      noDiagram: true,
       stem: 'Rt△AOC 两直角边 OA = 2, OC = 4。若 Rt△EFP（∠F = 90°）中 EF = 3，且以 E、F、P 为顶点的三角形与 △AOC 相似，则直角边 FP 的长可能是？',
       hint: '题目用汉字“相似”而非“∽”，说明 EF 既可以对应 OA，也可以对应 OC！',
       options: ['只能是 6', '只能是 1.5', '6 或 1.5', '6 或 2'],
@@ -958,6 +988,7 @@
     {
       title: '题 5 · 抛物线对称轴 + 平行四边形坐标秒杀',
       badge: '中点配对法',
+      noDiagram: true,
       stem: '已知抛物线上三点 A(−1, 0)、B(3, 0)、C(0, 3)，若平面内一点 D 使 A、B、C、D 为顶点的四边形是平行四边形，则满足条件的点 D 横坐标不可能是？',
       hint: '三解公式：xD = xB+xC−xA，或 xA+xC−xB，或 xA+xB−xC，逐一算出对比！',
       options: ['4', '−4', '2', '3'],
@@ -996,6 +1027,7 @@
           <span class="action-chip" style="pointer-events:none;">${q.badge}</span>
         </div>
         <p style="margin:6px 0 10px;line-height:1.65;">${q.stem}</p>
+        ${q.svg ? `<div style="display:flex;justify-content:center;margin:10px 0;padding:8px;border-radius:10px;background:var(--content);border:1px solid var(--card-border);">${q.svg}</div>` : q.noDiagram ? `<div class="text-xs opacity-80" style="margin:8px 0;padding:6px 10px;border-radius:8px;border:1px dashed var(--border);">🚫 本题为经典无图分类讨论题（未锁定顶点顺序，请自行画草图防漏解！）</div>` : ''}
         <button type="button" id="q24-clinic-hint-btn" class="action-chip">💡 点亮破题思路</button>
         <div id="q24-clinic-hint-box" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:8px;border:1px dashed var(--accent);">${q.hint}</div>
       </div>

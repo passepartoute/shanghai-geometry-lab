@@ -589,6 +589,7 @@
     {
       title: '题 1 · 两圆相切无图双解（上海中考超级经典！）',
       badge: '圆与圆位置关系',
+      noDiagram: true,
       stem: '已知两圆半径分别为 5 和 3，若这两圆相切，则它们的圆心距 d 等于多少？',
       hint: '没说“外切”还是“内切”，必须把 d = R + r 和 d = |R − r| 都算上！',
       options: ['8', '2', '8 或 2', '大于 2 且小于 8'],
@@ -598,6 +599,7 @@
     {
       title: '题 2 · 两圆公切线条数与位置对应',
       badge: '公切线',
+      noDiagram: true,
       stem: '如果两圆恰好有 3 条公切线，那么这两圆的位置关系一定是？',
       hint: '4 条外离 → 3 条外切 → 2 条相交 → 1 条内切 → 0 条内含！',
       options: ['外离', '外切', '相交', '内切'],
@@ -607,6 +609,18 @@
     {
       title: '题 3 · 共斜边双直角秒出四点共圆倒角',
       badge: '四点共圆',
+      svg: `<svg viewBox="0 0 280 136" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="122,18 52,114 228,114" fill="rgba(59,130,246,0.10)" stroke="#64748b" stroke-width="2.4"/>
+        <line x1="52" y1="114" x2="188" y2="78" stroke="#3b82f6" stroke-width="2.2"/>
+        <line x1="228" y1="114" x2="88" y2="64" stroke="#10b981" stroke-width="2.2"/>
+        <circle cx="122" cy="94" r="4" fill="#e11d48"/>
+        <text x="122" y="13" fill="#64748b" font-size="12" font-weight="700" text-anchor="middle">A</text>
+        <text x="40" y="118" fill="#3b82f6" font-size="12" font-weight="700">B</text>
+        <text x="236" y="118" fill="#10b981" font-size="12" font-weight="700">C</text>
+        <text x="198" y="76" fill="#3b82f6" font-size="12" font-weight="700">D(90°)</text>
+        <text x="64" y="58" fill="#10b981" font-size="12" font-weight="700">E(90°)</text>
+        <text x="122" y="84" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">H</text>
+      </svg>`,
       stem: '在 △ABC 中，高 BD 与高 CE 交于垂心 H，则下面哪四个点一定共圆？',
       hint: '找“共斜边双 90°”：∠BEC = ∠BDC = 90° 共享斜边 BC，且 ∠AEH + ∠ADH = 180°！',
       options: ['B、C、D、E 四点共圆（以 BC 为直径）', 'A、B、C、H 四点共圆', 'B、D、H、C 四点共圆', '以上均不共圆'],
@@ -616,6 +630,22 @@
     {
       title: '题 4 · 平面向量减法方向防错',
       badge: '平面向量',
+      svg: `<svg viewBox="0 0 280 124" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="62,98 186,98 224,28 100,28" fill="rgba(59,130,246,0.10)" stroke="#64748b" stroke-width="2"/>
+        <line x1="62" y1="98" x2="180" y2="98" stroke="#3b82f6" stroke-width="3"/>
+        <polygon points="186,98 174,93 174,103" fill="#3b82f6"/>
+        <line x1="62" y1="98" x2="97" y2="34" stroke="#10b981" stroke-width="3"/>
+        <polygon points="100,28 90,36 99,41" fill="#10b981"/>
+        <line x1="100" y1="28" x2="181" y2="94" stroke="#e11d48" stroke-width="2.8" stroke-dasharray="5 3"/>
+        <polygon points="186,98 174,94 180,86" fill="#e11d48"/>
+        <text x="50" y="106" fill="#64748b" font-size="12" font-weight="700">A</text>
+        <text x="196" y="106" fill="#3b82f6" font-size="12" font-weight="700">B</text>
+        <text x="232" y="28" fill="#64748b" font-size="12" font-weight="700">C</text>
+        <text x="90" y="22" fill="#10b981" font-size="12" font-weight="700">D</text>
+        <text x="124" y="114" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">a</text>
+        <text x="66" y="58" fill="#10b981" font-size="12" font-weight="700">b</text>
+        <text x="156" y="56" fill="#e11d48" font-size="12" font-weight="700">DB = ?</text>
+      </svg>`,
       stem: '在平行四边形 ABCD 中，设 AB 向量 = a，AD 向量 = b，则对角线 DB 向量（从 D 指向 B）等于？',
       hint: 'DB = AB − AD（共起点 A，连终点 D→B，箭头指向被减向量 AB！）',
       options: ['a + b', 'a − b', 'b − a', '−a − b'],
@@ -625,6 +655,21 @@
     {
       title: '题 5 · 向量中点分解公式',
       badge: '上海向量压轴',
+      svg: `<svg viewBox="0 0 280 128" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="122,22 50,104 228,104" fill="rgba(59,130,246,0.10)" stroke="#64748b" stroke-width="2"/>
+        <line x1="122" y1="22" x2="55" y2="99" stroke="#3b82f6" stroke-width="2.8"/>
+        <polygon points="50,104 61,99 54,92" fill="#3b82f6"/>
+        <line x1="122" y1="22" x2="222" y2="99" stroke="#10b981" stroke-width="2.8"/>
+        <polygon points="228,104 222,93 216,100" fill="#10b981"/>
+        <line x1="122" y1="22" x2="138" y2="98" stroke="#e11d48" stroke-width="3"/>
+        <polygon points="139,104 142,92 132,94" fill="#e11d48"/>
+        <text x="122" y="15" fill="#64748b" font-size="12" font-weight="700" text-anchor="middle">A</text>
+        <text x="38" y="112" fill="#3b82f6" font-size="12" font-weight="700">B</text>
+        <text x="236" y="112" fill="#10b981" font-size="12" font-weight="700">C</text>
+        <text x="139" y="122" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">M (BC中点)</text>
+        <text x="72" y="58" fill="#3b82f6" font-size="12" font-weight="700">a</text>
+        <text x="186" y="58" fill="#10b981" font-size="12" font-weight="700">b</text>
+      </svg>`,
       stem: '在 △ABC 中，M 是边 BC 的中点，设 AB 向量 = a，AC 向量 = b，则中线向量 AM 等于？',
       hint: '补全以 AB、AC 为邻边的平行四边形 ABDC，对角线 AD = a + b，而 M 正好是 AD 中点！',
       options: ['a + b', '½(a + b)', '½(a − b)', '2(a + b)'],
@@ -660,6 +705,7 @@
           <span class="action-chip" style="pointer-events:none;">${q.badge}</span>
         </div>
         <p style="margin:6px 0 10px;line-height:1.65;">${q.stem}</p>
+        ${q.svg ? `<div style="display:flex;justify-content:center;margin:10px 0;padding:8px;border-radius:10px;background:var(--content);border:1px solid var(--card-border);">${q.svg}</div>` : q.noDiagram ? `<div class="text-xs opacity-80" style="margin:8px 0;padding:6px 10px;border-radius:8px;border:1px dashed var(--border);">🚫 本题为无图思辨/分类讨论题（不提供配图，请自行画草图防漏解！）</div>` : ''}
         <button type="button" id="ext19-clinic-hint-btn" class="action-chip">💡 点亮破题思路</button>
         <div id="ext19-clinic-hint-box" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:8px;border:1px dashed var(--accent);">${q.hint}</div>
       </div>

@@ -697,6 +697,13 @@
     {
       title: '母题 1 · 曲边三角形公式 S = ½lr 速算',
       tag: '扇形面积 · 速算',
+      svg: `<svg viewBox="0 0 280 128" style="width:100%;max-width:300px;height:auto;">
+        <path d="M 140 108 L 62 62 A 90 90 0 0 1 218 62 Z" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" stroke-width="2.5"/>
+        <circle cx="140" cy="108" r="4" fill="#3b82f6"/>
+        <text x="86" y="96" fill="#3b82f6" font-size="12" font-weight="700">r = 6</text>
+        <text x="140" y="24" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">弧长 l = 4π</text>
+        <text x="140" y="72" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">S = ?</text>
+      </svg>`,
       prompt: '已知一个扇形的半径为 6 cm，弧长为 4π cm，则这个扇形的面积为（  ）',
       hint1: '📌 条件高亮：已知半径 r = 6 与弧长 l = 4π，不需要绕远路先求圆心角 n！',
       hint2: '🧠 联想曲边三角形公式：S = ½ l r！',
@@ -708,6 +715,12 @@
     {
       title: '母题 2 · 容斥法求经典“橄榄叶”阴影',
       tag: '容斥法 · 阴影面积',
+      svg: `<svg viewBox="0 0 260 132" style="width:100%;max-width:280px;height:auto;">
+        <rect x="85" y="18" width="90" height="90" fill="none" stroke="#64748b" stroke-width="2.2"/>
+        <path d="M 85 18 A 90 90 0 0 1 175 108 A 90 90 0 0 1 85 18 Z" fill="rgba(225,29,72,0.28)" stroke="#e11d48" stroke-width="2.4"/>
+        <text x="130" y="124" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">正方形边长 = 2</text>
+        <text x="220" y="66" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">橄榄叶 = ?</text>
+      </svg>`,
       prompt: '在边长为 2 的正方形内，以两个相对顶点为圆心、边长为半径各画一段四分之一圆弧，中间重叠的“橄榄叶”面积是（  ）',
       hint1: '📌 条件高亮：两个 ¼ 圆正好拼成一个半径 r = 2 的半圆！',
       hint2: '🧠 联想容斥口诀：橄榄叶 = 2 × ¼圆 − 正方形！',
@@ -719,6 +732,16 @@
     {
       title: '母题 3 · 圆锥展开角与底面半径换算（核心桥梁！）',
       tag: '圆锥展开 · r/l = n/360',
+      svg: `<svg viewBox="0 0 320 128" style="width:100%;max-width:340px;height:auto;">
+        <path d="M 88 104 L 34 62 A 68 68 0 0 1 142 62 Z" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" stroke-width="2.2"/>
+        <text x="88" y="88" fill="#f59e0b" font-size="12" font-weight="700" text-anchor="middle">120°</text>
+        <text x="48" y="96" fill="#3b82f6" font-size="12" font-weight="700">l=6</text>
+        <text x="172" y="68" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">⇒</text>
+        <polygon points="244,20 206,96 282,96" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2.2"/>
+        <ellipse cx="244" cy="96" rx="38" ry="12" fill="rgba(16,185,129,0.22)" stroke="#10b981" stroke-width="2.2"/>
+        <line x1="244" y1="96" x2="282" y2="96" stroke="#e11d48" stroke-width="2.2"/>
+        <text x="262" y="120" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">r = ?</text>
+      </svg>`,
       prompt: '用一张半径（母线）为 6 cm、圆心角为 120° 的扇形纸片卷成一个圆锥，则该圆锥的底面半径 r 为（  ）',
       hint1: '📌 条件高亮：扇形半径就是圆锥母线 l = 6，扇形弧长 = 底面圆周长！',
       hint2: '🧠 联想速算比例：r / l = n / 360！',
@@ -730,6 +753,15 @@
     {
       title: '母题 4 · 圆锥 3-4-5 勾股求侧面积',
       tag: '圆锥侧面积 · πrl',
+      svg: `<svg viewBox="0 0 280 132" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="140,18 90,104 190,104" fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2.2"/>
+        <ellipse cx="140" cy="104" rx="50" ry="13" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="2.2"/>
+        <line x1="140" y1="18" x2="140" y2="104" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <line x1="140" y1="104" x2="190" y2="104" stroke="#f59e0b" stroke-width="2.6"/>
+        <text x="126" y="68" fill="#10b981" font-size="12" font-weight="700">h=4</text>
+        <text x="165" y="124" fill="#f59e0b" font-size="12" font-weight="700" text-anchor="middle">r=3</text>
+        <text x="182" y="58" fill="#e11d48" font-size="12" font-weight="700">母线 l=?</text>
+      </svg>`,
       prompt: '已知圆锥底面半径 r = 3，高 h = 4，则它的侧面积 S_侧 等于（  ）',
       hint1: '📌 条件高亮：侧面积公式 S_侧 = πrl 需要的是母线 l，不是高 h！',
       hint2: '🧠 联想轴截面勾股：r = 3, h = 4 ⇒ 母线 l = √(3² + 4²) = 5！',
@@ -741,6 +773,15 @@
     {
       title: '母题 5 · 圆柱通风管表面积防坑',
       tag: '圆柱展开 · 实际应用',
+      svg: `<svg viewBox="0 0 310 116" style="width:100%;max-width:330px;height:auto;">
+        <rect x="65" y="28" width="180" height="58" fill="rgba(59,130,246,0.14)" stroke="none"/>
+        <line x1="65" y1="28" x2="245" y2="28" stroke="#3b82f6" stroke-width="2.4"/>
+        <line x1="65" y1="86" x2="245" y2="86" stroke="#3b82f6" stroke-width="2.4"/>
+        <ellipse cx="65" cy="57" rx="14" ry="29" fill="rgba(225,29,72,0.14)" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <ellipse cx="245" cy="57" rx="14" ry="29" fill="rgba(225,29,72,0.14)" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="155" y="106" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">管长 h = 10 dm · 半径 r = 1 dm</text>
+        <text x="155" y="60" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">两端开口（无底面！）</text>
+      </svg>`,
       prompt: '制作一节底面半径为 1 分米、长为 10 分米的圆柱形铁皮通风管（两端开口），至少需要铁皮面积（  ）',
       hint1: '📌 条件高亮：“通风管（两端开口）”意味着没有上下两个底面圆，只算侧面积！',
       hint2: '🧠 联想公式：圆柱侧面积 S_侧 = 2πrh！',
@@ -802,6 +843,7 @@
         </div>
         <div class="space-y-3">
           <div class="text-sm font-semibold leading-relaxed">${prob.prompt}</div>
+          ${prob.svg ? `<div style="display:flex;justify-content:center;padding:8px;border-radius:10px;background:var(--content);border:1px solid var(--card-border);">${prob.svg}</div>` : ''}
           ${hLvl >= 1 ? `<div class="callout-box">${prob.hint1}</div>` : ''}
           ${hLvl >= 2 ? `<div class="callout-box">${prob.hint2}</div>` : ''}
           ${hLvl >= 3 ? `<div class="callout-box is-success">${prob.hint3}</div>` : ''}

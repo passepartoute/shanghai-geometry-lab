@@ -598,6 +598,18 @@
     {
       title: '题 1 · 倍长中线求中线取值范围',
       badge: '倍长中线',
+      svg: `<svg viewBox="0 0 280 128" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="116,22 50,108 228,108" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="2.4"/>
+        <line x1="116" y1="22" x2="139" y2="108" stroke="#e11d48" stroke-width="2.8"/>
+        <circle cx="139" cy="108" r="4" fill="#e11d48"/>
+        <text x="116" y="15" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">A</text>
+        <text x="40" y="114" fill="#3b82f6" font-size="12" font-weight="700">B</text>
+        <text x="234" y="114" fill="#3b82f6" font-size="12" font-weight="700">C</text>
+        <text x="139" y="124" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">D (BC中点)</text>
+        <text x="64" y="64" fill="#3b82f6" font-size="12" font-weight="700">AB=8</text>
+        <text x="184" y="60" fill="#10b981" font-size="12" font-weight="700">AC=6</text>
+        <text x="114" y="76" fill="#e11d48" font-size="12" font-weight="700">AD=?</text>
+      </svg>`,
       stem: '在 △ABC 中，AB = 8，AC = 6，AD 是 BC 边上的中线，则中线 AD 的取值范围是？',
       hint: '倍长 AD 至 E 使 DE = AD，在 △ABE 中三边为 AB=8、BE=AC=6、AE=2AD！',
       options: ['2 < AD < 14', '1 < AD < 7', '2 ≤ AD ≤ 14', '3 < AD < 7'],
@@ -607,6 +619,15 @@
     {
       title: '题 2 · 截长补短条件识别',
       badge: '截长补短',
+      svg: `<svg viewBox="0 0 280 126" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="82,22 46,104 236,104" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="2.4"/>
+        <line x1="82" y1="22" x2="112" y2="104" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <text x="82" y="15" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">A (AD平分∠A)</text>
+        <text x="36" y="108" fill="#3b82f6" font-size="12" font-weight="700">B</text>
+        <text x="112" y="120" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">D</text>
+        <text x="242" y="108" fill="#3b82f6" font-size="12" font-weight="700">C</text>
+        <text x="180" y="54" fill="#10b981" font-size="12" font-weight="700">求证 AB + BD = AC</text>
+      </svg>`,
       stem: '证明题要求求证“线段 AB + BD = AC”，且已知 AD 平分 ∠BAC。最优先尝试的辅助线方法是？',
       hint: '看见“a + b = c”+“角平分线”，立刻联想在长边上截取一段等于短边造对称全等！',
       options: ['连接 BC 中点作中位线', '在 AC 上截取 AE = AB，连接 DE', '过 A 作 BC 的垂线', '以 AC 为直径作圆'],
@@ -616,6 +637,19 @@
     {
       title: '题 3 · 手拉手旋转相似的定比定角',
       badge: '手拉手相似',
+      svg: `<svg viewBox="0 0 280 132" style="width:100%;max-width:300px;height:auto;">
+        <polygon points="122,74 44,54 134,20" fill="rgba(59,130,246,0.16)" stroke="#3b82f6" stroke-width="2.2"/>
+        <polygon points="122,74 176,108 194,58" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2.2"/>
+        <line x1="44" y1="54" x2="176" y2="108" stroke="#e11d48" stroke-width="2.5"/>
+        <line x1="134" y1="20" x2="194" y2="58" stroke="#f59e0b" stroke-width="2.5"/>
+        <circle cx="122" cy="74" r="4" fill="#7c3aed"/>
+        <text x="114" y="92" fill="#7c3aed" font-size="12" font-weight="700">O</text>
+        <text x="34" y="52" fill="#3b82f6" font-size="12" font-weight="700">A</text>
+        <text x="134" y="14" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">B</text>
+        <text x="184" y="120" fill="#10b981" font-size="12" font-weight="700">C</text>
+        <text x="206" y="58" fill="#10b981" font-size="12" font-weight="700">D</text>
+        <text x="234" y="26" fill="#e11d48" font-size="12" font-weight="700" text-anchor="middle">OA:OB=2:1</text>
+      </svg>`,
       stem: '共顶点 O 的两个直角三角形 △OAB ∽ △OCD（∠AOB = ∠COD = 90°），且 OA : OB = 2 : 1。旋转小三角形过程中，连线 AC 与 BD 的比值与夹角始终是？',
       hint: '由 △OAC ∽ △OBD (SAS)，对应边之比 = OA : OB，对应边夹角 = 旋转顶角 ∠AOB！',
       options: ['比值 1:1，夹角 45°', '比值 2:1，夹角 90°', '比值随旋转变化，夹角 90°', '比值 2:1，夹角 60°'],
@@ -625,6 +659,16 @@
     {
       title: '题 4 · 瓜豆原理求从动点轨迹长度',
       badge: '瓜豆原理',
+      svg: `<svg viewBox="0 0 280 132" style="width:100%;max-width:300px;height:auto;">
+        <circle cx="88" cy="68" r="34" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="2.2"/>
+        <circle cx="192" cy="58" r="34" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="142" y1="112" x2="112" y2="44" stroke="#3b82f6" stroke-width="2.4"/>
+        <line x1="142" y1="112" x2="188" y2="48" stroke="#e11d48" stroke-width="2.4"/>
+        <line x1="112" y1="44" x2="188" y2="48" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="142" cy="112" r="4.5" fill="#7c3aed"/><text x="142" y="126" fill="#7c3aed" font-size="12" font-weight="700" text-anchor="middle">定点 O (60°)</text>
+        <circle cx="112" cy="44" r="4.5" fill="#3b82f6"/><text x="104" y="34" fill="#3b82f6" font-size="12" font-weight="700">P(r=4)</text>
+        <circle cx="188" cy="48" r="4.5" fill="#e11d48"/><text x="206" y="46" fill="#e11d48" font-size="12" font-weight="700">Q=?</text>
+      </svg>`,
       stem: '定点 O，主动点 P 在半径为 4 的圆上运动。若 △OPQ 始终是以 O 为顶点的等边三角形（OP = OQ，∠POQ = 60°），则从动点 Q 运动一周的轨迹长度是？',
       hint: '瓜豆原理：OP = OQ 说明缩放比 k = 1，故从动点轨迹也是半径为 4×1 = 4 的圆！',
       options: ['4π', '8π', '16π', '4√3 π'],
@@ -634,6 +678,17 @@
     {
       title: '题 5 · 阿氏圆（圆上加权最值）母子点定位',
       badge: '阿氏圆',
+      svg: `<svg viewBox="0 0 300 132" style="width:100%;max-width:320px;height:auto;">
+        <circle cx="105" cy="72" r="44" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="2.4"/>
+        <line x1="105" y1="72" x2="255" y2="72" stroke="#64748b" stroke-width="2"/>
+        <line x1="52" y1="22" x2="128" y2="34" stroke="#3b82f6" stroke-width="2.4"/>
+        <line x1="128" y1="34" x2="255" y2="72" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <circle cx="105" cy="72" r="3.5" fill="#64748b"/><text x="102" y="92" fill="#64748b" font-size="12" font-weight="700" text-anchor="middle">O(r=6)</text>
+        <circle cx="136" cy="72" r="4" fill="#10b981"/><text x="136" y="92" fill="#10b981" font-size="12" font-weight="700" text-anchor="middle">M(?)</text>
+        <circle cx="255" cy="72" r="4.5" fill="#f59e0b"/><text x="255" y="92" fill="#f59e0b" font-size="12" font-weight="700" text-anchor="middle">B(OB=9)</text>
+        <circle cx="52" cy="22" r="4" fill="#3b82f6"/><text x="38" y="24" fill="#3b82f6" font-size="12" font-weight="700">A</text>
+        <circle cx="128" cy="34" r="4.5" fill="#e11d48"/><text x="136" y="24" fill="#e11d48" font-size="12" font-weight="700">P</text>
+      </svg>`,
       stem: '点 P 在半径 r = 6 的圆 O 上运动，圆外定点 B 满足 OB = 9，要求 PA + (2/3)PB 的最小值。应在 OB 上取点 M 满足 OM 等于多少？',
       hint: '母子相似条件：OM · OB = r²（或 OM / r = r / OB = 2/3）！',
       options: ['3', '4', '4.5', '6'],
@@ -669,6 +724,7 @@
           <span class="action-chip" style="pointer-events:none;">${q.badge}</span>
         </div>
         <p style="margin:6px 0 10px;line-height:1.65;">${q.stem}</p>
+        ${q.svg ? `<div style="display:flex;justify-content:center;margin:10px 0;padding:8px;border-radius:10px;background:var(--content);border:1px solid var(--card-border);">${q.svg}</div>` : ''}
         <button type="button" id="m25-clinic-hint-btn" class="action-chip">💡 点亮破题思路</button>
         <div id="m25-clinic-hint-box" class="hidden" style="margin-top:8px;padding:8px 10px;border-radius:8px;border:1px dashed var(--accent);">${q.hint}</div>
       </div>
