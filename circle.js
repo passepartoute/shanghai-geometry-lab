@@ -245,7 +245,7 @@
         </div>
         ${
           l === 0
-            ? `<div class="text-xs opacity-80">按范希尔思维顺序：先在上方画布亲手拖拽观察规律，再依次点开 1→2→3 级脚手架完成严谨推导！</div>`
+            ? `<div class="text-xs opacity-80">先在上方画布亲手拖拽观察规律，再依次点开 1→2→3 级脚手架完成严谨推导！</div>`
             : ''
         }
         ${
@@ -357,6 +357,7 @@
     if (quickSel && quickSel.value !== topic) quickSel.value = topic;
 
     const paneOverview = document.getElementById('topic-pane-overview');
+    const paneProj = document.getElementById('topic-pane-proj');
     const paneSec = document.getElementById('topic-pane-sec');
     const paneSeg = document.getElementById('topic-pane-seg');
     const panePara = document.getElementById('topic-pane-para');
@@ -383,11 +384,12 @@
           ((topic === 'seg' || topic === 'sec') && g === '6') ||
           ((topic === 'congruence' || topic === 'iso' || topic === 'motion' || topic === 'para') && g === '7') ||
           ((topic === 'quad' || topic === 'rt' || topic === 'coord') && g === '8') ||
-          ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum') && g === '9')
+          ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum' || topic === 'proj') && g === '9')
       );
     });
 
     paneOverview?.classList.toggle('hidden', topic !== 'overview');
+    paneProj?.classList.toggle('hidden', topic !== 'proj');
     paneSec?.classList.toggle('hidden', topic !== 'sec');
     paneSeg?.classList.toggle('hidden', topic !== 'seg');
     panePara?.classList.toggle('hidden', topic !== 'para');
@@ -407,9 +409,18 @@
       if (titleEl) titleEl.textContent = '沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！';
       if (subEl) {
         subEl.innerHTML =
-          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 13 大互动实验室（六/七/八年级 100% 全通关！）。';
+          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 14 大互动实验室（六至九年级 15/15 章节 100% 全满贯！）。';
       }
-      if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 · 35 条前置依赖链）';
+      if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 100% 全点亮 · 35 条前置依赖链）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'proj') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上新增专题 14';
+      if (titleEl) titleEl.textContent = '投影与视图：太阳平行投影 vs 路灯中心投影 · 三视图九字口诀 · 积木标数极值';
+      if (subEl) {
+        subEl.innerHTML =
+          '补齐新版沪教<strong>九上第 30 章《投影与视图》</strong>最后一块拼图！支持拖拽路灯逆推点光源、3D 立体旋转对照“主俯长对正/主左高平齐/俯左宽相等”与虚实线打假，并内置 3×3 积木堆叠双向反推小正方体【最多/最少】极值！';
+      }
+      if (locEl) locEl.textContent = '当前坐标：九上第 30 章《投影与视图》（全学段 15/15 章节 100% 收官）';
       window.dispatchEvent(new Event('themechange'));
     } else if (topic === 'sec') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 六下核心专题 13';

@@ -268,7 +268,8 @@
       grade: '九上 第30章',
       title: '投影与视图',
       shortSub: '主俯左三视图还原',
-      topicKey: null,
+      topicKey: 'proj',
+      topicLabel: '专题 14 · 投影与视图实验室',
       spines: ['calc'],
       summary: '新版沪教新增章节，承接六下立体几何直观，用“长对正、高平齐、宽相等”实现三维物体与二维视图的双向互译。',
       keyPoints: [
@@ -385,7 +386,7 @@
   }
 
   const fwState = {
-    selectedId: 'n_para',
+    selectedId: 'n_proj',
     spine: 'all', // 'all' | 'proof' | 'calc' | 'exam' | 'labs'
     traceDeep: true, // true = highlight full ancestor/descendant chain; false = direct neighbors only
     mastered: loadMastered()

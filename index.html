@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 全学段知识依赖全景图 &amp; 十三大互动实验室</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖六/七/八年级100%全章与九年级核心压轴，共13大互动实验室与全学段知识依赖全景图谱。" />
+  <title>沪教版初中几何互动精讲平台 · 全学段知识依赖全景图 &amp; 十四大互动实验室</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，100%覆盖六至九年级全部15章与中考压轴，共14大互动实验室与全学段知识依赖全景图谱。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -14,7 +14,7 @@
       <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 全学段知识依赖框架</div>
       <h1 id="page-main-title" class="page-title">沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 13 大互动实验室（六/七/八年级 100% 全通关！）。
+        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 14 大互动实验室（六至九年级 15/15 章节 100% 全满贯！）。
       </p>
 
       <div class="header-bar">
@@ -23,10 +23,11 @@
             ← 返回知识依赖全景图
           </button>
           <select id="topic-quick-select" class="topic-quick-select" aria-label="快速切换知识全景图或互动专题实验室">
-            <option value="overview" selected>🗺️ 00 · 知识依赖全景图（总览）</option>
-            <option value="sec">★ 专题 13 · 六下《圆扇形与圆柱圆锥》（新）</option>
-            <option value="seg">★ 专题 12 · 六上第4章《线段与角》（新）</option>
-            <option value="para">★ 专题 11 · 七下第16章《相交线与平行线》（新）</option>
+            <option value="overview" selected>🗺️ 00 · 知识依赖全景图（100% 全点亮）</option>
+            <option value="proj">★ 专题 14 · 九上第30章《投影与视图》（收官新）</option>
+            <option value="sec">专题 13 · 六下《圆扇形与圆柱圆锥》</option>
+            <option value="seg">专题 12 · 六上第4章《线段与角》</option>
+            <option value="para">专题 11 · 七下第16章《相交线与平行线》</option>
             <option value="coord">专题 10 · 八下第24章《平面直角坐标系》</option>
             <option value="motion">专题 09 · 七上第14章《图形的运动》</option>
             <option value="iso">专题 08 · 七下第18章《等腰与垂直平分线》</option>
@@ -106,12 +107,13 @@
           </div>
 
           <div class="roadmap-col is-current" data-roadmap-grade="9">
-            <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（中考压轴全通关！）</div>
+            <div class="text-xs font-bold mb-1">★ 第四阶 · 九年级（全部章节 100% 全满贯！）</div>
             <div class="text-xs leading-relaxed">
-              • <strong>✅ 九上 第28章《相似三角形》</strong>：A/8/母子/一线三等角相似<br>
-              • <strong>✅ 九上 第29章《三角初步》</strong>：锐角三角比、仰俯坡比、破斜为直与网格<br>
+              • <strong>✅ 九上 第28章《相似三角形》</strong> &amp; <strong>第29章《三角初步》</strong><br>
+              • <strong>🔥 九上 第30章《投影与视图》</strong>：平行/中心投影、三视图、标数极值<br>
               • <strong>✅ 九下 第31章《圆》</strong> &amp; <strong>综合压轴《动点最值》</strong><br>
               <div class="chip-row mt-2">
+                <button type="button" class="action-chip" data-topic-switch="proj">专题14：投影视图 →</button>
                 <button type="button" class="action-chip" data-topic-switch="trig">专题07：三角比 →</button>
                 <button type="button" class="action-chip" data-topic-switch="similarity">专题02：相似 →</button>
                 <button type="button" class="action-chip" data-topic-switch="circle">专题03：圆 →</button>
@@ -227,6 +229,201 @@
     </div>
 
     <!-- =====================================================================
+         TOPIC 14 PANE: 九上第 30 章《投影与视图》（P7 · 全学段 100% 收官）
+         ===================================================================== -->
+    <div id="topic-pane-proj" class="hidden">
+      <nav id="proj-stage-nav" class="stage-tabs" aria-label="投影与视图四关导航">
+        <button type="button" class="proj-stage-tab is-active" data-proj-stage="proj-stage-1">① 平行投影 vs 中心投影（逆推点光源）</button>
+        <button type="button" class="proj-stage-tab" data-proj-stage="proj-stage-2">② 3D 旋转 ↔ 三视图九字口诀 &amp; 虚实线</button>
+        <button type="button" class="proj-stage-tab" data-proj-stage="proj-stage-3">③ 3×3 积木堆叠：标数法求最多/最少</button>
+        <button type="button" class="proj-stage-tab" data-proj-stage="proj-stage-4">④ 投影与视图诊所（5道高频母题）</button>
+      </nav>
+
+      <!-- PROJ STAGE 1 -->
+      <section id="proj-stage-1" class="proj-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 动态光线与影子不变量</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动标杆 A/C 与点光源 S：一眼区分太阳平行投影与路灯中心投影！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-proj1-rays" class="action-chip is-active">☀️ 显示光线辅助线</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-proj1" aria-label="平行投影与中心投影互动实验画布"></canvas></div>
+            <div id="proj1-invariants" class="invariant-strip"></div>
+            <div id="proj1-snap-badge" class="snap-badge is-idle">🧲 拖动太阳高度角靠近 45° 自动磁吸，或拖动标杆穿过路灯正下方！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="proj1-mode-btn is-active" data-proj1-mode="parallel">☀️ 平行投影（太阳光）</button>
+              <button type="button" class="proj1-mode-btn" data-proj1-mode="central">💡 中心投影（路灯点光源）</button>
+            </div>
+            <div id="proj1-sun-wrap" class="slider-group">
+              <div class="slider-label"><span>太阳光线仰角 α</span><span id="proj1-sun-val" class="slider-val">52°</span></div>
+              <input id="proj1-sun-angle" type="range" min="18" max="82" step="1" value="52" />
+            </div>
+            <div id="proj1-lamp-wrap" class="slider-group hidden">
+              <div class="slider-label"><span>路灯高度 H</span><span id="proj1-lamp-h-val" class="slider-val">5.4 m</span></div>
+              <input id="proj1-lamp-h" type="range" min="3.6" max="7.2" step="0.2" value="5.4" />
+            </div>
+            <div class="chip-row">
+              <button type="button" id="btn-proj1-preset-45" class="action-chip">🧲 45° 影长=物高</button>
+              <button type="button" id="btn-proj1-preset-opp" class="action-chip">⚡ 路灯两侧反向影</button>
+              <button type="button" id="btn-proj1-preset-zero" class="action-chip">🎯 路灯正下方 0 影</button>
+            </div>
+            <div id="proj1-insight-box" class="callout-box"></div>
+            <div class="flex justify-end pt-2">
+              <button type="button" class="primary-next-btn" data-goto-proj-stage="proj-stage-2">下一关：3D 旋转与三视图九字口诀 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 结论速查 · 平行投影 vs 中心投影一眼判别法</summary>
+            <div class="drawer-body">
+              <ul class="space-y-1 text-xs leading-relaxed">
+                <li>• <strong>看影向</strong>：两根竖直标杆影子<strong>方向相反</strong> ⇒ 100% 是<strong>中心投影</strong>（路灯在两杆之间）。</li>
+                <li>• <strong>看比例</strong>：同一时刻 <code>物高₁/影长₁ = 物高₂/影长₂</code> ⇒ <strong>平行投影</strong>（太阳光）。</li>
+                <li>• <strong>找光源</strong>：把两根杆的“影端 → 杆顶”连线延长，<strong>交于一点</strong>即为点光源；<strong>互相平行</strong>即为太阳光。</li>
+              </ul>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 路灯中心投影相似求影长 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="proj1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- PROJ STAGE 2 -->
+      <section id="proj-stage-2" class="proj-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 3D 立体旋转 ↔ 三视图九字口诀 &amp; 虚实线打假</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动左侧 3D 几何体，对照右侧“长对正、高平齐、宽相等”与实线/虚线切换！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-proj2-align" class="action-chip is-active">📐 显示九字口诀对齐线</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-proj2" aria-label="3D立体与三视图实时联动画布"></canvas></div>
+            <div id="proj2-invariants" class="invariant-strip"></div>
+            <div id="proj2-snap-badge" class="snap-badge is-idle">🔄 在左侧画布按住拖拽可自由旋转 3D 视角！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="proj2-shape-btn is-active" data-proj2-shape="prism_front">正三棱柱(棱朝前·实线)</button>
+              <button type="button" class="proj2-shape-btn" data-proj2-shape="prism_back">正三棱柱(棱朝后·虚线)</button>
+              <button type="button" class="proj2-shape-btn" data-proj2-shape="cone">直圆锥(圆心必点)</button>
+              <button type="button" class="proj2-shape-btn" data-proj2-shape="cylinder_v">圆柱(竖放)</button>
+              <button type="button" class="proj2-shape-btn" data-proj2-shape="cylinder_h">圆柱(横卧)</button>
+              <button type="button" class="proj2-shape-btn" data-proj2-shape="combo">长方体+圆柱组合</button>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="action-chip" data-proj2-view="iso">🧊 等轴测</button>
+              <button type="button" class="action-chip" data-proj2-view="front">👁️ 对齐主视</button>
+              <button type="button" class="action-chip" data-proj2-view="left">👁️ 对齐左视</button>
+              <button type="button" class="action-chip" data-proj2-view="top">👁️ 对齐俯视</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>水平旋转角</span><span id="proj2-yaw-val" class="slider-val">32°</span></div>
+              <input id="proj2-yaw" type="range" min="-180" max="180" step="2" value="32" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>俯仰角</span><span id="proj2-pitch-val" class="slider-val">24°</span></div>
+              <input id="proj2-pitch" type="range" min="0" max="88" step="2" value="24" />
+            </div>
+            <div id="proj2-insight-box" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-proj-stage="proj-stage-1">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-proj-stage="proj-stage-3">下一关：积木堆叠标数求极值 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 结论速查 · 常见几何体三视图 &amp; 虚实线避坑速查表</summary>
+            <div class="drawer-body">
+              <ul class="space-y-1 text-xs leading-relaxed">
+                <li>• <strong>九字铁律</strong>：主俯<strong>长对正</strong>、主左<strong>高平齐</strong>、俯左<strong>宽相等</strong>（45° 折线等距转移）。</li>
+                <li>• <strong>实线 vs 虚线</strong>：当前视角看得见的轮廓棱画<strong>实线</strong>，被几何体挡住看不见的棱必须画<strong>虚线</strong>。</li>
+                <li>• <strong>圆锥 vs 圆柱 vs 球</strong>：圆锥俯视图是<strong>带圆心点的圆</strong>，圆柱俯视图是<strong>空心圆</strong>，球体三视图全是<strong>空心圆</strong>。</li>
+              </ul>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 三视图“长/高/宽”对应关系交互填空</summary>
+            <div class="drawer-body" id="proj2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- PROJ STAGE 3 -->
+      <section id="proj-stage-3" class="proj-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 3×3 积木堆叠双向实验室 &amp; 标数法求“最多/最少”</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">点击 3×3 俯视图格子增高积木，亲眼见证“立体块数变了但三视图纹丝不动”！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-proj3-clear" class="action-chip">↺ 重置当前积木</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-proj3" aria-label="3x3积木立体与三视图联动画布"></canvas></div>
+            <div id="proj3-invariants" class="invariant-strip"></div>
+            <div id="proj3-snap-badge" class="snap-badge is-idle">🧱 点击右侧俯视图格子修改每一柱的高度！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="proj3-mode-btn is-active" data-proj3-puzzle="shanghai_classic">📌 题型1：主+俯反推极值</button>
+              <button type="button" class="proj3-mode-btn" data-proj3-puzzle="dual_view">🔥 题型2：主+左反推极值</button>
+              <button type="button" class="proj3-mode-btn" data-proj3-puzzle="free">🎲 自由搭建积木</button>
+            </div>
+            <div id="proj3-extreme-btns" class="chip-row">
+              <button type="button" id="btn-proj3-max" class="action-chip">📈 一键构造【最多】方案</button>
+              <button type="button" id="btn-proj3-min" class="action-chip">📉 一键构造【最少】方案</button>
+            </div>
+            <div>
+              <div class="text-xs font-bold mb-2">俯视图交互标数板（点击格子 +1，后排在上、前排在下）：</div>
+              <div id="proj3-grid-pad"></div>
+            </div>
+            <div id="proj3-insight-box" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-proj-stage="proj-stage-2">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-proj-stage="proj-stage-4">进入投影与视图实战诊所 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 俯视图标数法求极值交互填空</summary>
+            <div class="drawer-body" id="proj3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- PROJ STAGE 4 -->
+      <section id="proj-stage-4" class="proj-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 九上/中考投影与视图高频母题诊所</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">墙面折影 · 路灯相似 · 虚实线圆心 · 标数极值 · 读数算体积</h2>
+          </div>
+          <span id="proj-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="proj-clinic-pills" class="chip-row mb-3"></div>
+        <div id="proj-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
          TOPIC 13 PANE: 六下第 6 & 8 章《圆扇形与圆柱圆锥度量》（P6）
          ===================================================================== -->
     <div id="topic-pane-sec" class="hidden">
@@ -277,7 +474,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 推导 S = ½lr 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 推导 S = ½lr 交互填空</summary>
             <div class="drawer-body" id="sec1-proof-scaffold"></div>
           </details>
         </div>
@@ -318,7 +515,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 橄榄叶容斥推导交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 橄榄叶容斥推导交互填空</summary>
             <div class="drawer-body" id="sec2-proof-scaffold"></div>
           </details>
         </div>
@@ -366,7 +563,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 圆锥核心桥梁公式交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 圆锥核心桥梁公式交互填空</summary>
             <div class="drawer-body" id="sec3-proof-scaffold"></div>
           </details>
         </div>
@@ -436,7 +633,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 双中点不变量 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 双中点不变量 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="seg1-proof-scaffold"></div>
           </details>
         </div>
@@ -482,7 +679,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 同角余角相等 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 同角余角相等 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="seg2-proof-scaffold"></div>
           </details>
         </div>
@@ -526,7 +723,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 钟表公式推导交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 钟表公式推导交互填空</summary>
             <div class="drawer-body" id="seg3-proof-scaffold"></div>
           </details>
         </div>
@@ -597,7 +794,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 同旁内角互补证平行 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 同旁内角互补证平行 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="par1-proof-scaffold"></div>
           </details>
         </div>
@@ -635,7 +832,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 猪蹄型拐点证明 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 猪蹄型拐点证明 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="par2-proof-scaffold"></div>
           </details>
         </div>
@@ -670,7 +867,7 @@
         </div>
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 互逆命题改写与辨析交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 互逆命题改写与辨析交互填空</summary>
             <div class="drawer-body" id="par3-proof-scaffold"></div>
           </details>
         </div>
@@ -762,14 +959,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 象限符号、坐标轴边界与对称口诀速查</summary>
+            <summary>📚 结论速查 · 象限符号、坐标轴边界与对称口诀速查</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>坐标轴边界避坑</strong>：x 轴上的点纵坐标为 0，y 轴上的点横坐标为 0，<strong>坐标轴上的点不属于任何象限</strong>！</p>
               <p>• <strong>对称口诀</strong>：关于谁对称，谁不变（另一个变号）；关于原点对称，横纵全变号！</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + 对称点求参数 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 对称点求参数 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="crd1-proof-scaffold"></div>
           </details>
         </div>
@@ -829,7 +1026,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 一线三垂直证 (−b, a) ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 一线三垂直证 (−b, a) ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="crd2-proof-scaffold"></div>
           </details>
         </div>
@@ -873,7 +1070,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 对角线中点公式推导 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 对角线中点公式推导 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="crd3-proof-scaffold"></div>
           </details>
         </div>
@@ -981,7 +1178,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 绕顶点旋转 60° 证等边 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 绕顶点旋转 60° 证等边 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="mot1-proof-scaffold"></div>
           </details>
         </div>
@@ -1053,14 +1250,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · “轴对称图形” vs “两个图形成轴对称”区别</summary>
+            <summary>📚 结论速查 · “轴对称图形” vs “两个图形成轴对称”区别</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>轴对称图形</strong>：针对<strong>1 个图形</strong>自身（如等腰三角形、矩形、圆）。</p>
               <p>• <strong>成轴对称</strong>：针对<strong>2 个图形</strong>之间的位置关系（如折纸前后的两个三角形）。</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + 轴对称性质 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 轴对称性质 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="mot2-proof-scaffold"></div>
           </details>
         </div>
@@ -1122,7 +1319,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级脚手架 + 双中垂线反找旋转中心 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 双中垂线反找旋转中心 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="mot3-proof-scaffold"></div>
           </details>
         </div>
@@ -1226,7 +1423,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 等腰三角形无图分类讨论“三必查”清单</summary>
+            <summary>📚 结论速查 · 等腰三角形无图分类讨论“三必查”清单</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>一查边（腰/底未明）</strong>：分两种情况，务必用“两腰之和 &gt; 底边”筛掉假解（如 <code>4, 4, 9</code> 必舍！）。</p>
               <p class="mb-1.5">• <strong>二查角（顶/底未明）</strong>：锐角（≠60°）双解；直角或钝角（≥90°）只能做顶角，唯一解。</p>
@@ -1234,7 +1431,7 @@
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + “等边对等角 &amp; 三线合一” ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + “等边对等角 &amp; 三线合一” ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="iso1-proof-scaffold"></div>
           </details>
         </div>
@@ -1295,7 +1492,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · “知二推一”黄金三角（角平分线 · 平行线 · 等腰）</summary>
+            <summary>📚 结论速查 · “知二推一”黄金三角（角平分线 · 平行线 · 等腰）</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>角平分线 + 平行线 ⇒ 等腰三角形</strong>（内错角传等角，等角对等边）。</p>
               <p class="mb-1.5">• <strong>角平分线 + 等腰三角形 ⇒ 平行线</strong>（等边对等角，内错角相等证平行）。</p>
@@ -1303,7 +1500,7 @@
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + “角平分线+平行线周长转化” ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + “角平分线+平行线周长转化” ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="iso2-proof-scaffold"></div>
           </details>
         </div>
@@ -1379,14 +1576,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 垂直平分线 vs 角平分线“双胞胎定理”对比</summary>
+            <summary>📚 结论速查 · 垂直平分线 vs 角平分线“双胞胎定理”对比</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>垂直平分线</strong>：线上的点到<strong>线段两端点</strong>距离相等（<code>PA = PB</code>），三线交点为<strong>外心</strong>（外接圆圆心，到三顶点等距）。</p>
               <p>• <strong>角平分线</strong>：线上的点到<strong>角的两边</strong>垂距相等（<code>PD = PE</code>），三线交点为<strong>内心</strong>（内切圆圆心，到三边等距）。</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + “垂直平分线周长转化” ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + “垂直平分线周长转化” ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="iso3-proof-scaffold"></div>
           </details>
         </div>
@@ -1503,7 +1700,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 30° / 45° / 60° 特殊角速记口诀表（含沪教版 cot）</summary>
+            <summary>📚 结论速查 · 30° / 45° / 60° 特殊角速记口诀表（含沪教版 cot）</summary>
             <div class="drawer-body">
               <div style="overflow-x:auto;">
                 <table class="compare-table">
@@ -1526,7 +1723,7 @@
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + “为什么三角比只与角有关” ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + “为什么三角比只与角有关” ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="trig1-proof-scaffold"></div>
           </details>
         </div>
@@ -1633,7 +1830,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 上海应用题“三大易错角”避坑对照表</summary>
+            <summary>📚 结论速查 · 上海应用题“三大易错角”避坑对照表</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>俯角 ≠ 与塔身夹角</strong>：仰角/俯角一律是视线与<strong>水平线</strong>的夹角；由内错角相等得“塔顶看地面的俯角 = 地面看塔顶的仰角”。</p>
               <p class="mb-1.5">• <strong>坡度 i ≠ sin α</strong>：坡度/坡比永远是 <code>i = h / l = tan α</code>（铅直高 : 水平宽），遇到 <code>1:2.4</code>、<code>1:0.75</code> 立刻联想到 <code>5-12-13</code> 和 <code>3-4-5</code>！</p>
@@ -1641,7 +1838,7 @@
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级脚手架 + 双观测点求塔高 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 双观测点求塔高 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="trig2-proof-scaffold"></div>
           </details>
         </div>
@@ -1711,7 +1908,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 30°/45° 斜三角形作高求解 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 30°/45° 斜三角形作高求解 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="trig3-proof-scaffold"></div>
           </details>
         </div>
@@ -1826,14 +2023,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 上海必背 5 组经典勾股数 &amp; 常见倍数变式</summary>
+            <summary>📚 结论速查 · 上海必背 5 组经典勾股数 &amp; 常见倍数变式</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>核心勾股数</strong>：<code>3-4-5</code>（倍数 <code>6-8-10</code>、<code>9-12-15</code>）、<code>5-12-13</code>、<code>7-24-25</code>、<code>8-15-17</code>、<code>9-40-41</code>。</p>
               <p>• <strong>无图双解口诀</strong>：只要看到“直角三角形两边为 m、n（m &lt; n）求第三边”，立刻检验 n 是否能当斜边——一定有 <strong><code>√(m²+n²)</code> 和 <code>√(n²-m²)</code></strong> 两个答案！</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 等面积法证勾股 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 等面积法证勾股 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="rt1-proof-scaffold"></div>
           </details>
         </div>
@@ -1902,14 +2099,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 直角三角形常用“遇中点 / 遇 30°”辅助线速查</summary>
+            <summary>📚 结论速查 · 直角三角形常用“遇中点 / 遇 30°”辅助线速查</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>见直角 + 斜边中点</strong> ⇒ 立刻连斜边中线，拆成两个等腰三角形（与九下“直径所对 90° 圆周角”完全同源！）。</p>
               <p>• <strong>见 30° / 45° / 60° 特殊角</strong> ⇒ 遇斜三角形作垂线切出直角三角形，秒用 <code>1 : √3 : 2</code> 或 <code>1 : 1 : √2</code> 边长比！</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 30° 对边等于斜边一半 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 30° 对边等于斜边一半 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="rt2-proof-scaffold"></div>
           </details>
         </div>
@@ -1979,7 +2176,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 长方体最短展开证明 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 长方体最短展开证明 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="rt3-proof-scaffold"></div>
           </details>
         </div>
@@ -2085,7 +2282,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 矩 / 菱 / 正从“平行四边形”出发的判定速查表</summary>
+            <summary>📚 结论速查 · 矩 / 菱 / 正从“平行四边形”出发的判定速查表</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• <strong>平行四边形 → 矩形</strong>：① 有一个角是 <code>90°</code>；② 两条对角线<strong>相等</strong>（<code>AC = BD</code>）。</p>
               <p class="mb-1.5">• <strong>平行四边形 → 菱形</strong>：① 有一组邻边<strong>相等</strong>；② 两条对角线<strong>互相垂直</strong>（<code>AC ⊥ BD</code>）。</p>
@@ -2093,7 +2290,7 @@
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + “对角线相等 ⇒ 矩形” ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + “对角线相等 ⇒ 矩形” ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="quad1-proof-scaffold"></div>
           </details>
         </div>
@@ -2141,7 +2338,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 上海中考“中点四边形”易混对照表（别被外框骗了！）</summary>
+            <summary>📚 结论速查 · 上海中考“中点四边形”易混对照表（别被外框骗了！）</summary>
             <div class="drawer-body">
               <p class="mb-1.5">• 顺次连<strong>矩形</strong>四边中点 ⇒ <strong>菱形</strong>（不是矩形！因为矩形对角线相等但不垂直）；</p>
               <p class="mb-1.5">• 顺次连<strong>菱形</strong>四边中点 ⇒ <strong>矩形</strong>（不是菱形！因为菱形对角线垂直但不相等）；</p>
@@ -2149,7 +2346,7 @@
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 中位线证中点四边形 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 中位线证中点四边形 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="quad2-proof-scaffold"></div>
           </details>
         </div>
@@ -2231,7 +2428,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 正方形 45° 半角模型 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 正方形 45° 半角模型 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="quad3-proof-scaffold"></div>
           </details>
         </div>
@@ -2322,14 +2519,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 将军饮马两大母题对比（同侧求和 vs 异侧求差）</summary>
+            <summary>📚 结论速查 · 将军饮马两大母题对比（同侧求和 vs 异侧求差）</summary>
             <div class="drawer-body">
               <p class="mb-2">• <strong>同侧求【和最小】<code>PA + PB</code></strong>：作对称把同侧变<strong>异侧</strong>，连结 <code>AB'</code> 交河岸得最小值（两点之间线段最短）。</p>
               <p>• <strong>同侧求【差最大】<code>|PA - PB|</code></strong>：利用三角形两边之差小于第三边 <code>|PA - PB| ≤ AB</code>，直接连结 <code>AB</code> 延长交河岸（三点共线取得最大值 <code>AB</code>），<strong>不需要对称</strong>！若两点在异侧求差最大，才先对称到同侧！</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 将军饮马 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 将军饮马 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="ext1-proof-scaffold"></div>
           </details>
         </div>
@@ -2380,14 +2577,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 上海中考两大“隐圆触发信号”速查</summary>
+            <summary>📚 结论速查 · 上海中考两大“隐圆触发信号”速查</summary>
             <div class="drawer-body">
               <p class="mb-2">1. <strong>定点定长信号</strong>：折叠（<code>AB' = AB</code>）、旋转（<code>OP' = OP</code>）、等腰动腰，只要一个动点到定点的距离不变 ⇒ 立刻锁定圆心和半径！</p>
               <p>2. <strong>定弦定角信号</strong>：线段 <code>AB</code> 固定且动点满足 <code>∠APB = 90°</code>（或恒定 60°/120°）⇒ 90° 时圆心就在 <code>AB</code> 中点，半径 <code>R = ½AB</code>！</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 一箭穿心 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 一箭穿心 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="ext2-proof-scaffold"></div>
           </details>
         </div>
@@ -2453,7 +2650,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 胡不归（直线动点）vs 阿氏圆（圆上动点）辨析</summary>
+            <summary>📚 结论速查 · 胡不归（直线动点）vs 阿氏圆（圆上动点）辨析</summary>
             <div class="drawer-body">
               <p class="mb-2">遇到形如 <code>PA + k·PB</code>（或先提公因式把系数化到 <code>0 &lt; k &lt; 1</code>）的加权最值题，先看<strong>动点 P 在哪条轨道上</strong>：</p>
               <p>• <strong>动点 P 在直线上</strong> ⇒ <strong>胡不归</strong>（构角 <code>sin α = k</code>，转化为垂线段最短）；<br>
@@ -2461,7 +2658,7 @@
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 胡不归 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 胡不归 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="ext3-proof-scaffold"></div>
           </details>
         </div>
@@ -2577,14 +2774,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 垂径定理“知二推三”与易错反例速查</summary>
+            <summary>📚 结论速查 · 垂径定理“知二推三”与易错反例速查</summary>
             <div class="drawer-body">
               <p class="mb-2">一条直线若具备以下 5 个条件中的<strong>任意 2 个</strong>：① 过圆心、② 垂直于弦、③ 平分弦、④ 平分劣弧、⑤ 平分优弧，即可推出其余 3 个。</p>
               <p>⚠️ <strong>唯一例外（反例）</strong>：当已知条件是“① 过圆心 + ③ 平分弦”时，被平分的弦<strong>不能是直径</strong>！点击上方「🚫 反例」标签，把两条直径转到 52°，它们在圆心 O 互相平分，但绝不垂直。</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 拱桥方程 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 拱桥方程 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="cir1-proof-scaffold"></div>
           </details>
         </div>
@@ -2645,14 +2842,14 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📚 范希尔抽屉 ① · 核心不变量与“无图圆周角双解”特例对比</summary>
+            <summary>📚 结论速查 · 核心不变量与“无图圆周角双解”特例对比</summary>
             <div class="drawer-body">
               <p class="mb-2"><strong>核心不变量</strong>：在同圆中，只要点 P 在优弧 AB 上滑动，<code>∠APB ÷ ∠AOB = 0.50</code> 恒定不变；一旦跨过 A 或 B 滑进劣弧，立刻切换为互补角 <code>180° - ½∠AOB</code>。</p>
               <p>⚠️ <strong>特例陷阱</strong>：一条非直径弦把圆分成一优一劣两条弧，因此“长为 R 的弦（圆心角 60°）所对的圆周角”必有 <strong>30° 或 150°</strong> 两解；唯独<strong>直径（180°）</strong>两半弧都是半圆，圆周角唯一为 <strong>90°</strong>！</p>
             </div>
           </details>
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 ② · 3 级辅助线脚手架 + 圆周角定理 ∵/∴ 交互填空证明</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 圆周角定理 ∵/∴ 交互填空证明</summary>
             <div class="drawer-body" id="cir2-proof-scaffold"></div>
           </details>
         </div>
@@ -2739,7 +2936,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 切线长 HL 全等 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 切线长 HL 全等 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="cir3-proof-scaffold"></div>
           </details>
         </div>
@@ -3288,7 +3485,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>🪜 范希尔抽屉 · 3 级辅助线脚手架 + 手拉手 SAS 全等 ∵/∴ 交互填空</summary>
+            <summary>🪜 证明脚手架 · 3 级辅助线脚手架 + 手拉手 SAS 全等 ∵/∴ 交互填空</summary>
             <div class="drawer-body" id="s2-hand-proof-scaffold"></div>
           </details>
         </div>
@@ -3371,6 +3568,7 @@
   <script src="./parallel.js"></script>
   <script src="./segment.js"></script>
   <script src="./sector.js"></script>
+  <script src="./projection.js"></script>
   <script src="./framework.js"></script>
 </body>
 </html>
