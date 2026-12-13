@@ -245,7 +245,9 @@ code {
 .par-stage-tab,
 .seg-stage-tab,
 .sec-stage-tab,
-.proj-stage-tab {
+.proj-stage-tab,
+.q24-stage-tab,
+.tp-stage-tab {
   appearance: none;
   border: 1px solid var(--border);
   background: var(--card);
@@ -272,7 +274,9 @@ code {
 .par-stage-tab:hover,
 .seg-stage-tab:hover,
 .sec-stage-tab:hover,
-.proj-stage-tab:hover {
+.proj-stage-tab:hover,
+.q24-stage-tab:hover,
+.tp-stage-tab:hover {
   color: var(--foreground);
   background: var(--secondary);
 }
@@ -290,7 +294,9 @@ code {
 .par-stage-tab.is-active,
 .seg-stage-tab.is-active,
 .sec-stage-tab.is-active,
-.proj-stage-tab.is-active {
+.proj-stage-tab.is-active,
+.q24-stage-tab.is-active,
+.tp-stage-tab.is-active {
   background: var(--primary);
   color: var(--primary-foreground);
   border-color: var(--primary);
@@ -398,6 +404,11 @@ code {
 .proj1-mode-btn,
 .proj2-shape-btn,
 .proj3-mode-btn,
+.q24-2-mode-btn,
+.q24-3-mode-btn,
+.tp1-mode-btn,
+.tp2-model-btn,
+.tp3-view-btn,
 .fw-spine-btn,
 .clinic-pill-btn {
   appearance: none;
@@ -472,6 +483,11 @@ code {
 .proj1-mode-btn:hover,
 .proj2-shape-btn:hover,
 .proj3-mode-btn:hover,
+.q24-2-mode-btn:hover,
+.q24-3-mode-btn:hover,
+.tp1-mode-btn:hover,
+.tp2-model-btn:hover,
+.tp3-view-btn:hover,
 .fw-spine-btn:hover,
 .clinic-pill-btn:hover {
   filter: brightness(0.96);
@@ -542,6 +558,11 @@ code {
 .proj1-mode-btn.is-active,
 .proj2-shape-btn.is-active,
 .proj3-mode-btn.is-active,
+.q24-2-mode-btn.is-active,
+.q24-3-mode-btn.is-active,
+.tp1-mode-btn.is-active,
+.tp2-model-btn.is-active,
+.tp3-view-btn.is-active,
 .fw-spine-btn.is-active,
 .clinic-pill-btn.is-active {
   background: var(--primary);

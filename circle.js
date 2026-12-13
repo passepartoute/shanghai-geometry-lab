@@ -357,6 +357,8 @@
     if (quickSel && quickSel.value !== topic) quickSel.value = topic;
 
     const paneOverview = document.getElementById('topic-pane-overview');
+    const paneQuad24 = document.getElementById('topic-pane-quad24');
+    const paneTripoly = document.getElementById('topic-pane-tripoly');
     const paneProj = document.getElementById('topic-pane-proj');
     const paneSec = document.getElementById('topic-pane-sec');
     const paneSeg = document.getElementById('topic-pane-seg');
@@ -382,13 +384,15 @@
         'is-current',
         topic === 'overview' ||
           ((topic === 'seg' || topic === 'sec') && g === '6') ||
-          ((topic === 'congruence' || topic === 'iso' || topic === 'motion' || topic === 'para') && g === '7') ||
-          ((topic === 'quad' || topic === 'rt' || topic === 'coord') && g === '8') ||
-          ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum' || topic === 'proj') && g === '9')
+          ((topic === 'congruence' || topic === 'iso' || topic === 'motion' || topic === 'para' || topic === 'tripoly') && g === '7') ||
+          ((topic === 'quad' || topic === 'rt' || topic === 'coord' || topic === 'tripoly') && g === '8') ||
+          ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum' || topic === 'proj' || topic === 'quad24') && g === '9')
       );
     });
 
     paneOverview?.classList.toggle('hidden', topic !== 'overview');
+    paneQuad24?.classList.toggle('hidden', topic !== 'quad24');
+    paneTripoly?.classList.toggle('hidden', topic !== 'tripoly');
     paneProj?.classList.toggle('hidden', topic !== 'proj');
     paneSec?.classList.toggle('hidden', topic !== 'sec');
     paneSeg?.classList.toggle('hidden', topic !== 'seg');
@@ -409,9 +413,27 @@
       if (titleEl) titleEl.textContent = '沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！';
       if (subEl) {
         subEl.innerHTML =
-          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 14 大互动实验室（六至九年级 15/15 章节 100% 全满贯！）。';
+          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 16 大互动实验室（全学段 18 节点 100% 全点亮！）。';
       }
-      if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（16 节点 100% 全点亮 · 35 条前置依赖链）';
+      if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（18 节点 100% 全点亮 · 42 条前置依赖链）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'quad24') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 上海中考 24 题压轴专题 15';
+      if (titleEl) titleEl.textContent = '二次函数与几何综合：铅垂高面积极值 · 两圆一线/两线一圆 · 相似双解';
+      if (subEl) {
+        subEl.innerHTML =
+          '专攻<strong>上海中考 24 题函数几何压轴大题</strong>！拖动抛物线动点实时绘制铅垂高面积抛物线、用两圆一线（自动标记共线伪解）与两线一圆秒杀等腰/直角存在性，彻底根治相似双解漏算！';
+      }
+      if (locEl) locEl.textContent = '当前坐标：中考 24 题压轴《二次函数与几何综合》';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'tripoly') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 七下/八下倒角专题 16';
+      if (titleEl) titleEl.textContent = '三角形基础与多边形倒角：折棒反例 · 飞镖8字双角分 · 外角和缩聚 360°';
+      if (subEl) {
+        subEl.innerHTML =
+          '补细<strong>七下 17.1–17.2 与八下 23.1</strong>高频期中期末考点！用折棒反例吃透三边关系、用撕拼动画一步证内角和与外角定理、玩转飞镖/8字/双角平分线倒角，以及多边形 360° 外角缩聚与“少算内角”破题！';
+      }
+      if (locEl) locEl.textContent = '当前坐标：七下 17.1–17.2 & 八下 23.1《三角形基础与多边形倒角》';
       window.dispatchEvent(new Event('themechange'));
     } else if (topic === 'proj') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 九上新增专题 14';

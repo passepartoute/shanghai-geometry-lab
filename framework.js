@@ -149,12 +149,30 @@
       ]
     },
 
-    // Col 3: Grade 8
+    // Col 3: Grade 8 & Angle-Chasing Bridge
+    {
+      id: 'n_tripoly',
+      col: 3,
+      x: 500,
+      y: 106,
+      grade: '七下/八下 倒角基础',
+      title: '三角形与多边形倒角',
+      shortSub: '三边 · 飞镖8字 · 360°',
+      topicKey: 'tripoly',
+      topicLabel: '专题 16 · 三角形与多边形倒角实验室',
+      spines: ['proof', 'calc'],
+      summary: '打通七下 17.1–17.2 与八下 23.1：用折棒反例吃透三边关系，用动态倒角秒杀飞镖/8字/双角平分线，并动画演绎多边形内角和与外角和恒 360°！',
+      keyPoints: [
+        '三边关系折棒反例与绝对值化简',
+        '8字、飞镖、双内/内外角平分线四大高频倒角模型',
+        '多边形内角和 (n−2)×180°、外角和恒 360° 与少算内角破题'
+      ]
+    },
     {
       id: 'n_quad',
       col: 3,
       x: 500,
-      y: 126,
+      y: 204,
       grade: '八下 第23章',
       title: '四边形',
       shortSub: '矩菱正 · 中位线 · 半角',
@@ -172,7 +190,7 @@
       id: 'n_rt',
       col: 3,
       x: 500,
-      y: 260,
+      y: 302,
       grade: '八上 第22章',
       title: '直角△与勾股',
       shortSub: '勾股 · 斜边中线 · 30°',
@@ -190,7 +208,7 @@
       id: 'n_coord',
       col: 3,
       x: 500,
-      y: 394,
+      y: 400,
       grade: '八下 第24章',
       title: '平面直角坐标系',
       shortSub: '对称坐标 · 距离 · 中点',
@@ -283,7 +301,7 @@
       id: 'n_ext',
       col: 5,
       x: 900,
-      y: 192,
+      y: 132,
       grade: '中考 18 / 24 压轴',
       title: '动点最值压轴',
       shortSub: '将军饮马 · 隐圆 · 胡不归',
@@ -298,10 +316,28 @@
       ]
     },
     {
+      id: 'n_quad24',
+      col: 5,
+      x: 900,
+      y: 266,
+      grade: '中考 24 题压轴',
+      title: '二次函数与几何综合',
+      shortSub: '铅垂高 · 两圆一线 · 相似',
+      topicKey: 'quad24',
+      topicLabel: '专题 15 · 二次函数与几何综合实验室',
+      spines: ['calc', 'exam'],
+      summary: '上海中考 24 题函数几何综合压轴：融合铅垂高面积极值、两圆一线找等腰（剔除共线伪解）、两线一圆找直角与相似对应边双解分类！',
+      keyPoints: [
+        '铅垂法求面积最大值：S = ½ × 水平宽 × 铅垂高（中点取最值）',
+        '等腰存在性（两圆一线防共线）& 直角存在性（两线一圆 90°）',
+        '相似存在性对应边双解翻转 & 平行四边形对角线中点秒杀'
+      ]
+    },
+    {
       id: 'n_exam23',
       col: 5,
       x: 900,
-      y: 332,
+      y: 400,
       grade: '中考 23 / 25 压轴',
       title: '几何证明与动态综合',
       shortSub: '倒角 · 比例 · 分类讨论',
@@ -327,6 +363,7 @@
     { from: 'n_cyl', to: 'n_proj', why: '常见几何体结构直觉是三视图画法与立体还原的空间前置' },
 
     // From Grade 7
+    { from: 'n_para', to: 'n_tripoly', why: '过顶点作平行线利用内错角/同位角一步证出三角形内角和 180° 与外角定理' },
     { from: 'n_para', to: 'n_cong', why: '平行线的同位角/内错角提供等角条件，且 ∵/∴ 演绎格式在此全面落地' },
     { from: 'n_trans', to: 'n_cong', why: '旋转(手拉手)、翻折(截长补短)、中心对称(倍长中线)直接生成全等辅助线' },
     { from: 'n_cong', to: 'n_iso', why: '用全等三角形证明“等边对等角”“三线合一”及中垂线性质定理' },
@@ -334,6 +371,7 @@
     { from: 'n_para', to: 'n_quad', why: '平行四边形定义与对边平行性质、内错角倒角均直接源于平行线' },
 
     // Into Grade 8
+    { from: 'n_tripoly', to: 'n_quad', why: '多边形内角和 (n−2)×180° 与外角和 360° 是四边形角度计算的直接前置' },
     { from: 'n_cong', to: 'n_quad', why: '平行四边形对边/对角/对角线平分及半角模型全靠全等三角形证明' },
     { from: 'n_trans', to: 'n_quad', why: '平行四边形是中心对称图形；矩形折纸(轴对称)与正方形 45° 半角(旋转)全靠变换' },
     { from: 'n_cong', to: 'n_rt', why: 'HL 判定升级自一般全等；赵爽弦图用 4 个全等直角△重排证明勾股定理' },
@@ -359,6 +397,12 @@
     { from: 'n_trig', to: 'n_ext', why: '胡不归 PA+k·PB 用 sin α = k 构造垂线段转化加权线段' },
     { from: 'n_cir9', to: 'n_ext', why: '定点定长与 90° 定弦定角构造隐圆，利用圆外/圆内点到圆最值 d ± r 一箭穿心' },
     { from: 'n_coord', to: 'n_ext', why: '中考 24 题在抛物线/坐标系中找动点最值与将军饮马交点坐标' },
+
+    { from: 'n_coord', to: 'n_quad24', why: '铅垂高坐标差、两点距离、对角线中点公式是二次函数综合题的底层引擎' },
+    { from: 'n_iso', to: 'n_quad24', why: '两圆一线（圆心半径与垂直平分线）直接解决抛物线等腰三角形存在性' },
+    { from: 'n_rt', to: 'n_quad24', why: '勾股方程与两线一圆（直径 90°）直接解决抛物线直角三角形存在性' },
+    { from: 'n_sim', to: 'n_quad24', why: '相似对应边双解翻转是上海中考 24 题压轴第 (3) 问核心拉分点' },
+    { from: 'n_cir9', to: 'n_quad24', why: '直径所对圆周角 90° 与圆方程是“两圆一线 / 两线一圆”的几何实质' },
 
     { from: 'n_quad', to: 'n_exam23', why: '中考 23 题高频以平行四边形/矩菱正为载体考察证明与辅助线' },
     { from: 'n_sim', to: 'n_exam23', why: '中考 23/25 题求线段乘积式、函数解析式与存在性讨论的核心武器' },
@@ -386,7 +430,7 @@
   }
 
   const fwState = {
-    selectedId: 'n_proj',
+    selectedId: 'n_quad24',
     spine: 'all', // 'all' | 'proof' | 'calc' | 'exam' | 'labs'
     traceDeep: true, // true = highlight full ancestor/descendant chain; false = direct neighbors only
     mastered: loadMastered()

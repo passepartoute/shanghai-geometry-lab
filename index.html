@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 全学段知识依赖全景图 &amp; 十四大互动实验室</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，100%覆盖六至九年级全部15章与中考压轴，共14大互动实验室与全学段知识依赖全景图谱。" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-2" />
+  <title>沪教版初中几何互动精讲平台 · 全学段知识依赖全景图 &amp; 十六大互动实验室</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，100%覆盖六至九年级全部章节与中考24/25压轴，共16大互动实验室与全学段知识依赖全景图谱。" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-3" />
 </head>
 <body>
   <main class="app-shell">
@@ -14,7 +14,7 @@
       <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 全学段知识依赖框架</div>
       <h1 id="page-main-title" class="page-title">沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 14 大互动实验室（六至九年级 15/15 章节 100% 全满贯！）。
+        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 16 大互动实验室（全学段 18 节点 100% 全点亮！）。
       </p>
 
       <div class="header-bar">
@@ -23,8 +23,10 @@
             ← 返回知识依赖全景图
           </button>
           <select id="topic-quick-select" class="topic-quick-select" aria-label="快速切换知识全景图或互动专题实验室">
-            <option value="overview" selected>🗺️ 00 · 知识依赖全景图（100% 全点亮）</option>
-            <option value="proj">★ 专题 14 · 九上第30章《投影与视图》（收官新）</option>
+            <option value="overview" selected>🗺️ 00 · 知识依赖全景图（18 节点全点亮）</option>
+            <option value="quad24">★ 专题 15 · 中考24题压轴《二次函数与几何综合》（新）</option>
+            <option value="tripoly">★ 专题 16 · 七/八下《三角形基础与多边形倒角》（新）</option>
+            <option value="proj">专题 14 · 九上第30章《投影与视图》</option>
             <option value="sec">专题 13 · 六下《圆扇形与圆柱圆锥》</option>
             <option value="seg">专题 12 · 六上第4章《线段与角》</option>
             <option value="para">专题 11 · 七下第16章《相交线与平行线》</option>
@@ -225,6 +227,347 @@
             </div>
           </details>
         </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 15 PANE: 上海中考 24 题压轴《二次函数与几何综合》
+         ===================================================================== -->
+    <div id="topic-pane-quad24" class="hidden">
+      <nav id="q24-stage-nav" class="stage-tabs" aria-label="二次函数与几何综合四关导航">
+        <button type="button" class="q24-stage-tab is-active" data-q24-stage="q24-stage-1">① 铅垂高 × 水平宽面积极值曲线</button>
+        <button type="button" class="q24-stage-tab" data-q24-stage="q24-stage-2">② 等腰(两圆一线) &amp; 直角(两线一圆)</button>
+        <button type="button" class="q24-stage-tab" data-q24-stage="q24-stage-3">③ 相似双解翻转 &amp; 平行四边形中点</button>
+        <button type="button" class="q24-stage-tab" data-q24-stage="q24-stage-4">④ 中考 24 题压轴诊所（5道母题）</button>
+      </nav>
+
+      <!-- Q24 STAGE 1 -->
+      <section id="q24-stage-1" class="q24-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 抛物线面积压轴（铅垂法）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动抛物线红点 P，观察铅垂高 PQ 与右侧面积曲线在中点 x = 2 处同时冲顶！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-q24-1-tan" class="action-chip is-active">📐 显示切线 ∥ BC</button>
+            <button type="button" id="btn-q24-1-curve" class="action-chip is-active">📈 显示面积曲线</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-q24-1" aria-label="铅垂高面积极值互动实验画布"></canvas></div>
+            <div id="q24-1-invariants" class="invariant-strip"></div>
+            <div id="q24-1-snap" class="snap-badge is-idle">🧲 拖动红点 P 靠近 x = 2.00 自动磁吸到最大值！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="slider-group">
+              <div class="slider-label"><span>动点 P 横坐标</span><span id="q24-1-xp-val" class="slider-val">xP = 1.20</span></div>
+              <input id="q24-1-xp" type="range" min="0.15" max="3.85" step="0.05" value="1.2" />
+            </div>
+            <div class="chip-row">
+              <button type="button" id="btn-q24-1-max" class="action-chip">🧲 一键磁吸最大值 (x = 2)</button>
+            </div>
+            <div id="q24-1-insight" class="callout-box"></div>
+            <div class="flex justify-end pt-2">
+              <button type="button" class="primary-next-btn" data-goto-q24-stage="q24-stage-2">下一关：两圆一线 &amp; 两线一圆 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 铅垂法面积公式 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="q24-1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Q24 STAGE 2 -->
+      <section id="q24-stage-2" class="q24-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 几何存在性画图通法（不重不漏！）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">用“两圆一线”找等腰（剔除共线伪解）、用“两线一圆”找直角！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-q24-2-trap" class="action-chip">⚠️ 演示“三点共线伪解”陷阱</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-q24-2" aria-label="两圆一线与两线一圆存在性画布"></canvas></div>
+            <div id="q24-2-invariants" class="invariant-strip"></div>
+            <div id="q24-2-snap" class="snap-badge is-idle">点击右侧候选交点，实时检验等腰或直角！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="q24-2-mode-btn is-active" data-q24-2-mode="iso">⭕ 等腰△：两圆一线法</button>
+              <button type="button" class="q24-2-mode-btn" data-q24-2-mode="rt">📐 直角△：两线一圆法</button>
+            </div>
+            <div class="chip-row">
+              <button type="button" id="btn-q24-2-g1" class="action-chip is-active">🔵 轨迹① (以A为心/过A垂)</button>
+              <button type="button" id="btn-q24-2-g2" class="action-chip is-active">🟢 轨迹② (以B为心/过B垂)</button>
+              <button type="button" id="btn-q24-2-g3" class="action-chip is-active">🟣 轨迹③ (中垂线/直径圆)</button>
+            </div>
+            <div>
+              <div class="text-xs font-bold mb-2">点击切换所有交点解：</div>
+              <div id="q24-2-candidates" class="chip-row"></div>
+            </div>
+            <div id="q24-2-insight" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-q24-stage="q24-stage-1">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-q24-stage="q24-stage-3">下一关：相似双解 &amp; 平行四边形 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 两圆一线/两线一圆分类讨论交互填空</summary>
+            <div class="drawer-body" id="q24-2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Q24 STAGE 3 -->
+      <section id="q24-stage-3" class="q24-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 相似对应边双解翻转 &amp; 平行四边形中点配对</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">上下拖动点 P 触发两次磁吸：一眼根治“汉字相似漏掉翻转解”！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-q24-3-sol1" class="action-chip">🧲 磁吸解① (正相似 y=6)</button>
+            <button type="button" id="btn-q24-3-sol2" class="action-chip">🧲 磁吸解② (翻转相似 y=1.5)</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-q24-3" aria-label="相似双解翻转与平行四边形中点画布"></canvas></div>
+            <div id="q24-3-invariants" class="invariant-strip"></div>
+            <div id="q24-3-snap" class="snap-badge is-idle">🧲 拖动点 P 靠近 y=6 或 y=1.5 自动磁吸！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="q24-3-mode-btn is-active" data-q24-3-mode="sim">🔁 相似存在性（双解翻转）</button>
+              <button type="button" class="q24-3-mode-btn" data-q24-3-mode="para">🔷 平行四边形（中点配对）</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>动点 P 纵坐标</span><span id="q24-3-yp-val" class="slider-val">yP = 3.00</span></div>
+              <input id="q24-3-yp" type="range" min="0.4" max="6.4" step="0.05" value="3.0" />
+            </div>
+            <div id="q24-3-insight" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-q24-stage="q24-stage-2">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-q24-stage="q24-stage-4">进入中考 24 题压轴诊所 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 相似双解与中点配对交互填空</summary>
+            <div class="drawer-body" id="q24-3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Q24 STAGE 4 -->
+      <section id="q24-stage-4" class="q24-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 上海中考 24 题高频压轴诊所</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">铅垂高极值 · 两圆一线防共线 · 两线一圆相切 · 相似双解 · 中点秒杀</h2>
+          </div>
+          <span id="q24-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="q24-clinic-pills" class="chip-row mb-3"></div>
+        <div id="q24-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 16 PANE: 七下 17.1–17.2 & 八下 23.1《三角形基础与多边形倒角》
+         ===================================================================== -->
+    <div id="topic-pane-tripoly" class="hidden">
+      <nav id="tp-stage-nav" class="stage-tabs" aria-label="三角形基础与多边形倒角四关导航">
+        <button type="button" class="tp-stage-tab is-active" data-tp-stage="tp-stage-1">① 三边关系折棒反例 &amp; 撕角拼 180°</button>
+        <button type="button" class="tp-stage-tab" data-tp-stage="tp-stage-2">② 四大高频倒角模型（飞镖/8字/双角分）</button>
+        <button type="button" class="tp-stage-tab" data-tp-stage="tp-stage-3">③ 多边形内角和剖分 &amp; 外角缩聚 360°</button>
+        <button type="button" class="tp-stage-tab" data-tp-stage="tp-stage-4">④ 三角形与多边形诊所（5道母题）</button>
+      </nav>
+
+      <!-- TP STAGE 1 -->
+      <section id="tp-stage-1" class="tp-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 三边关系反例与内角和/外角定理</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拉动三根木棒看“够不着/拍扁”反例，再一键撕拼 180° 与外角定理！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="tp1-mode-btn is-active" data-tp1-mode="ineq">🪵 三边关系折棒器</button>
+            <button type="button" class="tp1-mode-btn" data-tp1-mode="tear">✂️ 撕角拼 180° &amp; 外角</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-tp1" aria-label="三边关系与撕角拼180度实验画布"></canvas></div>
+            <div id="tp1-invariants" class="invariant-strip"></div>
+            <div id="tp1-snap" class="snap-badge is-idle">调节三边长度或撕拼进度条实时探索！</div>
+          </div>
+          <div class="space-y-4">
+            <div id="tp1-ineq-controls" class="space-y-3">
+              <div class="chip-row">
+                <button type="button" id="btn-tp1-preset-bad" class="action-chip">❌ 反例：3 + 3.5 &lt; 8</button>
+                <button type="button" id="btn-tp1-preset-flat" class="action-chip">⚡ 临界：3 + 5 = 8</button>
+                <button type="button" id="btn-tp1-preset-ok" class="action-chip">✅ 合法：5, 6, 7</button>
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>边长 a</span><span id="tp1-a-val" class="slider-val">5</span></div>
+                <input id="tp1-a" type="range" min="1.5" max="9" step="0.5" value="5" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>边长 b</span><span id="tp1-b-val" class="slider-val">4</span></div>
+                <input id="tp1-b" type="range" min="1.5" max="9" step="0.5" value="4" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>底边 c</span><span id="tp1-c-val" class="slider-val">7</span></div>
+                <input id="tp1-c" type="range" min="2" max="11" step="0.5" value="7" />
+              </div>
+            </div>
+            <div id="tp1-tear-controls" class="space-y-3 hidden">
+              <div class="slider-group">
+                <div class="slider-label"><span>✂️ 撕拼与作平行线进度</span><span id="tp1-tear-val" class="slider-val">0%</span></div>
+                <input id="tp1-tear" type="range" min="0" max="100" step="1" value="0" />
+              </div>
+            </div>
+            <div id="tp1-insight" class="callout-box"></div>
+            <div class="flex justify-end pt-2">
+              <button type="button" class="primary-next-btn" data-goto-tp-stage="tp-stage-2">下一关：四大高频倒角模型 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 平行线证内角和与外角 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="tp1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TP STAGE 2 -->
+      <section id="tp-stage-2" class="tp-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 上海期中期末四大倒角母模型</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">一键切换飞镖、8字、双内角平分线与内外角平分线，实时验证倒角恒等式！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-tp2-aux" class="action-chip is-active">📏 显示飞镖延长辅助线</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-tp2" aria-label="四大高频倒角模型实验画布"></canvas></div>
+            <div id="tp2-invariants" class="invariant-strip"></div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="tp2-model-btn is-active" data-tp2-model="dart">🏹 飞镖 ∠D=∠A+∠B+∠C</button>
+              <button type="button" class="tp2-model-btn" data-tp2-model="fig8">🎀 8字 ∠A+∠B=∠C+∠D</button>
+              <button type="button" class="tp2-model-btn" data-tp2-model="in_bis">📐 双内平分 90°+½∠A</button>
+              <button type="button" class="tp2-model-btn" data-tp2-model="mix_bis">⚡ 内外平分 ½∠A</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>主调节参数（顶角/形态）</span><span id="tp2-pa-val" class="slider-val">64°</span></div>
+              <input id="tp2-pa" type="range" min="34" max="110" step="2" value="64" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>偏斜调节参数（验证不变量）</span><span id="tp2-pb-val" class="slider-val">32°</span></div>
+              <input id="tp2-pb" type="range" min="10" max="60" step="2" value="32" />
+            </div>
+            <div id="tp2-insight" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-tp-stage="tp-stage-1">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-tp-stage="tp-stage-3">下一关：多边形内角和与 360° 缩聚 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>📚 结论速查 · 三大双角平分线倒角公式对比表</summary>
+            <div class="drawer-body">
+              <ul class="space-y-1 text-xs leading-relaxed">
+                <li>• <strong>双内角平分线交点</strong>：<code>∠P = 90° + ½∠A</code>（钝角，内心位置）</li>
+                <li>• <strong>一内一外角平分线交点</strong>：<code>∠P = ½∠A</code>（锐角）</li>
+                <li>• <strong>双外角平分线交点</strong>：<code>∠P = 90° − ½∠A</code>（锐角，旁心位置）</li>
+              </ul>
+            </div>
+          </details>
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 飞镖模型辅助线证明 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="tp2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TP STAGE 3 -->
+      <section id="tp-stage-3" class="tp-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 多边形内角和剖分 &amp; 外角和恒 360° 缩聚</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">从 n=3 到 n=10 切换：看对角线切出 (n−2) 个三角形，把外角缩聚成一个完美 360° 圆！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="tp3-view-btn is-active" data-tp3-view="triangulate">🔺 对角线三角剖分</button>
+            <button type="button" class="tp3-view-btn" data-tp3-view="ext360">🎯 外角和缩聚 360°</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-tp3" aria-label="多边形内角和与外角和360度实验画布"></canvas></div>
+            <div id="tp3-invariants" class="invariant-strip"></div>
+          </div>
+          <div class="space-y-4">
+            <div class="slider-group">
+              <div class="slider-label"><span>多边形边数 n</span><span id="tp3-n-val" class="slider-val">n = 6 边形</span></div>
+              <input id="tp3-n" type="range" min="3" max="10" step="1" value="6" />
+            </div>
+            <div id="tp3-shrink-wrap" class="slider-group hidden">
+              <div class="slider-label"><span>🎯 外角汇聚缩聚进度</span><span id="tp3-shrink-val" class="slider-val">0%</span></div>
+              <input id="tp3-shrink" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+            <div class="callout-box">
+              <strong>🔍 经典“少算一个内角”自动破题器（点选真题数）：</strong>
+              <div class="chip-row my-2">
+                <button type="button" class="action-chip" data-tp3-miss="1125">错算和 1125°</button>
+                <button type="button" class="action-chip" data-tp3-miss="2024">错算和 2024°</button>
+                <button type="button" class="action-chip" data-tp3-miss="1720">错算和 1720°</button>
+              </div>
+              <div id="tp3-missing-res" class="text-xs leading-relaxed"></div>
+            </div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-tp-stage="tp-stage-2">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-tp-stage="tp-stage-4">进入三角形与多边形诊所 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 为什么外角和恒 360° 交互填空</summary>
+            <div class="drawer-body" id="tp3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- TP STAGE 4 -->
+      <section id="tp-stage-4" class="tp-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 七/八年级高频母题诊所</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">三边绝对值 · 飞镖求角 · 双角平分线 · 少算内角 · 外角和妙求边数</h2>
+          </div>
+          <span id="tp-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="tp-clinic-pills" class="chip-row mb-3"></div>
+        <div id="tp-clinic-mount"></div>
       </section>
     </div>
 
@@ -3557,7 +3900,7 @@
 
   <script src="./app.js"></script>
   <script src="./similarity.js"></script>
-  <script src="./circle.js"></script>
+  <script src="./circle.js?v=20261213-3"></script>
   <script src="./extremum.js"></script>
   <script src="./quadrilateral.js"></script>
   <script src="./right-triangle.js"></script>
@@ -3569,6 +3912,8 @@
   <script src="./segment.js"></script>
   <script src="./sector.js"></script>
   <script src="./projection.js?v=20261213-2"></script>
-  <script src="./framework.js"></script>
+  <script src="./parabola.js?v=20261213-3"></script>
+  <script src="./tripoly.js?v=20261213-3"></script>
+  <script src="./framework.js?v=20261213-3"></script>
 </body>
 </html>
