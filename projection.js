@@ -58,14 +58,15 @@
   function setupCanvas(canvas, aspect = 0.62) {
     if (!canvas) return null;
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.style.width = '100%';
+    const rect = canvas.getBoundingClientRect();
     const parent = canvas.parentElement;
-    const w = Math.max(300, Math.floor((parent ? parent.clientWidth : 640) || 640));
+    const w = Math.max(260, Math.floor(rect.width || (parent ? parent.clientWidth - 20 : 600) || 600));
     const h = Math.max(240, Math.round(w * aspect));
+    canvas.style.height = `${h}px`;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
     }
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -303,6 +303,10 @@ code {
   gap: 16px;
 }
 
+.lab-layout > * {
+  min-width: 0;
+}
+
 @media (min-width: 820px) {
   .lab-layout {
     grid-template-columns: 1.25fr 1fr;
