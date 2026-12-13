@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>沪教版初中几何互动精讲平台 · 全学段知识依赖全景图 &amp; 十六大互动实验室</title>
-  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，100%覆盖六至九年级全部章节与中考24/25压轴，共16大互动实验室与全学段知识依赖全景图谱。" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-3" />
+  <title>沪教版初中几何互动精讲平台 · 20节点知识全景图 &amp; 十九大互动实验室</title>
+  <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖六至九年级全部章节、中考23/24/25压轴、尺规作图与上海特色拓展，共19大互动实验室与20节点知识全景图。" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-4" />
 </head>
 <body>
   <main class="app-shell">
@@ -14,7 +14,7 @@
       <div id="page-eyebrow" class="eyebrow">对标 2024—2026 最新沪教版（五四学制）初中数学 · 全学段知识依赖框架</div>
       <h1 id="page-main-title" class="page-title">沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！</h1>
       <p id="page-main-subtitle" class="page-subtitle">
-        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 16 大互动实验室（全学段 18 节点 100% 全点亮！）。
+        告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 19 大互动实验室（全学段 + 中考压轴 + 尺规 + 拓展 20 节点 100% 满贯！）。
       </p>
 
       <div class="header-bar">
@@ -23,9 +23,12 @@
             ← 返回知识依赖全景图
           </button>
           <select id="topic-quick-select" class="topic-quick-select" aria-label="快速切换知识全景图或互动专题实验室">
-            <option value="overview" selected>🗺️ 00 · 知识依赖全景图（18 节点全点亮）</option>
-            <option value="quad24">★ 专题 15 · 中考24题压轴《二次函数与几何综合》（新）</option>
-            <option value="tripoly">★ 专题 16 · 七/八下《三角形基础与多边形倒角》（新）</option>
+            <option value="overview" selected>🗺️ 00 · 知识依赖全景图（20 节点满贯）</option>
+            <option value="models25">★ 专题 17 · 中考23/25压轴《辅助线模型大合集》（新）</option>
+            <option value="compass">★ 专题 18 · 新课标必考《尺规作图互动工坊》（新）</option>
+            <option value="shext">★ 专题 19 · 上海拓展《四点共圆·两圆·平面向量》（新）</option>
+            <option value="quad24">专题 15 · 中考24题压轴《二次函数与几何综合》</option>
+            <option value="tripoly">专题 16 · 七/八下《三角形基础与多边形倒角》</option>
             <option value="proj">专题 14 · 九上第30章《投影与视图》</option>
             <option value="sec">专题 13 · 六下《圆扇形与圆柱圆锥》</option>
             <option value="seg">专题 12 · 六上第4章《线段与角》</option>
@@ -227,6 +230,441 @@
             </div>
           </details>
         </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 17 PANE: 中考 23/25 压轴《辅助线模型大合集》
+         ===================================================================== -->
+    <div id="topic-pane-models25" class="hidden">
+      <nav id="m25-stage-nav" class="stage-tabs" aria-label="中考23/25辅助线模型四关导航">
+        <button type="button" class="m25-stage-tab is-active" data-m25-stage="m25-stage-1">① 倍长中线 &amp; 截长补短（旋转翻折）</button>
+        <button type="button" class="m25-stage-tab" data-m25-stage="m25-stage-2">② 手拉手旋转相似（定比定角）</button>
+        <button type="button" class="m25-stage-tab" data-m25-stage="m25-stage-3">③ 瓜豆原理双轨迹 &amp; 阿氏圆最值</button>
+        <button type="button" class="m25-stage-tab" data-m25-stage="m25-stage-4">④ 中考 23/25 模型诊所（5道母题）</button>
+      </nav>
+
+      <!-- M25 STAGE 1 -->
+      <section id="m25-stage-1" class="m25-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 经典辅助线刚体变换真相</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动 0%–100% 滑块：把倍长中线转成 8 字全等，把截长补短沿角平分线翻折合体！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="m25-1-mode-btn is-active" data-m25-1-mode="double_med">🔁 倍长中线 (180°旋转)</button>
+            <button type="button" class="m25-1-mode-btn" data-m25-1-mode="cut_ext">✂️ 截长补短 (证 a+b=c)</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-m25-1" aria-label="倍长中线与截长补短动态画布"></canvas></div>
+            <div id="m25-1-invariants" class="invariant-strip"></div>
+          </div>
+          <div class="space-y-4">
+            <div class="slider-group">
+              <div class="slider-label"><span>旋转 / 翻折演示进度</span><span id="m25-1-pct-val" class="slider-val">100%</span></div>
+              <input id="m25-1-pct" type="range" min="0" max="100" step="1" value="100" />
+            </div>
+            <div id="m25-1-med-sliders" class="space-y-3">
+              <div class="slider-group">
+                <div class="slider-label"><span>AB 长度</span><span id="m25-1-ab-val" class="slider-val">8</span></div>
+                <input id="m25-1-ab" type="range" min="4" max="10" step="0.5" value="8" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>AC 长度</span><span id="m25-1-ac-val" class="slider-val">6</span></div>
+                <input id="m25-1-ac" type="range" min="3" max="9" step="0.5" value="6" />
+              </div>
+            </div>
+            <div id="m25-1-insight" class="callout-box"></div>
+            <div class="flex justify-end pt-2">
+              <button type="button" class="primary-next-btn" data-goto-m25-stage="m25-stage-2">下一关：手拉手旋转相似 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 倍长中线取值范围 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="m25-1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- M25 STAGE 2 -->
+      <section id="m25-stage-2" class="m25-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 手拉手旋转相似（全等的终极升级）</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">360° 任意旋转与缩放：见证拉手线 AC/BD 比值与夹角恒定不变！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="m25-2-shape-btn is-active" data-m25-2-shape="rt45">等腰直角 45° (1:1)</button>
+            <button type="button" class="m25-2-shape-btn" data-m25-2-shape="rt30">30°-60°-90° (√3:1)</button>
+            <button type="button" class="m25-2-shape-btn" data-m25-2-shape="iso60">双等边 60° (1:1)</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-m25-2" aria-label="手拉手旋转相似实验画布"></canvas></div>
+            <div id="m25-2-invariants" class="invariant-strip"></div>
+          </div>
+          <div class="space-y-4">
+            <div class="slider-group">
+              <div class="slider-label"><span>小三角形绕 O 旋转角</span><span id="m25-2-rot-val" class="slider-val">38°</span></div>
+              <input id="m25-2-rot" type="range" min="0" max="360" step="2" value="38" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>小三角形相似比 k</span><span id="m25-2-k-val" class="slider-val">k = 0.65</span></div>
+              <input id="m25-2-k" type="range" min="0.4" max="1.0" step="0.05" value="0.65" />
+            </div>
+            <div id="m25-2-insight" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-m25-stage="m25-stage-1">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-m25-stage="m25-stage-3">下一关：瓜豆原理与阿氏圆 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 手拉手 SAS 相似 ∵/∴ 交互填空</summary>
+            <div class="drawer-body" id="m25-2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- M25 STAGE 3 -->
+      <section id="m25-stage-3" class="m25-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 中考 25 题终极压轴：瓜豆原理 &amp; 阿氏圆</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">驱动主动点 P 绕圆转动，直观掌握“种豆得豆”与阿氏圆母子反演转化！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="m25-3-mode-btn is-active" data-m25-3-mode="guadou">🌱 瓜豆原理（双轨迹）</button>
+            <button type="button" class="m25-3-mode-btn" data-m25-3-mode="apollonius">🎯 阿氏圆（PA+½PB最值）</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-m25-3" aria-label="瓜豆原理与阿氏圆动态画布"></canvas></div>
+            <div id="m25-3-invariants" class="invariant-strip"></div>
+          </div>
+          <div class="space-y-4">
+            <div class="slider-group">
+              <div class="slider-label"><span>驱动主动点 P 绕圆旋转</span><span id="m25-3-ang-val" class="slider-val">45°</span></div>
+              <input id="m25-3-ang" type="range" min="0" max="360" step="2" value="45" />
+            </div>
+            <div id="m25-3-guadou-opts" class="chip-row">
+              <button type="button" id="btn-m25-3-th60" class="action-chip">旋转角 60° (等边)</button>
+              <button type="button" id="btn-m25-3-th90" class="action-chip">旋转角 90° (直角)</button>
+            </div>
+            <div class="chip-row">
+              <button type="button" id="btn-m25-3-min" class="action-chip">🧲 阿氏圆一键磁吸共线最小值</button>
+            </div>
+            <div id="m25-3-insight" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-m25-stage="m25-stage-2">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-m25-stage="m25-stage-4">进入中考 23/25 模型诊所 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 阿氏圆母子相似推导交互填空</summary>
+            <div class="drawer-body" id="m25-3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- M25 STAGE 4 -->
+      <section id="m25-stage-4" class="m25-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 中考 23/25 辅助线模型诊所</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">倍长中线 · 截长补短 · 手拉手相似 · 瓜豆轨迹 · 阿氏圆定点</h2>
+          </div>
+          <span id="m25-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="m25-clinic-pills" class="chip-row mb-3"></div>
+        <div id="m25-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 18 PANE: 新课标必考《尺规作图互动工坊》
+         ===================================================================== -->
+    <div id="topic-pane-compass" class="hidden">
+      <nav id="cmp-stage-nav" class="stage-tabs" aria-label="尺规作图互动工坊四关导航">
+        <button type="button" class="cmp-stage-tab is-active" data-cmp-stage="cmp-stage-1">① 五大基本尺规作图（含半径反例）</button>
+        <button type="button" class="cmp-stage-tab" data-cmp-stage="cmp-stage-2">② 外接圆(外心) vs 内切圆(内心)</button>
+        <button type="button" class="cmp-stage-tab" data-cmp-stage="cmp-stage-3">③ 实战条件作图交互闯关</button>
+        <button type="button" class="cmp-stage-tab" data-cmp-stage="cmp-stage-4">④ 尺规作图识图诊所（5道母题）</button>
+      </nav>
+
+      <!-- CMP STAGE 1 -->
+      <section id="cmp-stage-1" class="cmp-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 无刻度直尺 + 圆规分步演示</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">逐点击第 0→3 步看清圆规痕迹，拉小半径亲眼触发“两弧永不相交”反例！</h2>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-cmp1" aria-label="五大基本尺规作图模拟器画布"></canvas></div>
+            <div id="cmp1-snap" class="snap-badge is-idle">切换基本作图与步骤，观察圆规两弧交点！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="cmp1-tool-btn is-active" data-cmp1-tool="perp_bis">① 垂直平分线</button>
+              <button type="button" class="cmp1-tool-btn" data-cmp1-tool="ang_bis">② 角平分线</button>
+              <button type="button" class="cmp1-tool-btn" data-cmp1-tool="copy_ang">③ 作等角</button>
+              <button type="button" class="cmp1-tool-btn" data-cmp1-tool="drop_perp">④ 过外点作垂线</button>
+              <button type="button" class="cmp1-tool-btn" data-cmp1-tool="find_center">⑤ 残缺弧找圆心</button>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="action-chip" data-cmp1-step="0">第 0 步</button>
+              <button type="button" class="action-chip" data-cmp1-step="1">第 1 步</button>
+              <button type="button" class="action-chip" data-cmp1-step="2">第 2 步</button>
+              <button type="button" class="action-chip is-active" data-cmp1-step="3">第 3 步(完成)</button>
+            </div>
+            <div id="cmp1-rad-wrap" class="slider-group">
+              <div class="slider-label"><span>圆规开口半径（拉到 ≤ 0.50 试反例！）</span><span id="cmp1-rad-val" class="slider-val">R = 0.68 AB</span></div>
+              <input id="cmp1-rad" type="range" min="0.35" max="0.85" step="0.02" value="0.68" />
+            </div>
+            <div id="cmp1-insight" class="callout-box"></div>
+            <div class="flex justify-end pt-2">
+              <button type="button" class="primary-next-btn" data-goto-cmp-stage="cmp-stage-2">下一关：外接圆与内切圆对照 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 尺规作角平分线 SSS 全等证明填空</summary>
+            <div class="drawer-body" id="cmp1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- CMP STAGE 2 -->
+      <section id="cmp-stage-2" class="cmp-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 三角形外心 O vs 内心 I 尺规同屏对比</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动顶点 A：看外心跑出钝角三角形，看等边 60° 时双心瞬间合一！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-cmp2-equi" class="action-chip">🧲 一键等边双心合一</button>
+            <button type="button" id="btn-cmp2-obtuse" class="action-chip">📐 一键钝角看外心出界</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-cmp2" aria-label="外接圆与内切圆动态对比画布"></canvas></div>
+            <div id="cmp2-invariants" class="invariant-strip"></div>
+            <div id="cmp2-snap" class="snap-badge is-idle">拖动画布红点 A 改变三角形形状！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="cmp2-mode-btn is-active" data-cmp2-mode="both">⚖️ 双心同屏对比</button>
+              <button type="button" class="cmp2-mode-btn" data-cmp2-mode="circum">🔵 只看外接圆(中垂线)</button>
+              <button type="button" class="cmp2-mode-btn" data-cmp2-mode="in">🟢 只看内切圆(角平分线)</button>
+            </div>
+            <div class="callout-box">
+              <strong>🧭 尺规双心速记口诀：</strong><br/>
+              • <strong>外心 O（外接圆）</strong>：作两条边的<strong>垂直平分线</strong>，到三顶点等距（锐内 / 直斜中 / 钝外）。<br/>
+              • <strong>内心 I（内切圆）</strong>：作两个角的<strong>角平分线</strong>，到三边等距（永远在内部！）。
+            </div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-cmp-stage="cmp-stage-1">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-cmp-stage="cmp-stage-3">下一关：条件作图交互闯关 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 外心与内心定位规律交互填空</summary>
+            <div class="drawer-body" id="cmp2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- CMP STAGE 3 -->
+      <section id="cmp-stage-3" class="cmp-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 新课标实战“看条件选作图工具”</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">3 道上海模考原题情景：准确识别该作中垂线、角平分线还是垂线！</h2>
+          </div>
+        </div>
+        <div id="cmp3-challenge-box"></div>
+        <div class="flex justify-between pt-3">
+          <button type="button" class="action-chip" data-goto-cmp-stage="cmp-stage-2">← 上一关</button>
+          <button type="button" class="primary-next-btn" data-goto-cmp-stage="cmp-stage-4">进入尺规作图识图诊所 →</button>
+        </div>
+      </section>
+
+      <!-- CMP STAGE 4 -->
+      <section id="cmp-stage-4" class="cmp-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 新课标尺规作图识图诊所</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">半径反例 · SSS 依据 · 内外心选址 · 残缺弧找圆心 · 痕迹算周长</h2>
+          </div>
+          <span id="cmp-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="cmp-clinic-pills" class="chip-row mb-3"></div>
+        <div id="cmp-clinic-mount"></div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         TOPIC 19 PANE: 上海特色拓展《四点共圆 · 圆与圆位置关系 · 平面向量》
+         ===================================================================== -->
+    <div id="topic-pane-shext" class="hidden">
+      <nav id="ext19-stage-nav" class="stage-tabs" aria-label="上海特色拓展四关导航">
+        <button type="button" class="ext19-stage-tab is-active" data-ext19-stage="ext19-stage-1">① 圆与圆五种位置 &amp; 公切线</button>
+        <button type="button" class="ext19-stage-tab" data-ext19-stage="ext19-stage-2">② 四点共圆三大高频判定</button>
+        <button type="button" class="ext19-stage-tab" data-ext19-stage="ext19-stage-3">③ 平面向量拖拽合成与减法</button>
+        <button type="button" class="ext19-stage-tab" data-ext19-stage="ext19-stage-4">④ 上海拓展自招诊所（5道母题）</button>
+      </nav>
+
+      <!-- EXT19 STAGE 1 -->
+      <section id="ext19-stage-1" class="ext19-stage-section surface-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第一关 · 两圆位置关系数轴与实时公切线</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拖动圆心距 d：磁吸外切/内切/同心圆，亲眼数清 4→3→2→1→0 条公切线！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-ext19-1-tan" class="action-chip is-active">📏 显示全部公切线</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-ext19-1" aria-label="圆与圆五种位置关系画布"></canvas></div>
+            <div id="ext19-1-invariants" class="invariant-strip"></div>
+            <div id="ext19-1-snap" class="snap-badge is-idle">拖动圆心距滑块靠近 |R−r| 或 R+r 自动磁吸！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="slider-group">
+              <div class="slider-label"><span>圆心距 d（固定 R=5, r=3）</span><span id="ext19-1-d-val" class="slider-val">d = 9.5</span></div>
+              <input id="ext19-1-d" type="range" min="0" max="12" step="0.1" value="9.5" />
+            </div>
+            <div class="chip-row">
+              <button type="button" id="btn-ext19-1-ext" class="action-chip">🧲 磁吸外切 (d=8)</button>
+              <button type="button" id="btn-ext19-1-sec" class="action-chip">⭕ 相交 (d=5)</button>
+              <button type="button" id="btn-ext19-1-int" class="action-chip">🧲 磁吸内切 (d=2)</button>
+            </div>
+            <div class="callout-box">
+              <strong>⚡ 上海高频双解提醒：</strong><br/>
+              题目只说“两圆相切”而没画图时，必须同时写出 <code>d = R + r</code>（外切）和 <code>d = |R − r|</code>（内切）两个解！
+            </div>
+            <div class="flex justify-end pt-2">
+              <button type="button" class="primary-next-btn" data-goto-ext19-stage="ext19-stage-2">下一关：四点共圆三大判定 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 两圆位置数轴与公切线交互填空</summary>
+            <div class="drawer-body" id="ext19-1-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- EXT19 STAGE 2 -->
+      <section id="ext19-stage-2" class="ext19-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第二关 · 四点共圆三大高频倒角神技</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">拉动偏离滑块让点 D 落入隐形圆周：一秒激活同弧圆周角搬家！</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" id="btn-ext19-2-snap" class="action-chip">🧲 一键磁吸共圆</button>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-ext19-2" aria-label="四点共圆三大判定实验画布"></canvas></div>
+            <div id="ext19-2-invariants" class="invariant-strip"></div>
+            <div id="ext19-2-snap" class="snap-badge is-idle">偏离 0px 时触发四点共圆！</div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="ext19-2-mode-btn is-active" data-ext19-2-mode="same_side">① 同侧等张角共圆</button>
+              <button type="button" class="ext19-2-mode-btn" data-ext19-2-mode="opp_180">② 对角互补 180°</button>
+              <button type="button" class="ext19-2-mode-btn" data-ext19-2-mode="dual_90">③ 共斜边双 90°</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>点 D 偏离圆周距离（0 = 严格共圆）</span><span id="ext19-2-off-val" class="slider-val">0 px</span></div>
+              <input id="ext19-2-off" type="range" min="-42" max="42" step="1" value="0" />
+            </div>
+            <div id="ext19-2-insight" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-ext19-stage="ext19-stage-1">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-ext19-stage="ext19-stage-3">下一关：平面向量拖拽合成 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 共斜边双直角证四点共圆交互填空</summary>
+            <div class="drawer-body" id="ext19-2-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- EXT19 STAGE 3 -->
+      <section id="ext19-stage-3" class="ext19-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第三关 · 上海特色《平面向量初步》拖拽实验台</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">直接拖拽格点上的向量箭头 a、b：直观吃透三角形法则、平行四边形法则与减法防反向！</h2>
+          </div>
+        </div>
+        <div class="lab-layout">
+          <div>
+            <div class="canvas-frame"><canvas id="canvas-ext19-3" aria-label="平面向量加减与数乘拖拽画布"></canvas></div>
+            <div id="ext19-3-invariants" class="invariant-strip"></div>
+          </div>
+          <div class="space-y-4">
+            <div class="chip-row">
+              <button type="button" class="ext19-3-op-btn is-active" data-ext19-3-op="add_tri">🔺 三角形法则 (a+b)</button>
+              <button type="button" class="ext19-3-op-btn" data-ext19-3-op="add_para">🔷 平行四边形法则</button>
+              <button type="button" class="ext19-3-op-btn" data-ext19-3-op="sub">⚡ 向量减法 (a−b)</button>
+              <button type="button" class="ext19-3-op-btn" data-ext19-3-op="scale">↕️ 实数乘向量 (ka)</button>
+            </div>
+            <div id="ext19-3-k-wrap" class="slider-group hidden">
+              <div class="slider-label"><span>实数倍数 k（负数反向！）</span><span id="ext19-3-k-val" class="slider-val">k = -1.5</span></div>
+              <input id="ext19-3-k" type="range" min="-2.5" max="2.5" step="0.5" value="-1.5" />
+            </div>
+            <div id="ext19-3-insight" class="callout-box"></div>
+            <div class="flex justify-between pt-2">
+              <button type="button" class="action-chip" data-goto-ext19-stage="ext19-stage-2">← 上一关</button>
+              <button type="button" class="primary-next-btn" data-goto-ext19-stage="ext19-stage-4">进入上海拓展自招诊所 →</button>
+            </div>
+          </div>
+        </div>
+        <div class="van-hiele-stack">
+          <details class="van-hiele-drawer">
+            <summary>🪜 证明脚手架 · 3 级脚手架 + 三角形中线向量公式推导交互填空</summary>
+            <div class="drawer-body" id="ext19-3-proof-scaffold"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- EXT19 STAGE 4 -->
+      <section id="ext19-stage-4" class="ext19-stage-section surface-card hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3" style="border-bottom:1px solid var(--card-border);">
+          <div>
+            <div class="text-xs font-semibold opacity-75">第四关 · 上海特色拓展/自招诊所</div>
+            <h2 class="text-base font-bold" style="margin:2px 0 0;">两圆相切双解 · 公切线条数 · 垂心四点共圆 · 向量减法与中线公式</h2>
+          </div>
+          <span id="ext19-clinic-score" class="text-xs font-bold">已通关 0 / 5</span>
+        </div>
+        <div id="ext19-clinic-pills" class="chip-row mb-3"></div>
+        <div id="ext19-clinic-mount"></div>
       </section>
     </div>
 
@@ -3900,7 +4338,7 @@
 
   <script src="./app.js"></script>
   <script src="./similarity.js"></script>
-  <script src="./circle.js?v=20261213-3"></script>
+  <script src="./circle.js?v=20261213-4"></script>
   <script src="./extremum.js"></script>
   <script src="./quadrilateral.js"></script>
   <script src="./right-triangle.js"></script>
@@ -3914,6 +4352,9 @@
   <script src="./projection.js?v=20261213-2"></script>
   <script src="./parabola.js?v=20261213-3"></script>
   <script src="./tripoly.js?v=20261213-3"></script>
-  <script src="./framework.js?v=20261213-3"></script>
+  <script src="./models25.js?v=20261213-4"></script>
+  <script src="./compass.js?v=20261213-4"></script>
+  <script src="./shanghai-ext.js?v=20261213-4"></script>
+  <script src="./framework.js?v=20261213-4"></script>
 </body>
 </html>

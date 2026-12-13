@@ -357,6 +357,9 @@
     if (quickSel && quickSel.value !== topic) quickSel.value = topic;
 
     const paneOverview = document.getElementById('topic-pane-overview');
+    const paneModels25 = document.getElementById('topic-pane-models25');
+    const paneCompass = document.getElementById('topic-pane-compass');
+    const paneShext = document.getElementById('topic-pane-shext');
     const paneQuad24 = document.getElementById('topic-pane-quad24');
     const paneTripoly = document.getElementById('topic-pane-tripoly');
     const paneProj = document.getElementById('topic-pane-proj');
@@ -383,14 +386,17 @@
       col.classList.toggle(
         'is-current',
         topic === 'overview' ||
-          ((topic === 'seg' || topic === 'sec') && g === '6') ||
-          ((topic === 'congruence' || topic === 'iso' || topic === 'motion' || topic === 'para' || topic === 'tripoly') && g === '7') ||
+          ((topic === 'seg' || topic === 'sec' || topic === 'compass') && g === '6') ||
+          ((topic === 'congruence' || topic === 'iso' || topic === 'motion' || topic === 'para' || topic === 'tripoly' || topic === 'compass') && g === '7') ||
           ((topic === 'quad' || topic === 'rt' || topic === 'coord' || topic === 'tripoly') && g === '8') ||
-          ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum' || topic === 'proj' || topic === 'quad24') && g === '9')
+          ((topic === 'trig' || topic === 'similarity' || topic === 'circle' || topic === 'extremum' || topic === 'proj' || topic === 'quad24' || topic === 'models25' || topic === 'shext') && g === '9')
       );
     });
 
     paneOverview?.classList.toggle('hidden', topic !== 'overview');
+    paneModels25?.classList.toggle('hidden', topic !== 'models25');
+    paneCompass?.classList.toggle('hidden', topic !== 'compass');
+    paneShext?.classList.toggle('hidden', topic !== 'shext');
     paneQuad24?.classList.toggle('hidden', topic !== 'quad24');
     paneTripoly?.classList.toggle('hidden', topic !== 'tripoly');
     paneProj?.classList.toggle('hidden', topic !== 'proj');
@@ -413,9 +419,36 @@
       if (titleEl) titleEl.textContent = '沪教初中几何知识依赖全景图：先学谁、靠什么、通往哪，一图看穿！';
       if (subEl) {
         subEl.innerHTML =
-          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 16 大互动实验室（全学段 18 节点 100% 全点亮！）。';
+          '告别碎片化刷题！点击下方任意章节节点，自动点亮它的<strong>🟠 直接前置基础</strong>与<strong>🟢 后续进阶解锁</strong>；双击或点下方按钮即可进入 19 大互动实验室（全学段 + 中考压轴 + 尺规 + 拓展 20 节点 100% 满贯！）。';
       }
-      if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（18 节点 100% 全点亮 · 42 条前置依赖链）';
+      if (locEl) locEl.textContent = '当前坐标：六至九年级全学段几何知识依赖图谱（20 节点 100% 全点亮 · 47 条前置依赖链）';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'models25') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 中考 23/25 压轴专题 17';
+      if (titleEl) titleEl.textContent = '中考 23/25 辅助线模型大合集：倍长中线 · 截长补短 · 手拉手相似 · 瓜豆与阿氏圆';
+      if (subEl) {
+        subEl.innerHTML =
+          '把上海中考 23/25 题最核心的跨章压轴模型一网打尽！用 0%–100% 旋转与翻折动画拆解<strong>倍长中线与截长补短</strong>、用 360° 缩放验证<strong>手拉手旋转相似</strong>、双轨迹留痕看穿<strong>瓜豆原理与阿氏圆母子反演</strong>！';
+      }
+      if (locEl) locEl.textContent = '当前坐标：中考 23/25 题压轴《高频辅助线模型大合集》';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'compass') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 新课标专题 18';
+      if (titleEl) titleEl.textContent = '尺规作图互动工坊：五大基本作图 · 半径反例 · 外心/内心对照与条件闯关';
+      if (subEl) {
+        subEl.innerHTML =
+          '彻底吃透新课标必考的无刻度直尺+圆规操作！逐步拆解<strong>中垂线、角平分线、作等角、作垂线与找圆心</strong>，亲手验证半径 ≤ ½AB 两弧不相交反例，实时拖动对比外接圆与内切圆！';
+      }
+      if (locEl) locEl.textContent = '当前坐标：全学段新课标必考《尺规作图互动工坊》';
+      window.dispatchEvent(new Event('themechange'));
+    } else if (topic === 'shext') {
+      if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 上海拓展专题 19';
+      if (titleEl) titleEl.textContent = '上海特色拓展：圆与圆位置关系 · 四点共圆四大判定 · 平面向量拖拽合成';
+      if (subEl) {
+        subEl.innerHTML =
+          '专攻上海本土拓展与自招高频板块！拖动圆心距 <code>d</code> 穿越五种位置关系与 4→0 条公切线，一键磁吸验证<strong>四点共圆</strong>，并在格点上亲手拖拽体验<strong>平面向量加减与数乘</strong>！';
+      }
+      if (locEl) locEl.textContent = '当前坐标：上海本土拓展《四点共圆 · 圆与圆位置 · 平面向量》';
       window.dispatchEvent(new Event('themechange'));
     } else if (topic === 'quad24') {
       if (eyebrowEl) eyebrowEl.textContent = '对标 2024—2026 最新沪教版（五四学制）初中数学 · 上海中考 24 题压轴专题 15';

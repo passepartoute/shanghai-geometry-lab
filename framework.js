@@ -21,12 +21,12 @@
   const NODE_H = 66;
 
   const NODES = [
-    // Col 1: Grade 6
+    // Col 1: Grade 6 & Basic Tools
     {
       id: 'n_seg',
       col: 1,
       x: 100,
-      y: 132,
+      y: 106,
       grade: '六上 第4章',
       title: '线段与角',
       shortSub: '中点 · 余补角 · 最短',
@@ -44,7 +44,7 @@
       id: 'n_cir6',
       col: 1,
       x: 100,
-      y: 266,
+      y: 204,
       grade: '六下 第6章',
       title: '圆与扇形',
       shortSub: '弧长 · 扇形面积',
@@ -61,7 +61,7 @@
       id: 'n_cyl',
       col: 1,
       x: 100,
-      y: 400,
+      y: 302,
       grade: '六下 第8章',
       title: '圆柱与圆锥',
       shortSub: '侧面展开 · 3D→2D',
@@ -72,6 +72,24 @@
       keyPoints: [
         '圆柱侧面展开是矩形（宽 = 底面周长 2πr）',
         '圆锥侧面展开扇形弧长 = 底面圆周长'
+      ]
+    },
+    {
+      id: 'n_compass',
+      col: 1,
+      x: 100,
+      y: 400,
+      grade: '全学段 新课标必考',
+      title: '尺规作图工坊',
+      shortSub: '五大作图 · 外心/内心',
+      topicKey: 'compass',
+      topicLabel: '专题 18 · 尺规作图互动工坊',
+      spines: ['proof', 'exam'],
+      summary: '贯通六至九年级的无刻度直尺+圆规操作规范：五大基本作图、半径 > ½AB 反例、外接圆/内切圆对照与痕迹逆推识图！',
+      keyPoints: [
+        '中垂线、角平分线、作等角、作垂线与残缺弧找圆心',
+        '三角形外心(中垂线) vs 内心(角平分线)动态对比',
+        '所有尺规作图正确性的底层证明：SSS 全等'
       ]
     },
 
@@ -296,12 +314,12 @@
       ]
     },
 
-    // Col 5: Zhongkao Synthesis
+    // Col 5: Zhongkao Synthesis & Shanghai Extensions
     {
       id: 'n_ext',
       col: 5,
       x: 900,
-      y: 132,
+      y: 106,
       grade: '中考 18 / 24 压轴',
       title: '动点最值压轴',
       shortSub: '将军饮马 · 隐圆 · 胡不归',
@@ -319,7 +337,7 @@
       id: 'n_quad24',
       col: 5,
       x: 900,
-      y: 266,
+      y: 204,
       grade: '中考 24 题压轴',
       title: '二次函数与几何综合',
       shortSub: '铅垂高 · 两圆一线 · 相似',
@@ -337,18 +355,36 @@
       id: 'n_exam23',
       col: 5,
       x: 900,
-      y: 400,
+      y: 302,
       grade: '中考 23 / 25 压轴',
-      title: '几何证明与动态综合',
-      shortSub: '倒角 · 比例 · 分类讨论',
-      topicKey: 'similarity',
-      topicLabel: '前往核心引擎：专题 02 相似实验室',
+      title: '辅助线模型大合集',
+      shortSub: '倍长 · 截长 · 瓜豆阿氏圆',
+      topicKey: 'models25',
+      topicLabel: '专题 17 · 中考 23/25 辅助线模型大合集',
       spines: ['proof', 'exam'],
-      summary: '上海中考 23 题（几何证明）与 25 题（动态几何综合）：以四边形/圆为背景舞台，用相似+三角比+勾股方程建立函数关系并分类讨论！',
+      summary: '上海中考 23/25 题核心跨章压轴模型总复习台：倍长中线、截长补短、手拉手旋转相似、瓜豆原理主从轨迹与阿氏圆母子反演！',
       keyPoints: [
-        '23 题核心：四边形判定 + 全等/相似乘积式证明',
-        '25 题核心：以动点构相似/等腰/直角，解函数解析式与存在性',
-        '前置缺一不可：全等 → 四边形/勾股 → 相似/三角比/圆'
+        '倍长中线 180° 旋转造 8 字全等 & 截长补短证 a + b = c',
+        '手拉手旋转相似：定比 AC/BD = OA/OB + 定角 = 顶角',
+        '瓜豆原理（主从双轨迹）& 阿氏圆母子相似转化 PA + k·PB'
+      ]
+    },
+    {
+      id: 'n_shext',
+      col: 5,
+      x: 900,
+      y: 400,
+      grade: '上海特色拓展 / 自招',
+      title: '共圆 · 两圆 · 向量',
+      shortSub: '四点共圆 · 公切线 · 向量',
+      topicKey: 'shext',
+      topicLabel: '专题 19 · 上海特色拓展实验室',
+      spines: ['proof', 'calc', 'exam'],
+      summary: '对标上海本土拓展与自招/高中衔接：圆与圆五种位置关系与公切线、四点共圆四大判定倒角、以及上海独有的平面向量线性运算！',
+      keyPoints: [
+        '两圆位置关系（d vs R+r / |R−r|）与 4→0 条公切线',
+        '四点共圆三大高频判定：同侧等张角 / 对角互补 / 共斜边双 90°',
+        '平面向量三角形法则、平行四边形法则、减法防反向与中点公式'
       ]
     }
   ];
@@ -358,6 +394,9 @@
     // From Grade 6
     { from: 'n_seg', to: 'n_para', why: '角平分线、邻补角、对顶角与同角余角相等是三线八角倒角的语言基础' },
     { from: 'n_seg', to: 'n_trans', why: '两点之间线段最短、中点与垂直关系是轴对称/平移/旋转作图的前提' },
+    { from: 'n_seg', to: 'n_compass', why: '线段、角平分线与中垂线是尺规基本作图最直接的操作对象' },
+    { from: 'n_compass', to: 'n_iso', why: '尺规作垂直平分线与等边三角形直接验证中垂线性质与外心定位' },
+    { from: 'n_compass', to: 'n_cir9', why: '尺规作三角形外接圆、内切圆与残缺弧找圆心直接贯通圆章核心' },
     { from: 'n_cir6', to: 'n_cir9', why: '弧长与扇形面积直觉升级为圆心角、圆周角与圆内综合度量' },
     { from: 'n_cyl', to: 'n_rt', why: '圆柱/长方体侧面展开为平面矩形，直接用于勾股“蚂蚁爬行最短路径”' },
     { from: 'n_cyl', to: 'n_proj', why: '常见几何体结构直觉是三视图画法与立体还原的空间前置' },
@@ -391,7 +430,7 @@
     { from: 'n_sim', to: 'n_cir9', why: '圆中同弧圆周角相等自动送 AA 相似，切线长母图直接触发射影相似 OA²=OH·OP' },
     { from: 'n_rt', to: 'n_proj', why: '正投影长度计算与空间高/宽对应关系需要直角投影思维' },
 
-    // Into Zhongkao Synthesis
+    // Into Zhongkao Synthesis & Shanghai Extensions
     { from: 'n_trans', to: 'n_ext', why: '将军饮马用轴对称“化折为直”；旋转/折叠定点定长催生隐圆轨迹' },
     { from: 'n_rt', to: 'n_ext', why: '所有折线拉直或穿心后，最终求最短线段长度几乎全靠勾股定理收尾' },
     { from: 'n_trig', to: 'n_ext', why: '胡不归 PA+k·PB 用 sin α = k 构造垂线段转化加权线段' },
@@ -405,9 +444,12 @@
     { from: 'n_cir9', to: 'n_quad24', why: '直径所对圆周角 90° 与圆方程是“两圆一线 / 两线一圆”的几何实质' },
 
     { from: 'n_quad', to: 'n_exam23', why: '中考 23 题高频以平行四边形/矩菱正为载体考察证明与辅助线' },
-    { from: 'n_sim', to: 'n_exam23', why: '中考 23/25 题求线段乘积式、函数解析式与存在性讨论的核心武器' },
+    { from: 'n_sim', to: 'n_exam23', why: '手拉手旋转相似、瓜豆原理与阿氏圆母子相似全是相似核心升级' },
     { from: 'n_trig', to: 'n_exam23', why: '用锐角三角比设参数（如设 3k, 4k, 5k）大幅简化 25 题代数计算' },
-    { from: 'n_cir9', to: 'n_exam23', why: '25 题动态相切、圆内接多边形与隐圆综合压轴' }
+    { from: 'n_cir9', to: 'n_exam23', why: '25 题动态相切、圆内接多边形与隐圆综合压轴' },
+
+    { from: 'n_cir9', to: 'n_shext', why: '圆周角与圆内接四边形直接拓展出四点共圆倒角与两圆五种位置关系' },
+    { from: 'n_quad', to: 'n_shext', why: '平行四边形对角线与平移向量构成上海平面向量加减法的几何基础' }
   ];
 
   const nodeMap = Object.fromEntries(NODES.map((n) => [n.id, n]));
@@ -430,7 +472,7 @@
   }
 
   const fwState = {
-    selectedId: 'n_quad24',
+    selectedId: 'n_exam23',
     spine: 'all', // 'all' | 'proof' | 'calc' | 'exam' | 'labs'
     traceDeep: true, // true = highlight full ancestor/descendant chain; false = direct neighbors only
     mastered: loadMastered()
