@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>沪教版初中几何互动精讲平台 · 20节点知识全景图 &amp; 十九大互动实验室</title>
   <meta name="description" content="对标2024—2026新版沪教版（五四学制）初中数学几何体系，覆盖六至九年级全部章节、中考23/24/25压轴、尺规作图与上海特色拓展，共19大互动实验室与20节点知识全景图。" />
-  <link rel="stylesheet" href="./styles.css?v=20261213-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261213-6" />
 </head>
 <body>
   <main class="app-shell">
@@ -178,7 +178,7 @@
       <section class="surface-card">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <div class="text-xs font-semibold opacity-75">全局知识图谱 · 16 个核心模块 · 35 条“前置 → 进阶”因果依赖链（单击溯源 / 双击进实验室）</div>
+            <div class="text-xs font-semibold opacity-75">全局知识图谱 · 20 个核心模块 · 47 条“前置 → 进阶”因果依赖链（单击溯源 / 双击进实验室）</div>
             <h2 class="text-base font-bold" style="margin:2px 0 0;">点击图谱中任意章节，立刻看清它的“前置根基”与“后续解锁”！</h2>
           </div>
           <div class="chip-row">
@@ -187,17 +187,18 @@
           </div>
         </div>
 
-        <div class="chip-row mb-3">
-          <span class="text-xs font-bold opacity-75" style="align-self:center;">主干路线滤镜：</span>
+        <div class="chip-row fw-spine-row mb-3">
+          <span class="text-xs font-bold opacity-75" style="align-self:center;white-space:nowrap;">主干滤镜：</span>
           <button type="button" class="fw-spine-btn is-active" data-fw-spine="all">🌐 全部全景</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="proof">🔍 证明主线（平行→全等→四边形→相似→圆）</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="calc">📏 计算与最值主线（勾股→三角比→坐标→最值）</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="exam">🔥 中考压轴溯源（23/24/25题）</button>
-          <button type="button" class="fw-spine-btn" data-fw-spine="labs">⚡ 已建成 13 大互动实验室</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="proof">🔍 证明主线</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="calc">📏 计算与最值主线</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="exam">🔥 中考压轴溯源</button>
+          <button type="button" class="fw-spine-btn" data-fw-spine="labs">⚡ 全部 19 大实验室</button>
         </div>
 
         <div class="fw-layout">
-          <div class="fw-graph-card">
+          <div id="fw-graph-card" class="fw-graph-card">
+            <div id="fw-mobile-deck" class="fw-mobile-deck" aria-label="移动端按年级浏览章节"></div>
             <div class="fw-graph-scroll">
               <svg id="fw-graph-svg" viewBox="0 0 1000 476" role="img" aria-label="沪教版初中几何知识依赖全景图谱"></svg>
             </div>
@@ -205,7 +206,7 @@
               <span class="fw-legend-item"><span class="fw-dot is-sel"></span>当前选中节点</span>
               <span class="fw-legend-item"><span class="fw-dot is-pre"></span>前置基础（实线=直接依赖 / 虚线=底层根基）</span>
               <span class="fw-legend-item"><span class="fw-dot is-next"></span>后续进阶（实线=直接解锁 / 虚线=远期辐射）</span>
-              <span class="fw-legend-item">💡 双击带 ⚡ 的节点可直接进入该互动实验室</span>
+              <span class="fw-legend-item">💡 双击节点或点下方按钮可直接进入互动实验室</span>
             </div>
           </div>
 
@@ -214,7 +215,7 @@
 
         <div class="van-hiele-stack">
           <details class="van-hiele-drawer">
-            <summary>📋 全学段 16 大模块“前置基础 ↔ 后续解锁”文字速查总表（支持一键跳转实验室）</summary>
+            <summary>📋 全学段 20 大模块“前置基础 ↔ 后续解锁”文字速查总表（支持一键跳转实验室）</summary>
             <div class="drawer-body" style="overflow-x:auto;">
               <table class="compare-table">
                 <thead>
@@ -4355,6 +4356,6 @@
   <script src="./models25.js?v=20261213-5"></script>
   <script src="./compass.js?v=20261213-5"></script>
   <script src="./shanghai-ext.js?v=20261213-5"></script>
-  <script src="./framework.js?v=20261213-4"></script>
+  <script src="./framework.js?v=20261213-6"></script>
 </body>
 </html>

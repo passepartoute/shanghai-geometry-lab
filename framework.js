@@ -553,7 +553,7 @@
 
   function isNodeInSpine(node) {
     if (fwState.spine === 'all') return true;
-    if (fwState.spine === 'labs') return !!node.topicKey && node.id !== 'n_exam23';
+    if (fwState.spine === 'labs') return !!node.topicKey;
     return node.spines.includes(fwState.spine);
   }
 
@@ -750,7 +750,7 @@
               <button type="button" class="fw-dep-card is-pre" data-fw-jump="${fn.id}">
                 <div class="fw-dep-head">
                   <strong>${done ? '✅' : '🧱'} ${fn.grade} · ${fn.title}</strong>
-                  <span class="fw-dep-tag">${fn.topicKey && fn.id !== 'n_exam23' ? '有实验室' : '溯源 →'}</span>
+                  <span class="fw-dep-tag">${fn.topicKey ? '有实验室' : '溯源 →'}</span>
                 </div>
                 <div class="fw-dep-why">${e.why}</div>
               </button>`;
@@ -766,7 +766,7 @@
               <button type="button" class="fw-dep-card is-next" data-fw-jump="${tn.id}">
                 <div class="fw-dep-head">
                   <strong>🚀 ${tn.grade} · ${tn.title}</strong>
-                  <span class="fw-dep-tag">${tn.topicKey && tn.id !== 'n_exam23' ? '有实验室' : '查看 →'}</span>
+                  <span class="fw-dep-tag">${tn.topicKey ? '有实验室' : '查看 →'}</span>
                 </div>
                 <div class="fw-dep-why">${e.why}</div>
               </button>`;
@@ -852,8 +852,127 @@
 
     mount.querySelectorAll('[data-fw-jump]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        fwState.selectedId = btn.getAttribute('data-fw-jump');
+        const nid = btn.getAttribute('data-fw-jump');
+        fwState.selectedId = nid;
+        if (nodeMap[nid]) fwState.mobileCol = nodeMap[nid].col;
         renderFrameworkAll();
+      });
+    });
+  }
+
+  function renderFrameworkMobileDeck() {
+    const deck = document.getElementById('fw-mobile-deck');
+    const cardWrap = document.getElementById('fw-graph-card');
+    if (!deck) return;
+
+    const sel = fwState.selectedId;
+    if (!fwState.mobileCol) {
+      fwState.mobileCol = nodeMap[sel] ? nodeMap[sel].col : 1;
+    }
+    const directPre = new Set(getDirectPrereqs(sel).map((e) => e.from));
+    const directNext = new Set(getDirectUnlocks(sel).map((e) => e.to));
+    const allAnc = fwState.traceDeep ? getAllAncestors(sel) : directPre;
+    const allDesc = fwState.traceDeep ? getAllDescendants(sel) : directNext;
+
+    const shortCols = [
+      { id: 1, label: '六年级' },
+      { id: 2, label: '七年级' },
+      { id: 3, label: '八年级' },
+      { id: 4, label: '九年级' },
+      { id: 5, label: '压轴拓展' }
+    ];
+
+    const colNodes = NODES.filter((n) => n.col === fwState.mobileCol);
+    const tabsHtml = shortCols
+      .map((c) => {
+        const hasRel = NODES.some((n) => n.col === c.id && (n.id === sel || directPre.has(n.id) || directNext.has(n.id)));
+        const active = c.id === fwState.mobileCol;
+        return `<button type="button" class="fw-m-tab ${active ? 'is-active' : ''}" data-fw-mcol="${c.id}">${c.label}${hasRel && !active ? ' ·' : ''}</button>`;
+      })
+      .join('');
+
+    const cardsHtml = colNodes
+      .map((n) => {
+        let relCls = '';
+        let badge = '';
+        if (n.id === sel) {
+          relCls = 'is-selected';
+          badge = '<span class="fw-m-badge is-sel">当前</span>';
+        } else if (directPre.has(n.id)) {
+          relCls = 'is-pre';
+          badge = '<span class="fw-m-badge is-pre">直接前置</span>';
+        } else if (directNext.has(n.id)) {
+          relCls = 'is-next';
+          badge = '<span class="fw-m-badge is-next">直接解锁</span>';
+        } else if (allAnc.has(n.id)) {
+          relCls = 'is-pre-deep';
+          badge = '<span class="fw-m-badge is-pre">底层根基</span>';
+        } else if (allDesc.has(n.id)) {
+          relCls = 'is-next-deep';
+          badge = '<span class="fw-m-badge is-next">远期延伸</span>';
+        }
+        const mastered = fwState.mastered.has(n.id);
+        return `
+          <div class="fw-m-card ${relCls}" data-fw-mnode="${n.id}" role="button" tabindex="0">
+            <div class="fw-m-card-top">
+              <span class="fw-m-grade">${n.grade}${mastered ? ' ✓' : ''}</span>
+              ${badge}
+            </div>
+            <div class="fw-m-title">${n.title}</div>
+            <div class="fw-m-sub">${n.shortSub}</div>
+            ${n.topicKey ? `<button type="button" class="fw-m-go" data-fw-mlab="${n.topicKey}">⚡ 进入实验室 →</button>` : ''}
+          </div>
+        `;
+      })
+      .join('');
+
+    deck.innerHTML = `
+      <div class="fw-m-head">
+        <div class="fw-m-tabs">${tabsHtml}</div>
+        <button type="button" id="btn-fw-toggle-svg" class="action-chip ${fwState.mobileShowSvg ? 'is-active' : ''}" style="white-space:nowrap;">
+          ${fwState.mobileShowSvg ? '📱 收起大图' : '🗺️ 横向大图'}
+        </button>
+      </div>
+      <div class="fw-m-grid">${cardsHtml}</div>
+      <div class="text-xs opacity-75 mt-2">👆 点卡片看下方“前置基础 &amp; 后续解锁”，点 ⚡ 直接做互动实验</div>
+    `;
+
+    cardWrap?.classList.toggle('is-svg-open', !!fwState.mobileShowSvg);
+
+    const tabsWrap = deck.querySelector('.fw-m-tabs');
+    const activeTab = deck.querySelector('.fw-m-tab.is-active');
+    if (tabsWrap && activeTab) {
+      tabsWrap.scrollLeft = Math.max(0, activeTab.offsetLeft - (tabsWrap.clientWidth - activeTab.offsetWidth) / 2);
+    }
+
+    deck.querySelectorAll('[data-fw-mcol]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fwState.mobileCol = parseInt(btn.getAttribute('data-fw-mcol'), 10);
+        renderFrameworkMobileDeck();
+      });
+    });
+
+    document.getElementById('btn-fw-toggle-svg')?.addEventListener('click', () => {
+      fwState.mobileShowSvg = !fwState.mobileShowSvg;
+      renderFrameworkMobileDeck();
+    });
+
+    deck.querySelectorAll('[data-fw-mnode]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-fw-mlab]')) return;
+        fwState.selectedId = el.getAttribute('data-fw-mnode');
+        renderFrameworkAll();
+      });
+    });
+
+    deck.querySelectorAll('[data-fw-mlab]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const tk = btn.getAttribute('data-fw-mlab');
+        if (tk && typeof window.switchGeometryTopic === 'function') {
+          window.switchGeometryTopic(tk);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
     });
   }
@@ -864,7 +983,7 @@
     tbody.innerHTML = NODES.map((n) => {
       const pres = getDirectPrereqs(n.id).map((e) => nodeMap[e.from].title);
       const nexts = getDirectUnlocks(n.id).map((e) => nodeMap[e.to].title);
-      const isLab = !!n.topicKey && n.id !== 'n_exam23';
+      const isLab = !!n.topicKey;
       return `
         <tr>
           <td><strong>${n.grade}</strong><br>${n.title}</td>
@@ -892,9 +1011,11 @@
 
     tbody.querySelectorAll('[data-fw-table-focus]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        fwState.selectedId = btn.getAttribute('data-fw-table-focus');
+        const nid = btn.getAttribute('data-fw-table-focus');
+        fwState.selectedId = nid;
+        if (nodeMap[nid]) fwState.mobileCol = nodeMap[nid].col;
         renderFrameworkAll();
-        document.getElementById('fw-graph-svg')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        document.getElementById('fw-graph-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
   }
@@ -902,6 +1023,7 @@
   function renderFrameworkAll() {
     updateOverviewProgress();
     renderFrameworkGraph();
+    renderFrameworkMobileDeck();
     renderFrameworkInspector();
   }
 
@@ -915,6 +1037,7 @@
         else if (fwState.spine === 'calc') fwState.selectedId = 'n_trig';
         else if (fwState.spine === 'exam') fwState.selectedId = 'n_ext';
         else if (fwState.spine === 'labs') fwState.selectedId = 'n_rt';
+        if (nodeMap[fwState.selectedId]) fwState.mobileCol = nodeMap[fwState.selectedId].col;
         renderFrameworkAll();
       });
     });
@@ -945,6 +1068,7 @@
     window.focusGeometryFrameworkNode = function (nodeId) {
       if (nodeMap[nodeId]) {
         fwState.selectedId = nodeId;
+        fwState.mobileCol = nodeMap[nodeId].col;
         renderFrameworkAll();
       }
     };
